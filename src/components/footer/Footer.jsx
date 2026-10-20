@@ -21,14 +21,14 @@ const Footer = ({ locale = "en" }) => {
 
       <div className="contact-links">
         <span className="social-links">
-          <a href="https://github.com/avz-kitchen" target="_blank" rel="noopener noreferrer">
-            Github
+          <a href="https://github.com/avz-kitchen" target="_blank" rel="noopener noreferrer" aria-label="Github (opens in a new tab)">
+            Github <span className="external-link-hint" aria-hidden="true">↗</span>
           </a>
-          <a href="https://www.linkedin.com/in/avz-kitchen/" target="_blank" rel="noopener noreferrer">
-            LinkedIn
+          <a href="https://www.linkedin.com/in/avz-kitchen/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
+            LinkedIn <span className="external-link-hint" aria-hidden="true">↗</span>
           </a>
-          <a href="https://www.instagram.com/artichoke.v/" target="_blank" rel="noopener noreferrer">
-            Instagram
+          <a href="https://www.instagram.com/artichoke.v/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)">
+            Instagram <span className="external-link-hint" aria-hidden="true">↗</span>
           </a>
         </span>
         <a href="mailto:hello@avzkitchen.com">hello@avzkitchen.com</a>

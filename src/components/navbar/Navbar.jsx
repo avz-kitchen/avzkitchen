@@ -249,22 +249,25 @@ const Navbar = ({ locale = "en" }) => {
               href="https://github.com/avz-kitchen"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Github (opens in a new tab)"
             >
-              Github
+              Github <span className="external-link-hint" aria-hidden="true">↗</span>
             </a>
             <a
               href="https://www.linkedin.com/in/avz-kitchen/"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="LinkedIn (opens in a new tab)"
             >
-              LinkedIn
+              LinkedIn <span className="external-link-hint" aria-hidden="true">↗</span>
             </a>
             <a
               href="https://www.instagram.com/artichoke.v/"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Instagram (opens in a new tab)"
             >
-              Instagram
+              Instagram <span className="external-link-hint" aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
