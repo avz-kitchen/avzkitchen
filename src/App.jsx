@@ -129,6 +129,7 @@ export const AppRoutes = () => {
   return (
     <>
     {isLoading && <Preloader />}
+    {!cookieConsent && <CookieBanner onAccept={handleCookieAccept} onReject={handleCookieReject} />}
         <Helmet htmlAttributes={{ lang: currentLang }}>
           <title>Angelica Valenzuela (AVZ Kitchen) | Sustainable UX/UI Design & Green E-Commerce</title>
           <meta name="robots" content="index, follow" />
@@ -211,9 +212,6 @@ export const AppRoutes = () => {
       <div className={`main-app-content ${!isLoading ? 'content-visible' : 'content-hidden'}`}>
         <a className="skip-link" href="#main-content">Skip to content</a>
         <ScrollToTop />
-        {!cookieConsent && (
-          <CookieBanner onAccept={handleCookieAccept} onReject={handleCookieReject} />
-        )}
         <Navbar locale={locale} />
         <main id="main-content" className="page-wrapper" tabIndex="-1">
           <Routes>

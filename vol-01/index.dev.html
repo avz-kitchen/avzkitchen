@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>artichoke.bite — Vol. 01</title>
+<meta name="description" content="artichoke.bite Vol. 01 — Kept Close in the Cold. A slow winter lookbook on natural fibers, secondhand layers and postpartum warmth. Made in Germany.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/*
+VOICE   soft subject, hard type — slow motherhood shot like a campaign. Tender meets brutal.
+IDEA    a printed lookbook / zine: cinematic cover, director's-cut menu, drag-through lookbook, ruled index.
+PICTURE full-height campaign cover with the headline set over it.
+COLOUR  ink #171A18 dominant, cream paper #F7F4EE + #EFEAE0 for the soft sections, forest #24362B blocks.
+TYPE    Instrument Sans only — heavy, tight, uppercase headlines; italic for the soft phrases; tracked micro-labels.
+LAYOUT  preloader → fixed glass header → cover → marquee → lookbook carousel + detail → index → next issue → footer.
+*/
+:root{
+  --paper:#F7F4EE;--tint:#EFEAE0;--ink:#171A18;--slate:#5A5F5B;--green:#24362B;
+  --line:rgba(23,26,24,.16);--line-d:rgba(247,244,238,.16);--mute-d:rgba(247,244,238,.62);
+  --sans:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --pad:max(4vw,16px);--ease:cubic-bezier(.22,.61,.36,1);--ease2:cubic-bezier(.76,0,.24,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:1.5px solid currentColor;outline-offset:3px}
+em{font-style:italic;font-weight:400}
+.wrap{padding-inline:var(--pad)}
+.lbl{font:500 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.mute{opacity:.62}
+.bk{font:500 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.bk .ar{display:inline-block;transition:transform .4s var(--ease)}
+.bk:hover .ar{transform:translateX(4px)}
+.bk.back:hover .ar{transform:translateX(-4px)}
+.dark{background:var(--ink);color:var(--paper)}
+.pic{position:relative;overflow:hidden;background:#2a2d2b}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ---------- Preloader ---------- */
+.pre{position:fixed;inset:0;z-index:100;background:var(--ink);color:var(--paper);display:grid;grid-template-rows:1fr auto;padding:20px var(--pad);clip-path:inset(0 0 0 0);transition:clip-path 1s var(--ease2)}
+.pre.out{clip-path:inset(0 0 100% 0)}
+.pre-mark{align-self:center;justify-self:center;font:700 clamp(28px,6vw,84px)/1 var(--sans);letter-spacing:-.05em;text-transform:uppercase;overflow:hidden}
+.pre-mark span{display:inline-block;transform:translate3d(0,105%,0);animation:up .9s var(--ease) .1s forwards}
+.pre-row{display:flex;justify-content:space-between;align-items:end}
+.pre-n{font:700 clamp(48px,10vw,140px)/.8 var(--sans);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+@keyframes up{to{transform:none}}
+html:not(.js) .pre{display:none}
+
+/* ---------- Fixed header (difference blend) ---------- */
+.bar{position:fixed;top:0;left:0;right:0;z-index:80;color:var(--paper);background:rgba(23,26,24,.6);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(247,244,238,.14)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bar{background:rgba(23,26,24,.88)}}
+.menu-open .bar{background:transparent;border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.bar-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;height:56px;padding-inline:var(--pad)}
+.mark{font:700 15px/1 var(--sans);letter-spacing:.16em;text-decoration:none;text-transform:uppercase;justify-self:start}
+.bar .mid{justify-self:center}
+.menu-btn{justify-self:end}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--paper);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+
+/* ---------- Director's-cut menu ---------- */
+.menu{position:fixed;inset:0;z-index:70;background:var(--ink);color:var(--paper);visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--ease2),visibility 0s linear .9s;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}
+.menu.open{visibility:visible;clip-path:inset(0 0 0 0);transition-delay:0s}
+.menu-list{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:80px var(--pad) 40px;list-style:none;margin:0}
+.menu-list a{display:flex;align-items:flex-start;gap:14px;text-decoration:none;font:700 clamp(40px,7.4vw,116px)/.9 var(--sans);letter-spacing:-.05em;text-transform:uppercase;transition:opacity .4s,transform .6s var(--ease)}
+.menu-list a sup{font:500 12px/1 var(--sans);letter-spacing:.12em;margin-top:.6em}
+.menu-list:hover a{opacity:.28}
+.menu-list a:hover,.menu-list a:focus-visible{opacity:1;transform:translateX(12px)}
+.menu-media{position:relative;margin:0;overflow:hidden}
+.menu-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .6s var(--ease),transform 1.4s var(--ease)}
+.menu-media img.on{opacity:1;transform:none}
+.menu-foot{position:absolute;left:var(--pad);bottom:20px}
+
+/* ---------- 01 Cover ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:72px var(--pad) 22px;overflow:hidden;isolation:isolate}
+.hero-img{position:absolute;z-index:-1;inset:0;margin:0;overflow:hidden}
+.hero-img .par{position:absolute;inset:-6% 0;will-change:transform}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 38%}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,26,24,.35) 0%,rgba(23,26,24,0) 22%,rgba(23,26,24,0) 45%,rgba(23,26,24,.6) 100%),linear-gradient(90deg,rgba(23,26,24,.35),rgba(23,26,24,0) 55%)}
+.hero-top{display:flex;justify-content:space-between;gap:16px;padding-top:4px}
+.h1{align-self:center;margin:0;font:700 clamp(56px,13.6vw,250px)/.8 var(--sans);letter-spacing:-.06em;text-transform:uppercase;color:var(--paper);text-shadow:0 2px 40px rgba(23,26,24,.25)}
+.h1 span{display:block;overflow:hidden;padding-bottom:.04em}
+.h1 span>i{display:inline-block;font-style:normal}
+.h1 span+span{text-align:right}
+.h1 em{font-weight:500;letter-spacing:-.05em}
+.hero-foot{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:end}
+.note{max-width:34ch;font-size:15px;line-height:1.5}
+.note .lbl{display:block;margin-bottom:8px}
+.tip{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.tip .dot{width:7px;height:7px;border-radius:50%;background:var(--paper);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.2;transform:scale(.6)}}
+.hero-foot .meta{justify-self:end;text-align:right}
+.js .h1 span>i{transform:translate3d(0,102%,0);transition:transform 1.2s var(--ease)}
+.js .loaded .h1 span>i{transform:none}
+.js .loaded .h1 span+span>i{transition-delay:.12s}
+
+/* ---------- Marquee ---------- */
+.mq{overflow:hidden;background:var(--paper);border-bottom:1px solid var(--line);user-select:none}
+.mq-track{display:flex;width:max-content;animation:mq 42s linear infinite;will-change:transform}
+.mq:hover .mq-track{animation-play-state:paused}
+.mq-g{display:flex;align-items:center;flex:none}
+.mq-g span{font:700 clamp(30px,5vw,76px)/1 var(--sans);letter-spacing:-.045em;text-transform:uppercase;padding:18px 0 14px;white-space:nowrap}
+.mq-g span:nth-child(4n+3){font-style:italic;font-weight:500;color:var(--green)}
+.mq-g s{flex:none;font:500 12px/1 var(--sans);letter-spacing:.12em;text-decoration:none;margin:0 clamp(18px,2.6vw,40px)}
+@keyframes mq{to{transform:translate3d(-50%,0,0)}}
+
+/* ---------- Section heads ---------- */
+.sec{padding:clamp(56px,7vw,112px) 0}
+.chap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.dark .chap{border-color:var(--line-d)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px clamp(24px,4vw,64px);align-items:end;padding:clamp(20px,3vw,40px) 0 clamp(28px,4vw,56px)}
+.h2{margin:0;font:700 clamp(40px,7vw,124px)/.9 var(--sans);letter-spacing:-.055em;text-transform:uppercase;text-wrap:balance}
+.h2 em{font-weight:500}
+.sec-head p{margin:0;font-size:15.5px;line-height:1.55}
+.dark .sec-head p{color:var(--mute-d)}
+
+/* ---------- 02 Lookbook carousel ---------- */
+.look{display:flex;gap:clamp(10px,1.4vw,20px);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:0 var(--pad);scroll-padding-inline:var(--pad);cursor:grab;-webkit-overflow-scrolling:touch}
+.look::-webkit-scrollbar{display:none}
+.look.drag{cursor:grabbing;scroll-snap-type:none}
+.look.drag .card{pointer-events:none}
+.card{flex:0 0 clamp(250px,29vw,460px);scroll-snap-align:start;text-align:left;display:block;color:var(--paper)}
+.card .pic,.card .card-cap{display:block}
+.card .pic{width:100%;aspect-ratio:3/4}
+.card .card-cap{display:flex}
+.card .pic img{transform:scale(1.04);transition:transform 1.2s var(--ease)}
+.card .pic::after{content:"";position:absolute;inset:0;background:var(--ink);opacity:.55;transition:opacity .6s var(--ease)}
+.card:hover .pic::after{opacity:.08}
+.card .clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s var(--ease);pointer-events:none}
+.card.playing .clip{opacity:1}
+.card .pic .live{position:absolute;z-index:2;right:12px;top:12px;display:flex;align-items:center;gap:7px;background:var(--ink);color:var(--paper);padding:7px 9px;opacity:0;transition:opacity .4s}
+.card .pic .live::before{content:"";width:6px;height:6px;border-radius:50%;background:#e8553f}
+.card.playing .pic .live{opacity:1}
+.card[aria-selected="true"] .pic::after{opacity:0}
+.card[aria-selected="true"] .pic img,.card:hover .pic img{transform:none}
+.card-cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0 0;border-top:1px solid transparent;margin-top:10px;transition:border-color .4s}
+.card[aria-selected="true"] .card-cap{border-color:var(--paper)}
+.card .t{font:700 clamp(17px,1.6vw,24px)/1 var(--sans);letter-spacing:-.03em;text-transform:uppercase}
+.card .n{font:500 12px/1 var(--sans);letter-spacing:.12em;opacity:.62;white-space:nowrap}
+.card[aria-selected="true"] .n{opacity:1}
+.card .tag{position:absolute;z-index:2;top:12px;left:12px;white-space:nowrap;background:var(--paper);color:var(--ink);padding:7px 9px;opacity:0;transform:translate3d(0,-6px,0);transition:opacity .4s,transform .5s var(--ease)}
+.card[aria-selected="true"] .tag{opacity:1;transform:none}
+.look-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto auto;gap:18px;align-items:center;margin-top:26px}
+.track{height:1px;background:var(--line-d);position:relative;overflow:hidden}
+.track i{position:absolute;inset:0;background:var(--paper);transform-origin:0 50%;transform:scaleX(.25);will-change:transform}
+.count{font:500 12px/1 var(--sans);letter-spacing:.14em;font-variant-numeric:tabular-nums}
+
+.detail{display:grid;margin-top:clamp(32px,4vw,56px);border-top:1px solid var(--line-d)}
+.pane{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:24px clamp(24px,3vw,48px);padding-top:22px;opacity:0;visibility:hidden;transform:translate3d(0,16px,0);transition:opacity .5s var(--ease),transform .7s var(--ease),visibility 0s linear .5s}
+.pane.on{opacity:1;visibility:visible;transform:none;transition-delay:.1s,.1s,0s}
+.pane h3{margin:10px 0 0;font:700 clamp(28px,3.4vw,54px)/.9 var(--sans);letter-spacing:-.05em;text-transform:uppercase}
+.pane .sub{margin:12px 0 0;color:var(--mute-d);font-size:15px}
+.pane blockquote{margin:0;font:italic 500 clamp(20px,1.9vw,28px)/1.2 var(--sans);letter-spacing:-.02em}
+.notes{margin:0}
+.notes div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line-d)}
+.notes div:first-child{padding-top:0}
+.notes dt{padding-top:3px;opacity:.62}
+.notes dd{margin:0;font-size:14.5px;line-height:1.45}
+.pane .out{margin-top:10px}
+
+/* ---------- 03 Index ---------- */
+.idx{width:100%;border-collapse:collapse}
+.idx th{text-align:left;font:500 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;opacity:.62;padding:10px 16px 10px 0;border-bottom:1px solid var(--ink)}
+.idx td{padding:16px 16px 16px 0;border-bottom:1px solid var(--line);vertical-align:baseline;font-size:15px}
+.idx td:first-child{font:500 12px/1 var(--sans);letter-spacing:.12em;width:64px}
+.idx .pc{font:700 clamp(18px,2vw,30px)/1 var(--sans);letter-spacing:-.04em;text-transform:uppercase}
+.idx .pc em{display:block;margin-top:6px;font:italic 400 14px/1.3 var(--sans);letter-spacing:0;text-transform:none;opacity:.62}
+.idx td:last-child{text-align:right;padding-right:0}
+.idx tbody tr{transition:background-color .3s,color .3s}
+.idx tbody tr:hover{background:var(--ink);color:var(--paper)}
+.idx tbody tr:hover td:first-child{padding-left:10px;transition:padding .3s}
+.peek{position:fixed;top:0;left:0;z-index:40;width:180px;aspect-ratio:3/4;pointer-events:none;opacity:0;transform:translate3d(-999px,0,0);transition:opacity .25s;overflow:hidden}
+.peek.on{opacity:1}
+.peek img{width:100%;height:100%;object-fit:cover}
+.idx-note{margin:14px 0 0;font-size:13.5px;opacity:.62}
+
+/* ---------- 04 Next issue ---------- */
+.next{background:var(--green);color:var(--paper)}
+.next .chap{border-color:var(--line-d)}
+.next-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:end}
+.next .vol2{font:700 clamp(96px,19vw,330px)/.78 var(--sans);letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1px rgba(247,244,238,.55);margin:0;text-align:right}
+.rituals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--paper)}
+.rituals section{padding:16px 20px 0 0}
+.rituals section+section{padding-left:20px;border-left:1px solid var(--line-d)}
+.rituals h4{margin:10px 0 8px;font:700 18px/1 var(--sans);letter-spacing:-.03em;text-transform:uppercase}
+.rituals ul{margin:0;padding:0;list-style:none}
+.rituals li{padding:7px 0;border-bottom:1px solid var(--line-d);font-size:14.5px;line-height:1.4}
+.soon{margin-top:26px}
+
+/* ---------- Footer (difference blend over the cover) ---------- */
+.foot{padding:clamp(56px,8vw,120px) 0 28px}
+.foot-mark{margin:0;font:700 clamp(40px,11.2vw,210px)/.8 var(--sans);letter-spacing:-.065em;text-transform:uppercase;color:var(--paper);white-space:nowrap}
+.foot-row{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;margin-top:clamp(36px,5vw,72px);padding-top:14px;border-top:1px solid var(--line-d)}
+.foot-row p{margin:0;max-width:46ch;font-size:14.5px}
+
+/* ---------- Mobile quick-jump ---------- */
+.jump{position:fixed;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:60;display:none;justify-content:space-between;background:var(--paper);color:var(--ink);padding:0 6px;transform:translate3d(0,150%,0);transition:transform .5s var(--ease)}
+.jump.show{transform:none}
+.jump a{flex:1;justify-content:center;font-size:11.5px}
+
+/* ---------- Reveal ---------- */
+.js .rv{opacity:0;transform:translate3d(0,24px,0);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s!important}.d2{transition-delay:.16s!important}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .sec-head{grid-template-columns:minmax(0,1fr)}
+  .pane{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .pane .q{grid-column:1/-1;grid-row:2}
+  .next-grid{grid-template-columns:minmax(0,1fr)}
+  .vol2{text-align:left}
+  .menu{grid-template-columns:minmax(0,1fr)}
+  .menu-media{position:absolute;inset:0;z-index:-1;opacity:.35}
+}
+@media (max-width:760px){
+  .bar .mid{display:none}
+  .bar-in{grid-template-columns:1fr auto}
+  .hero-img::after{background:linear-gradient(180deg,rgba(23,26,24,.3),rgba(23,26,24,0) 30%,rgba(23,26,24,.72))}
+  .hero-img img{object-position:60% 50%}
+  .h1{align-self:end;margin-bottom:28px}
+  .hero-foot{grid-template-columns:minmax(0,1fr);gap:14px}
+  .hero-foot .tip{order:2}.hero-foot .meta{display:none}
+  .card{flex-basis:76vw}
+  .look-bar{grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px}
+  .look-bar .hint{display:none}
+  .pane{grid-template-columns:minmax(0,1fr)}
+  .pane .q{grid-row:auto}
+  .rituals{grid-template-columns:minmax(0,1fr)}
+  .rituals section+section{padding-left:0;border-left:0;border-top:1px solid var(--line-d);margin-top:16px}
+  .jump{display:flex}
+  body{padding-bottom:70px}
+  .idx thead{display:none}
+  .idx tr{display:grid;grid-template-columns:44px minmax(0,1fr);padding:14px 0;border-bottom:1px solid var(--line)}
+  .idx td{border:0;padding:3px 0;font-size:14px}
+  .idx td:first-child{grid-row:span 4;padding-top:6px;width:auto}
+  .idx td:last-child{text-align:left}
+  .idx td[data-l]:not(.pc):not(:first-child)::before{content:attr(data-l) " — ";font:500 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;opacity:.62}
+  .idx tbody tr:hover{background:none;color:inherit}
+  .idx tbody tr:hover td:first-child{padding-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .pre{display:none}
+  .mq{overflow-x:auto}.mq-track{animation:none!important}
+  .hero-img .par{transform:none!important}
+  .js .rv{opacity:1;transform:none}
+  .js .h1 span>i{transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ PRELOADER (skipped with reduced motion / no JS) ============ -->
+<div class="pre" aria-hidden="true">
+  <div class="pre-mark"><span>Artichoke.bite</span></div>
+  <div class="pre-row"><span class="lbl">[ Vol. 01 — Kept close in the cold ]</span><span class="pre-n" id="preN">000</span></div>
+</div>
+
+<!-- ============ FIXED HEADER — frosted glass keeps it legible on dark & light ============ -->
+<header class="bar">
+  <div class="bar-in">
+    <a class="mark" href="#campaign" aria-label="artichoke.bite — back to top">Artichoke.bite</a>
+    <span class="mid lbl">[ Vol. 01 — Winter ]</span>
+    <button class="menu-btn bk" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">[ <span id="menuLbl">&nbsp;Menu&nbsp;</span> ]</button>
+  </div>
+  <div class="prog" aria-hidden="true"></div>
+</header>
+
+<!-- ============ DIRECTOR'S-CUT MENU — each chapter swaps its own image ============ -->
+<div class="menu" id="menu" inert>
+  <ul class="menu-list">
+    <li><a href="#campaign" data-i="0"><sup>01</sup>Campaign</a></li>
+    <li><a href="#layers" data-i="1"><sup>02</sup>Layers</a></li>
+    <li><a href="#index" data-i="2"><sup>03</sup>Index</a></li>
+    <li><a href="#next" data-i="3"><sup>04</sup>Next Issue</a></li>
+  </ul>
+  <figure class="menu-media" aria-hidden="true">
+    <img class="on" data-from="#coverImg" alt="" width="800" height="1215" decoding="async">
+    <img data-from="#imgKnits" alt="" width="600" height="800" decoding="async">
+    <img data-from="#imgOverall" alt="" width="600" height="800" decoding="async">
+    <img data-from="#imgCarrier" alt="" width="600" height="800" decoding="async">
+  </figure>
+  <span class="menu-foot lbl mute">Made slowly in Germany</span>
+</div>
+
+<main>
+<!-- ============ 01 / CAMPAIGN COVER ============ -->
+<section class="hero dark" id="campaign" aria-labelledby="h-campaign">
+  <!-- COVER IMAGE: img/cover-800 / cover-1400 (.webp + .jpg), ratio ≈ 2:3 -->
+  <figure class="hero-img">
+    <div class="par" data-parallax>
+      <picture>
+        <source type="image/webp" srcset="img/cover-800.webp 800w, img/cover-1400.webp 1400w" sizes="100vw">
+        <img id="coverImg" src="img/cover-1400.jpg" alt="A hand resting on a baby's back as he pushes up in a striped body, lying on a pale blue cable-knit sweater" width="1400" height="2126" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+  </figure>
+
+  <div class="hero-top">
+    <span class="lbl">[ 01 ] Campaign</span>
+    <span class="lbl">Vol. 01 — Cover</span>
+  </div>
+
+  <h1 class="h1" id="h-campaign"><span><i>Kept close</i></span><span><i><em>in the cold</em></i></span></h1>
+
+  <div class="hero-foot">
+    <p class="note"><span class="lbl mute">[ Side note ]</span>Slow winter dressing starts at the skin: fine wool underneath, a <em>second-life</em> knit in the middle, Wollwalk on the outside — and a walk long enough that nobody is in a hurry.</p>
+    <a class="tip lbl" href="#layers"><span class="dot" aria-hidden="true"></span>tip: scroll or drag to explore</a>
+    <span class="meta lbl mute">Shot on slow mornings<br>Germany</span>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="mq" aria-label="Themes: silk-wool, secondhand, Wollwalk, postpartum warmth, natural fibers, slow rhythm">
+  <div class="mq-track">
+    <div class="mq-g"><span>Silk-Wool</span><s>[ ✕ ]</s><span>Secondhand</span><s>[ ✕ ]</s><span>Wollwalk</span><s>[ ✕ ]</s><span>Postpartum Warmth</span><s>[ ✕ ]</s><span>Natural Fibers</span><s>[ ✕ ]</s><span>Slow Rhythm</span><s>[ ✕ ]</s><span>Kept Close</span><s>[ ✕ ]</s><span>Merino</span><s>[ ✕ ]</s></div>
+    <div class="mq-g" aria-hidden="true"><span>Silk-Wool</span><s>[ ✕ ]</s><span>Secondhand</span><s>[ ✕ ]</s><span>Wollwalk</span><s>[ ✕ ]</s><span>Postpartum Warmth</span><s>[ ✕ ]</s><span>Natural Fibers</span><s>[ ✕ ]</s><span>Slow Rhythm</span><s>[ ✕ ]</s><span>Kept Close</span><s>[ ✕ ]</s><span>Merino</span><s>[ ✕ ]</s></div>
+  </div>
+</div>
+
+<!-- ============ 02 / THE LAYER EDIT — drag-through lookbook ============ -->
+<section class="sec dark" id="layers" aria-labelledby="h-layers">
+  <div class="wrap">
+    <div class="chap rv"><span class="lbl">[ 02 ] The Layer Edit</span><span class="lbl mute">Four pieces · skin to sky</span></div>
+    <div class="sec-head">
+      <h2 class="h2 rv" id="h-layers">Four layers, <em>one slow morning</em></h2>
+      <p class="rv d1">Dress from the skin outward. Each layer does one job, and the whole stack breathes — so a long walk in the cold stays warm, dry and unhurried.</p>
+    </div>
+  </div>
+
+  <div class="look" role="tablist" aria-label="Layers">
+    <button class="card" role="tab" id="t1" aria-controls="p1" aria-selected="true">
+      <span class="pic"><span class="tag lbl">[ Viewing ]</span>
+        <picture><source type="image/webp" srcset="img/base-600.webp 600w, img/base-1080.webp 1080w" sizes="(max-width:760px) 76vw, 30vw"><img id="imgBase" src="img/base-1080.jpg" alt="Striped body and navy ribbed tights laid on a white quilted play mat" width="1080" height="1440" decoding="async"></picture>
+        <!-- HOVER / ACTIVE CLIP: vid/base.mp4 (H.264, muted loop) — plays when this card is hovered or selected -->
+        <span class="live lbl">Playing</span>
+        <video class="clip" src="vid/base.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      </span>
+      <span class="card-cap"><span class="t">Base Layer</span><span class="n">[ 01 ]</span></span>
+    </button>
+    <button class="card" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">
+      <span class="pic"><span class="tag lbl">[ Viewing ]</span>
+        <picture><source type="image/webp" srcset="img/knits-600.webp 600w, img/knits-1080.webp 1080w" sizes="(max-width:760px) 76vw, 30vw"><img id="imgKnits" src="img/knits-1080.jpg" alt="Secondhand argyle knits, wool trousers, suede mittens and booties draped over a dark wooden bench" width="1080" height="1440" decoding="async"></picture>
+        <!-- HOVER / ACTIVE CLIP: vid/knits.mp4 (H.264, muted loop) — plays when this card is hovered or selected -->
+        <span class="live lbl">Playing</span>
+        <video class="clip" src="vid/knits.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      </span>
+      <span class="card-cap"><span class="t">Second-Life Mid Layer</span><span class="n">[ 02 ]</span></span>
+    </button>
+    <button class="card" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">
+      <span class="pic"><span class="tag lbl">[ Viewing ]</span>
+        <picture><source type="image/webp" srcset="img/overall-600.webp 600w, img/overall-1080.webp 1080w" sizes="(max-width:760px) 76vw, 30vw"><img id="imgOverall" src="img/overall-1080.jpg" alt="Grey wool overall with a pale bonnet, resting on a wooden bench" width="1080" height="1440" decoding="async"></picture>
+        <!-- HOVER / ACTIVE CLIP: vid/overall.mp4 (H.264, muted loop) — plays when this card is hovered or selected -->
+        <span class="live lbl">Playing</span>
+        <video class="clip" src="vid/overall.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      </span>
+      <span class="card-cap"><span class="t">Wollwalk Outer Layer</span><span class="n">[ 03 ]</span></span>
+    </button>
+    <button class="card" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">
+      <span class="pic"><span class="tag lbl">[ Viewing ]</span>
+        <picture><source type="image/webp" srcset="img/carrier-600.webp 600w, img/carrier-1080.webp 1080w" sizes="(max-width:760px) 76vw, 30vw"><img id="imgCarrier" src="img/carrier-1080.jpg" alt="Patterned Ergobaby carrier hanging on a pale wooden wall" width="1080" height="1440" decoding="async"></picture>
+      </span>
+      <span class="card-cap"><span class="t">Carrier &amp; Bag Blanket</span><span class="n">[ 04 ]</span></span>
+    </button>
+  </div>
+
+  <div class="wrap">
+    <div class="look-bar">
+      <button class="bk back" id="lookPrev" type="button">[ <span class="ar">←</span>&nbsp;Prev ]</button>
+      <span class="track" aria-hidden="true"><i id="trackBar"></i></span>
+      <span class="count" aria-live="polite"><span id="count">01</span> / 04</span>
+      <button class="bk" id="lookNext" type="button">[ Next&nbsp;<span class="ar">→</span> ]</button>
+      <span class="hint lbl mute">[ Drag · click · ← → ]</span>
+    </div>
+
+    <div class="detail">
+      <article class="pane on" role="tabpanel" id="p1" aria-labelledby="t1">
+        <div><span class="lbl mute">Layer 01 — Base</span><h3>Striped long-sleeve body</h3><p class="sub">Petit Piao, Coffee Bean / Dark Off White — next to skin, day and night.</p></div>
+        <blockquote class="q">“Skin first. Everything else is just weather.”</blockquote>
+        <div>
+          <dl class="notes">
+            <div><dt class="lbl">Fiber</dt><dd>Fine rib knit, soft and highly stretchy</dd></div>
+            <div><dt class="lbl">Why</dt><dd>The layer that touches new skin — it should breathe and move</dd></div>
+            <div><dt class="lbl">Detail</dt><dd>Shoulder snaps for easy dressing, three snaps at the bottom</dd></div>
+          </dl>
+          <a class="bk out" href="https://luxkids.dk/collections/petit-piao-1/products/body-l-s-modal-bodystockings-coffee-bean-dark-off-white" target="_blank" rel="noopener">[ Visit Petit Piao&nbsp;<span class="ar">→</span> ]</a>
+        </div>
+      </article>
+
+      <article class="pane" role="tabpanel" id="p2" aria-labelledby="t2" aria-hidden="true" inert>
+        <div><span class="lbl mute">Layer 02 — Mid</span><h3>Second-life argyle knits</h3><p class="sub">Sweater, trousers, mittens and booties — all handed down.</p></div>
+        <blockquote class="q">“The best knits arrive pre-loved — broken in, pilled a little, and kinder for it.”</blockquote>
+        <div>
+          <dl class="notes">
+            <div><dt class="lbl">Fiber</dt><dd>Knitwear, secondhand — wool where you can find it</dd></div>
+            <div><dt class="lbl">Search</dt><dd><em>“Strickpullover Wolle 74/80”</em>, filter by condition</dd></div>
+            <div><dt class="lbl">Care</dt><dd>Air out instead of washing; de-pill with a wool comb</dd></div>
+          </dl>
+          <a class="bk out" href="https://www.vinted.de" target="_blank" rel="noopener">[ Explore Vinted DE&nbsp;<span class="ar">→</span> ]</a>
+        </div>
+      </article>
+
+      <article class="pane" role="tabpanel" id="p3" aria-labelledby="t3" aria-hidden="true" inert>
+        <div><span class="lbl mute">Layer 03 — Outer</span><h3>Wollwalk overall</h3><p class="sub">Hinzling — the German winter classic, hands and feet tucked in.</p></div>
+        <blockquote class="q">“Wind-soft and sleet-shrugging, warm enough for the long way round.”</blockquote>
+        <div>
+          <dl class="notes">
+            <div><dt class="lbl">Fiber</dt><dd>100% merino-quality wool, mulesing-free</dd></div>
+            <div><dt class="lbl">Why</dt><dd>Warm, breathable and temperature-regulating</dd></div>
+            <div><dt class="lbl">Note</dt><dd>Water-resistant, not waterproof — add a shell in steady rain</dd></div>
+          </dl>
+          <a class="bk out" href="https://hinzling.de/collections/wollwalk-overall" target="_blank" rel="noopener">[ Visit Hinzling&nbsp;<span class="ar">→</span> ]</a>
+        </div>
+      </article>
+
+      <article class="pane" role="tabpanel" id="p4" aria-labelledby="t4" aria-hidden="true" inert>
+        <div><span class="lbl mute">Layer 04 — Carry</span><h3>Carrier &amp; bag blanket</h3><p class="sub">Ergobaby Adapt — body warmth is the oldest layer there is.</p></div>
+        <blockquote class="q">“Close enough to hear her breathing. Warm enough to stay out until the light goes.”</blockquote>
+        <div>
+          <dl class="notes">
+            <div><dt class="lbl">Fiber</dt><dd>Cotton carrier, with a wool cover or Fußsack over the top</dd></div>
+            <div><dt class="lbl">Why</dt><dd>Shared warmth — baby needs one layer less inside the cover</dd></div>
+            <div><dt class="lbl">Check</dt><dd>Feel the back of the neck: warm and dry, never sweaty</dd></div>
+          </dl>
+          <a class="bk out" href="https://ergobaby.com/de-de/products/adapt-babytrage?variant=51336823243040" target="_blank" rel="noopener">[ Visit Ergobaby&nbsp;<span class="ar">→</span> ]</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 / EDITORIAL INDEX ============ -->
+<section class="sec" id="index" aria-labelledby="h-index">
+  <div class="wrap">
+    <div class="chap rv"><span class="lbl">[ 03 ] Editorial Index</span><span class="lbl mute">Pieces · materials · where to look</span></div>
+    <div class="sec-head">
+      <h2 class="h2 rv" id="h-index">The index, <em>at a glance</em></h2>
+      <p class="rv d1">Everything in this issue, ruled and listed. No prices, no carts — just where each piece comes from and what it’s made of.</p>
+    </div>
+    <table class="idx rv">
+      <thead><tr><th>No.</th><th>Piece</th><th>Layer</th><th>Material</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr data-img="#coverImg"><td>01</td><td class="pc">Long-sleeve body<em>Petit Piao, Coffee Bean / Dark Off White</em></td><td>Base</td><td>Fine rib knit</td><td><a class="bk" href="https://luxkids.dk/collections/petit-piao-1/products/body-l-s-modal-bodystockings-coffee-bean-dark-off-white" target="_blank" rel="noopener">[ Petit Piao&nbsp;<span class="ar">→</span> ]</a></td></tr>
+        <tr data-img="#imgBase"><td>02</td><td class="pc">Ribbed tights<em>navy, footed</em></td><td>Base</td><td>Wool rib</td><td><a class="bk" href="https://www.vinted.de" target="_blank" rel="noopener">[ Vinted DE&nbsp;<span class="ar">→</span> ]</a></td></tr>
+        <tr data-img="#imgKnits"><td>03</td><td class="pc">Argyle sweater &amp; trousers<em>secondhand, two winters in</em></td><td>Mid</td><td>Knit</td><td><a class="bk" href="https://www.vinted.de" target="_blank" rel="noopener">[ Vinted DE&nbsp;<span class="ar">→</span> ]</a></td></tr>
+        <tr data-img="#imgKnits"><td>04</td><td class="pc">Suede mittens &amp; booties<em>on a string, never lost</em></td><td>Extremities</td><td>Suede, knit cuff</td><td><a class="bk" href="https://www.vinted.de" target="_blank" rel="noopener">[ Vinted DE&nbsp;<span class="ar">→</span> ]</a></td></tr>
+        <tr data-img="#imgOverall"><td>05</td><td class="pc">Wollwalk overall<em>Hinzling, fold-over cuffs</em></td><td>Outer</td><td>Merino wool</td><td><a class="bk" href="https://hinzling.de/collections/wollwalk-overall" target="_blank" rel="noopener">[ Hinzling&nbsp;<span class="ar">→</span> ]</a></td></tr>
+        <tr data-img="#imgCarrier"><td>06</td><td class="pc">Adapt baby carrier<em>Ergobaby, front carry</em></td><td>Carry</td><td>Cotton</td><td><a class="bk" href="https://ergobaby.com/de-de/products/adapt-babytrage?variant=51336823243040" target="_blank" rel="noopener">[ Ergobaby&nbsp;<span class="ar">→</span> ]</a></td></tr>
+      </tbody>
+    </table>
+    <p class="idx-note">Vol. 01 pieces. Check materials against each label before publishing.</p>
+  </div>
+  <div class="peek" aria-hidden="true"><img alt="" width="180" height="240" decoding="async"></div>
+</section>
+
+<!-- ============ 04 / NEXT ISSUE ============ -->
+<section class="sec next" id="next" aria-labelledby="h-next">
+  <div class="wrap">
+    <div class="chap rv"><span class="lbl">[ 04 ] Next Issue</span><span class="lbl mute">Vol. 02 — in the new year</span></div>
+    <div class="next-grid sec-head" style="padding-bottom:0">
+      <h2 class="h2 rv" id="h-next">Winter skin <em>rituals</em></h2>
+      <!-- Optional: swap this numeral for a teaser photo — <figure class="pic" style="aspect-ratio:4/5"><img src="data:… or img/vol02.webp" alt="…" width="1080" height="1350" loading="lazy"></figure> -->
+      <p class="vol2 rv d1" aria-hidden="true">V.02</p>
+    </div>
+    <p class="rv" style="max-width:60ch;margin:28px 0 0;font-size:15.5px;opacity:.85">Postpartum &amp; winter skin, slowly. Rich plant oils, raw lanolin and shea, and tactile natural tools for sensitive baby and mother skin.</p>
+    <div class="rituals rv">
+      <section><span class="lbl">[ 01 ]</span><h4>Botanical oils &amp; butters</h4><ul><li>Sweet almond &amp; sunflower seed oil</li><li>Raw lanolin &amp; unrefined shea butter</li><li>Waterless moisture for dry cheeks &amp; hands</li></ul></section>
+      <section><span class="lbl">[ 02 ]</span><h4>Weleda calendula care</h4><ul><li>Wind &amp; weather protection balm</li><li>Fragrance-free calendula face &amp; body care</li><li>Trusted, simple formulas for delicate skin</li></ul></section>
+      <section><span class="lbl">[ 03 ]</span><h4>Natural bath &amp; hair tools</h4><ul><li>Soft natural sea sponge for warm baths</li><li>Gentle goat-hair / wool baby brush</li><li>Slow evening care rituals</li></ul></section>
+    </div>
+    <p class="soon lbl">[ Vol. 02 · Winter Skin Rituals · Coming soon ]</p>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER — solid ink ============ -->
+<footer class="foot dark">
+  <div class="wrap">
+    <p class="foot-mark">Artichoke.bite</p>
+    <div class="foot-row">
+      <p>An editorial lookbook on slow living, postpartum care and a secondhand-first family wardrobe.</p>
+      <span class="lbl">Made slowly in Germany</span>
+      <span class="lbl">© <span data-year>2026</span> artichoke.bite</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="jump" aria-label="Quick jump">
+  <a class="bk" href="#campaign">[ 01 ]</a><a class="bk" href="#layers">[ 02 ]</a><a class="bk" href="#index">[ 03 ]</a><a class="bk" href="#next">[ 04 ]</a><a class="bk" href="#campaign" aria-label="Back to top">[ ↑ ]</a>
+</nav>
+
+<script>
+{
+  const d = document, root = d.documentElement;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const hero = d.querySelector('.hero');
+
+  /* ---- Preloader: counts to 100 while the cover loads, then wipes up ---- */
+  const pre = d.querySelector('.pre');
+  const preN = d.getElementById('preN');
+  const cover = d.getElementById('coverImg');
+  const reveal = () => hero.classList.add('loaded');
+  if (rm.matches || !pre) { if (pre) pre.remove(); reveal(); }
+  else {
+    let ready = cover.complete, t0 = performance.now(), done = false;
+    cover.addEventListener('load', () => { ready = true; }, { once: true });
+    cover.addEventListener('error', () => { ready = true; }, { once: true });
+    const finish = () => {
+      if (done) return; done = true;
+      preN.textContent = '100';
+      pre.classList.add('out');
+      setTimeout(reveal, 250);
+      setTimeout(() => pre.remove(), 1100);
+    };
+    const step = now => {
+      const p = Math.min(1, (now - t0) / 1100);
+      const shown = Math.floor((ready ? p : Math.min(p, .9)) * 100);
+      preN.textContent = String(shown).padStart(3, '0');
+      if (p >= 1 && ready) finish(); else if (!done) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    setTimeout(finish, 3000); // never block longer than 3s
+  }
+
+  /* ---- Scroll: progress hairline, cover parallax, quick-jump ---- */
+  const prog = d.querySelector('.prog');
+  const par = d.querySelector('[data-parallax]');
+  const jump = d.querySelector('.jump');
+  let ticking = false;
+  const onFrame = () => {
+    ticking = false;
+    const max = root.scrollHeight - innerHeight;
+    prog.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
+    if (par && !rm.matches && scrollY < innerHeight * 1.2) par.style.transform = 'translate3d(0,' + (scrollY * .12).toFixed(1) + 'px,0)';
+    jump.classList.toggle('show', scrollY > innerHeight * .6);
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(onFrame); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onFrame();
+
+  /* ---- Reveals ---- */
+  const rvs = d.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window && !rm.matches) {
+    const revealIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: .05 });
+    rvs.forEach(el => revealIO.observe(el));
+  } else rvs.forEach(el => el.classList.add('in'));
+
+  /* ---- Director's-cut menu ---- */
+  const menu = d.getElementById('menu'), menuBtn = d.getElementById('menuBtn'), menuLbl = d.getElementById('menuLbl');
+  const menuImgs = [...menu.querySelectorAll('.menu-media img')];
+  const srcOf = sel => { const im = d.querySelector(sel); return im ? (im.currentSrc || im.src) : ''; };
+  const fillMenu = () => menuImgs.forEach(im => { if (!im.getAttribute('src')) { const u = srcOf(im.dataset.from); if (u) im.src = u; } });
+  addEventListener('load', fillMenu);
+  const menuLinks = [...menu.querySelectorAll('.menu-list a')];
+  const setMenu = open => {
+    menu.classList.toggle('open', open);
+    if (open) menu.removeAttribute('inert'); else menu.setAttribute('inert', '');
+    menuBtn.setAttribute('aria-expanded', open);
+    root.classList.toggle('menu-open', open);
+    menuLbl.innerHTML = open ? '&nbsp;Close&nbsp;' : '&nbsp;Menu&nbsp;';
+    if (open) fillMenu();
+    if (open) setTimeout(() => menuLinks[0].focus({ preventScroll: true }), 300); else menuBtn.focus({ preventScroll: true });
+  };
+  menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  const showImg = i => menuImgs.forEach((im, k) => im.classList.toggle('on', k === i));
+  menuLinks.forEach(a => {
+    const i = +a.dataset.i;
+    a.addEventListener('mouseenter', () => showImg(i));
+    a.addEventListener('focus', () => showImg(i));
+    a.addEventListener('click', () => setMenu(false));
+  });
+  d.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) setMenu(false); });
+
+  /* ---- Lookbook carousel + detail panes ---- */
+  const look = d.querySelector('.look');
+  const cards = [...look.querySelectorAll('[role="tab"]')];
+  const panes = [...d.querySelectorAll('.pane')];
+  const count = d.getElementById('count');
+  const trackBar = d.getElementById('trackBar');
+  let cur = 0;
+  const select = (i, focus) => {
+    i = (i + cards.length) % cards.length; cur = i;
+    cards.forEach((c, k) => { const on = k === i; c.setAttribute('aria-selected', on); c.tabIndex = on ? 0 : -1; });
+    panes.forEach((p, k) => {
+      const on = k === i; p.classList.toggle('on', on);
+      if (on) { p.removeAttribute('aria-hidden'); p.removeAttribute('inert'); } else { p.setAttribute('aria-hidden', 'true'); p.setAttribute('inert', ''); }
+    });
+    count.textContent = String(i + 1).padStart(2, '0');
+    const c = cards[i];
+    const left = c.offsetLeft - look.offsetLeft - parseFloat(getComputedStyle(look).paddingLeft);
+    look.scrollTo({ left: Math.max(0, left), behavior: rm.matches ? 'auto' : 'smooth' });
+    if (focus) c.focus({ preventScroll: true });
+    updateClips();
+  };
+  /* Hover / active video clips: play on hover (mouse) or when the card is selected, pause otherwise and when offscreen */
+  let hovered = null, lookInView = false;
+  function updateClips() {
+    cards.forEach(c => {
+      const v = c.querySelector('video.clip');
+      if (!v) return;
+      const want = !rm.matches && lookInView && (c === hovered || c.getAttribute('aria-selected') === 'true');
+      if (want) { if (v.paused) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } }
+      else { if (!v.paused) v.pause(); c.classList.remove('playing'); }
+    });
+  }
+  cards.forEach(c => {
+    const v = c.querySelector('video.clip');
+    if (!v) return;
+    v.addEventListener('playing', () => c.classList.add('playing'));
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+      c.addEventListener('mouseenter', () => { hovered = c; updateClips(); });
+      c.addEventListener('mouseleave', () => { if (hovered === c) hovered = null; updateClips(); });
+    }
+  });
+  if ('IntersectionObserver' in window) {
+    const clipIO = new IntersectionObserver(es => { lookInView = es[0].isIntersecting; updateClips(); }, { threshold: .2 });
+    clipIO.observe(look);
+  } else { lookInView = true; }
+
+  cards.forEach((c, i) => c.addEventListener('click', () => select(i)));
+  d.getElementById('lookPrev').addEventListener('click', () => select(cur - 1));
+  d.getElementById('lookNext').addEventListener('click', () => select(cur + 1));
+  look.addEventListener('keydown', e => {
+    const map = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: cards.length - 1 };
+    if (e.key in map) { e.preventDefault(); select(map[e.key], true); }
+  });
+  const syncTrack = () => {
+    const max = look.scrollWidth - look.clientWidth;
+    const vis = look.clientWidth / look.scrollWidth;
+    const p = max > 0 ? look.scrollLeft / max : 0;
+    trackBar.style.transform = 'translate3d(' + (p * (1 - vis) * 100).toFixed(2) + '%,0,0) scaleX(' + vis.toFixed(3) + ')';
+  };
+  trackBar.style.transformOrigin = '0 50%';
+  look.addEventListener('scroll', () => requestAnimationFrame(syncTrack), { passive: true });
+  addEventListener('resize', syncTrack); syncTrack();
+
+  /* Mouse drag-to-scroll (touch uses native swipe) */
+  let down = false, moved = false, sx = 0, sl = 0, pid = null;
+  look.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; down = true; moved = false; sx = e.clientX; sl = look.scrollLeft; pid = e.pointerId; });
+  look.addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - sx;
+    if (!moved && Math.abs(dx) > 6) { moved = true; look.classList.add('drag'); try { look.setPointerCapture(pid); } catch (_) {} }
+    if (moved) { look.scrollLeft = sl - dx; e.preventDefault(); }
+  });
+  const endDrag = () => { if (!down) return; down = false; look.classList.remove('drag'); try { if (look.hasPointerCapture(pid)) look.releasePointerCapture(pid); } catch (_) {} };
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => look.addEventListener(ev, endDrag));
+  look.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  look.addEventListener('dragstart', e => e.preventDefault());
+
+  /* ---- Index: cursor-following image peek (mouse only) ---- */
+  const peek = d.querySelector('.peek'), peekImg = peek.querySelector('img');
+  const rows = [...d.querySelectorAll('.idx tbody tr')];
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !rm.matches) {
+    let tx = 0, ty = 0, x = 0, y = 0, live = false;
+    const loop = () => {
+      x += (tx - x) * .18; y += (ty - y) * .18;
+      peek.style.transform = 'translate3d(' + (x + 24).toFixed(1) + 'px,' + (y - 120).toFixed(1) + 'px,0)';
+      if (live) requestAnimationFrame(loop);
+    };
+    rows.forEach(r => {
+      r.addEventListener('mouseenter', e => {
+        const u = srcOf(r.dataset.img); if (u && peekImg.src !== u) peekImg.src = u;
+        if (!live) { x = tx = e.clientX; y = ty = e.clientY; live = true; requestAnimationFrame(loop); }
+        peek.classList.add('on');
+      });
+      r.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+    });
+    d.querySelector('.idx tbody').addEventListener('mouseleave', () => { peek.classList.remove('on'); live = false; });
+  }
+
+  /* ---- Mobile index labels + year ---- */
+  const heads = [...d.querySelectorAll('.idx thead th')].map(th => th.textContent);
+  rows.forEach(tr => [...tr.cells].forEach((td, i) => { td.dataset.l = heads[i] || ''; }));
+  d.querySelectorAll('[data-year]').forEach(n => { n.textContent = new Date().getFullYear(); });
+}
+</script>
+</body>
+</html>

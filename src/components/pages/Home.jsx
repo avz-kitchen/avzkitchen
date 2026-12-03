@@ -41,14 +41,26 @@ const Home = ({ locale = "en" }) => {
 
           <div className="giant-name-container">
             <div className="hero-video-shell" ref={videoRef}>
+              <img
+                className="hero-video-poster"
+                src="/optimized/hero.webp"
+                alt="AVZ Kitchen hero illustration"
+                width="840"
+                height="840"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
               <video
                 className="hero-video"
                 src="/optimized/avz-ktichening.webm"
+                poster="/optimized/hero.webp"
                 autoPlay
                 muted
                 loop
                 playsInline
                 preload="metadata"
+                aria-label="Animated AVZ Kitchen showcase"
               />
             </div>
           </div>
