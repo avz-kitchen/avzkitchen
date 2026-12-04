@@ -1,25 +1,28 @@
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet";
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
+import { LazyMotion } from "framer-motion";
+
+const loadMotionFeatures = () => import("./motionFeatures").then((mod) => mod.default);
 import Preloader from "./components/loader/Preloader";
 import Navbar from "./components/navbar/Navbar";
 import Home from "./components/pages/Home";
-import Portfolio from "./components/pages/Portfolio";
+const Portfolio = lazy(() => import("./components/pages/Portfolio"));
 import ContactSection from "./components/contactSection/ContactSection";
 import Footer from "./components/footer/Footer";
 import portfolioData from "./data/data.json";
-import ProjectDetailRouter from "./components/ProjectDetailRouter";
-import About from "./components/pages/About";
-import Resume from "./components/pages/Resume";
-import UXPortfolio from "./components/pages/uxportfolio";
+const ProjectDetailRouter = lazy(() => import("./components/ProjectDetailRouter"));
+const About = lazy(() => import("./components/pages/About"));
+const Resume = lazy(() => import("./components/pages/Resume"));
+const UXPortfolio = lazy(() => import("./components/pages/uxportfolio"));
 import ScrollToTop from "./components/others/ScrollToTop";
-import ServicesPage from "./components/pages/ServicesPage";
-import QuickAuditPage from "./components/pages/QuickAuditPage";
-import ServiceLandingPage from "./components/pages/ServiceLandingPage";
-import ShopifyDesignPage from "./components/pages/ShopifyDesignPage";
+const ServicesPage = lazy(() => import("./components/pages/ServicesPage"));
+const QuickAuditPage = lazy(() => import("./components/pages/QuickAuditPage"));
+const ServiceLandingPage = lazy(() => import("./components/pages/ServiceLandingPage"));
+const ShopifyDesignPage = lazy(() => import("./components/pages/ShopifyDesignPage"));
 import "./App.scss";
-import DataPrivacy from "./components/pages/DataPrivacy";
-import LegalPage from "./components/pages/LegalPage";
+const DataPrivacy = lazy(() => import("./components/pages/DataPrivacy"));
+const LegalPage = lazy(() => import("./components/pages/LegalPage"));
 import { getLocaleFromPath } from "./i18n/content";
 import { loadUmamiScript } from "./umami";
 
@@ -214,6 +217,7 @@ export const AppRoutes = () => {
         <ScrollToTop />
         <Navbar locale={locale} />
         <main id="main-content" className="page-wrapper" tabIndex="-1">
+          <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<Home locale={locale} />} />
             <Route path="/de" element={<Home locale="de" />} />
@@ -250,6 +254,7 @@ export const AppRoutes = () => {
             <Route path="/legal" element={<LegalPage locale={locale} />} />
             <Route path="/de/legal" element={<LegalPage locale="de" />} />
           </Routes>
+          </Suspense>
         </main>
         <Footer locale={locale} />
       </div>
@@ -263,7 +268,9 @@ export const AppRoutes = () => {
 export default function AppWrapper() {
   return (
     <Router>
-      <AppRoutes />
+      <LazyMotion features={loadMotionFeatures}>
+        <AppRoutes />
+      </LazyMotion>
     </Router>
   );
 }

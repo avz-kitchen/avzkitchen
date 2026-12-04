@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useCallback, Suspense, lazy } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import "./navbar.scss";
 
@@ -104,14 +104,14 @@ const Navbar = ({ locale = "en" }) => {
         <div className="wrapper">
           <div className="brand-stack">
             <Link to={getLocalizedPath("/", locale)}>
-              <motion.span
+              <m.span
                 initial={{ opacity: 0, scale: 0.5 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5 }}
                 className="logo"
               >
                 AVZKITCHEN
-              </motion.span>
+              </m.span>
             </Link>
 
             <div className="subheader-row">
@@ -136,7 +136,7 @@ const Navbar = ({ locale = "en" }) => {
                     }}
                   >
                     {activeTab === tab.id && (
-                      <motion.span
+                      <m.span
                         layoutId="bubble"
                         className="active-indicator"
                         style={{ borderRadius: 9999 }}
@@ -158,7 +158,7 @@ const Navbar = ({ locale = "en" }) => {
 
       {/* Backdrop overlay */}
       {menuOpen && (
-        <motion.div
+        <m.div
           className="nav-backdrop"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -189,7 +189,7 @@ const Navbar = ({ locale = "en" }) => {
                 }}
               >
                 {activeTab === tab.id && (
-                  <motion.span
+                  <m.span
                     layoutId="mobile-bubble"
                     className="active-indicator"
                     style={{ borderRadius: 4 }}

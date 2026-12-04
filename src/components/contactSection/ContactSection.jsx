@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars */
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Helmet } from "react-helmet";
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
@@ -50,7 +50,7 @@ const ContactSection = ({ locale = "en" }) => {
                   <a href="mailto:hello@avzkitchen.com">{getUiText(locale, "contact", "email")}</a>
 
         <div className="formContainer">
-          <motion.form
+          <m.form
             ref={formRef}
             onSubmit={sendEmail}
             initial={{ opacity: 0 }}
@@ -71,7 +71,7 @@ const ContactSection = ({ locale = "en" }) => {
               <p className="success-message">{getUiText(locale, "contact", "success")}</p>
             )}
             <Button variant="primary" type="submit">{getUiText(locale, "contact", "send")}</Button>
-          </motion.form>
+          </m.form>
         </div>
 
       </div>

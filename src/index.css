@@ -5,7 +5,7 @@
 @tailwind utilities;
 
 :root {
-  --font-sans: "DM Sans", sans-serif;
+  --font-sans: "DM Sans Variable", "DM Sans", sans-serif;
   --font-serif: "IBM Plex Serif", serif;
   --font-weight-regular: 400;
   --font-weight-medium: 500;

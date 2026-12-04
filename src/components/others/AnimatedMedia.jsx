@@ -1,4 +1,7 @@
-import { Lottie } from "lottie-react";
+import { lazy, Suspense } from "react";
+
+// Loaded only when a project actually supplies animationData.
+const Lottie = lazy(() => import("lottie-react"));
 
 const AnimatedMedia = ({
   image,
@@ -21,6 +24,7 @@ const AnimatedMedia = ({
           ...style,
         }}
       >
+        <Suspense fallback={null}>
         <Lottie
           src={animationData}
           loop
@@ -38,6 +42,7 @@ const AnimatedMedia = ({
             transformOrigin: "center center",
           }}
         />
+        </Suspense>
       </div>
     );
   }

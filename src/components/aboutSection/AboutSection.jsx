@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import { useRef, useState, useEffect } from "react";
 import "../../App.scss";
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import GridLayout from "../others/GridLayout";
 import Button from "../others/Button";
 import { Link } from "react-router-dom";
@@ -34,7 +34,7 @@ const AboutSection = ({ isAboutPage, locale = "en" }) => {
           <div className="title">
             <h2 aria-label={roleLabels.join(", ")}>
               {getUiText(locale, "bio", "rolePrefix") || "a"} {"< "}
-              <motion.b>{roleLabels[currentRole]}</motion.b> {">"}
+              <m.b>{roleLabels[currentRole]}</m.b> {">"}
             </h2>
           </div>
         </div>

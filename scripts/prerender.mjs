@@ -132,13 +132,18 @@ function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });
 }
 
+// Read the untouched Vite shell once: rendering '/' overwrites dist/index.html,
+// and re-reading it would leak the homepage canonical into every other route.
+const shell = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8')
+  .replace(/\s*<meta name="robots"[^>]*>/gi, '')
+  .replace(/\s*<link rel="canonical"[^>]*>/gi, '');
+
 function renderRoute(route) {
   const basePath = route === '/' ? '/' : route.replace(/\/$/, '');
   const outputPath = route === '/' ? path.join(distDir, 'index.html') : path.join(distDir, basePath, 'index.html');
   const dir = path.dirname(outputPath);
   ensureDir(dir);
 
-  const shell = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
   const meta = routeMeta[route] || routeMeta['/'];
   const { title, description, heading, intro } = meta;
 

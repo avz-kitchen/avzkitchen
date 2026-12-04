@@ -1,5 +1,4 @@
 import "./service.scss"
-import { Accordion, AccordionItem } from "@heroui/react";
 import BlurText from "./../others/BlurText";
 import GridLayout from "./../others/GridLayout";
 import { getUiText } from "../../i18n/content";
@@ -65,17 +64,14 @@ const ServiceSection = ({ locale = "en" }) => {
           className="xxl font-bold mb-8 "
         />
 
-        <Accordion defaultExpandedKeys={["brand-strategy"]} className="w-full max-w-2xl">
-          {translatedServices.map((service) => (
-            <AccordionItem
-              key={service.key}
-              aria-label={service.title}
-              title={service.title}
-            >
-              {service.content}
-            </AccordionItem>
+        <div className="service-accordion w-full max-w-2xl">
+          {translatedServices.map((service, index) => (
+            <details key={service.key} className="service-accordion__item" open={index === 0}>
+              <summary className="service-accordion__title">{service.title}</summary>
+              <p className="service-accordion__content">{service.content}</p>
+            </details>
           ))}
-        </Accordion>
+        </div>
       </GridLayout>
     </section>
   );
