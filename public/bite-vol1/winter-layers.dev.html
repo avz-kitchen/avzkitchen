@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>artichoke.bite — Vol. 01 (v2)</title>
+<meta name="description" content="artichoke.bite Vol. 01 — Kept Close in the Cold. Slow winter dressing, natural fibers and secondhand layers for postpartum life in Germany.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/*
+VOICE   quiet luxury agency: big confident caps, lots of air, nothing shouts but the type.
+IDEA    a production house's portfolio — wordmark box over the cover, pinned 01.–04. "savoir-faire" panel, ruled index.
+PICTURE full-height cover beside a stacked headline; each layer's photo/clip inside the pinned panel.
+COLOUR  oat paper #F4EFE6, sage panel #E2E2D2, winter-sky #D3DEE0 (from the cover), green-black ink #1E2A22, forest #24362B blocks, clay #A0522D accent.
+TYPE    Instrument Sans 500 only — uppercase, very tight tracking for display; sentence case for reading.
+LAYOUT  wordmark+ticker → cover → intro columns → pinned layers → index list → slow note → next issue → rotating CTA → footer.
+*/
+:root{
+  --paper:#F4EFE6;--panel:#E2E2D2;--sky:#D3DEE0;--ink:#1E2A22;--night:#24362B;--clay:#A0522D;
+  --mute:rgba(30,42,34,.74);--faint:rgba(30,42,34,.52);--line:rgba(30,42,34,.16);
+  --sans:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --pad:max(2.6vw,16px);--ease:cubic-bezier(.22,.61,.36,1);--ease2:cubic-bezier(.76,0,.24,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:1.5px solid currentColor;outline-offset:3px}
+.caps{text-transform:uppercase}
+.small{font-size:13px;letter-spacing:.02em;text-transform:uppercase}
+.label{align-self:start;display:inline-grid;justify-items:end;gap:2px;font-size:clamp(15px,1.3vw,20px);letter-spacing:-.02em;text-transform:uppercase;line-height:1}
+.label i{color:var(--clay);font-style:normal;font-size:1.6em;font-weight:400;line-height:.8}
+.mask{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.mask>span{display:block;transition:transform 1.1s var(--ease)}
+.js .rv .mask>span{transform:translate3d(0,105%,0)}
+.js .rv.in .mask>span{transform:none}
+.js .rv .mask:nth-child(2)>span{transition-delay:.08s}.js .rv .mask:nth-child(3)>span{transition-delay:.16s}.js .rv .mask:nth-child(4)>span{transition-delay:.24s}
+.js .fade{opacity:0;transform:translate3d(0,18px,0);transition:opacity .9s var(--ease),transform 1s var(--ease)}
+.js .fade.in{opacity:1;transform:none}
+.link{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;text-transform:uppercase;font-size:13px;letter-spacing:.02em}
+.link .ar{transition:transform .4s var(--ease)}
+.link:hover .ar{transform:translateX(5px)}
+
+/* ---------- Menu button + overlay ---------- */
+.mbtn{position:fixed;z-index:90;top:0;right:var(--pad);width:60px;height:60px;background:var(--night);color:var(--paper);display:grid;place-items:center}
+.mbtn i{position:absolute;left:18px;right:18px;height:1.5px;background:currentColor;transition:transform .5s var(--ease)}
+.mbtn i:first-child{transform:translateY(-4px)}.mbtn i:last-child{transform:translateY(4px)}
+.mbtn[aria-expanded="true"] i:first-child{transform:rotate(45deg)}.mbtn[aria-expanded="true"] i:last-child{transform:rotate(-45deg)}
+.menu{position:fixed;inset:0;z-index:80;background:var(--night);color:var(--paper);visibility:hidden;clip-path:inset(0 0 0 100%);transition:clip-path .9s var(--ease2),visibility 0s linear .9s;display:grid;grid-template-rows:1fr auto;padding:90px var(--pad) 24px}
+.menu.open{visibility:visible;clip-path:inset(0 0 0 0);transition-delay:0s}
+.menu ol{list-style:none;margin:0;padding:0;align-self:center}
+.menu li a{display:flex;align-items:baseline;gap:18px;text-decoration:none;text-transform:uppercase;font-size:clamp(40px,7vw,112px);line-height:.95;letter-spacing:-.055em}
+.menu li a small{font-size:14px;letter-spacing:0;opacity:.6;width:34px}
+.menu ol:hover a{opacity:.35}.menu ol a:hover,.menu ol a:focus-visible{opacity:1}
+.menu a{transition:opacity .35s}
+.menu-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(247,244,238,.2);padding-top:12px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;padding:16px var(--pad) 28px;display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);grid-template-rows:auto 1fr auto;column-gap:0}
+.brand{grid-column:1/3;grid-row:1;position:relative;z-index:3;justify-self:start;background:var(--paper);padding:0 22px 14px 0;max-width:62vw}
+.logo{display:block;text-decoration:none;font-size:clamp(44px,8.2vw,150px);line-height:.82;letter-spacing:-.065em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+.ticker{overflow:hidden;margin-top:14px;font-size:12.5px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ticker div{display:inline-flex;animation:tick 32s linear infinite;will-change:transform}
+.ticker span{padding-right:28px}.ticker span::after{content:"·";padding-left:28px}
+@keyframes tick{to{transform:translate3d(-50%,0,0)}}
+.hero-img{grid-column:2;grid-row:1/4;position:relative;margin:0 0 0 0;overflow:hidden;min-height:520px;background:#c9d4da}
+.hero-img .par{position:absolute;inset:-6% 0;will-change:transform}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.h1{grid-column:1/3;grid-row:3;position:relative;z-index:2;align-self:end;margin:0;font-weight:500;font-size:clamp(48px,6.6vw,118px);line-height:.88;letter-spacing:-.05em;text-transform:uppercase;pointer-events:none}
+.h1 .mask{width:max-content;background:var(--paper);padding-right:.12em}
+.hero-cap{position:absolute;z-index:3;right:calc(var(--pad) + 14px);bottom:42px;background:var(--paper);padding:8px 10px}
+
+/* ---------- Intro ---------- */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,4vw,72px);padding:clamp(80px,12vw,200px) var(--pad) clamp(60px,9vw,150px) calc(var(--pad) + 6vw)}
+.intro-clip{position:relative;margin:0;align-self:start;aspect-ratio:3/4;overflow:hidden;background:var(--panel);max-width:340px;justify-self:end;width:100%}
+.intro-clip img,.intro-clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.intro-clip video{opacity:0;transition:opacity .6s}.intro-clip.playing video{opacity:1}
+.intro-clip .small{position:absolute;left:10px;bottom:10px;background:var(--paper);padding:6px 8px;font-size:11.5px}
+.intro p{margin:0 0 18px;font-size:clamp(17px,1.4vw,20px);line-height:1.6;max-width:36ch}
+
+/* ---------- 01.–04. pinned layers ---------- */
+.sf{position:relative;height:calc(4 * 100vh + 40vh)}
+.sf-pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);padding:60px var(--pad) 60px;overflow:hidden}
+.sf-label{grid-column:1;grid-row:1;justify-self:end;align-self:start;padding:14px 22px 0 0}
+.sf-panel{grid-column:2;grid-row:1;background:var(--panel);border-radius:24% 36% 28% 40% / 30% 26% 38% 34%;animation:blob 18s ease-in-out infinite alternate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);grid-template-rows:auto 1fr auto;padding:clamp(40px,5vw,80px) clamp(36px,4.4vw,80px) clamp(40px,4.4vw,72px) clamp(90px,9vw,150px);gap:20px}
+.sf-nums{display:flex;gap:clamp(14px,2.4vw,40px);grid-column:1;grid-row:1;align-self:start}
+.sf-nums button{font-size:clamp(34px,3.4vw,58px);line-height:1;letter-spacing:-.04em;color:var(--faint);transition:color .5s;min-height:44px}
+.sf-nums button.done{color:var(--ink)}
+.sf-nums button[aria-selected="true"]{color:var(--clay)}
+.sf-media{grid-column:2;grid-row:1/3;position:relative;margin:0;isolation:isolate;width:clamp(200px,22vw,360px);aspect-ratio:3/4;overflow:hidden;background:#c9c8b6;align-self:start}
+.sf-media .fr{position:absolute;inset:0;opacity:0;transform:scale(1.06);transition:opacity .8s var(--ease),transform 1.4s var(--ease)}
+.sf-media .fr.on{opacity:1;transform:none}
+.sf-media img,.sf-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sf-media video{opacity:0;transition:opacity .6s}
+.sf-media .fr.playing video{opacity:1}
+.sf-media .fr.kb img{transform-origin:50% 40%;animation:kb 9s ease-in-out infinite alternate;animation-play-state:paused}
+.sf-media .fr.kb.on img{animation-play-state:running}
+@keyframes kb{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.16) translate3d(-3%,-4%,0)}}
+.sf-bul{grid-column:1/3;grid-row:3;display:grid}
+.sf-bul ul{grid-area:1/1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.sf-bul li{font-size:clamp(14px,1.15vw,17px);line-height:1.3;opacity:0;transform:translate3d(0,12px,0);transition:opacity .45s var(--ease),transform .6s var(--ease);visibility:hidden}
+.sf-bul li::before{content:"-";display:block;margin-bottom:6px}
+.sf-bul ul.on li{opacity:1;transform:none;visibility:visible}
+.sf-bul ul.on li:nth-child(2){transition-delay:.06s}.sf-bul ul.on li:nth-child(3){transition-delay:.12s}.sf-bul ul.on li:nth-child(4){transition-delay:.18s}
+.sf-bul a{text-decoration:none;border-bottom:1px solid currentColor}
+.sf-titles{grid-column:1/3;grid-row:1;position:relative;z-index:2;align-self:center;height:0;pointer-events:none}
+.sf-titles h3{position:absolute;left:0;top:0;transform:translateY(-50%);margin:0;font-weight:500;font-size:clamp(46px,8.3vw,150px);line-height:.86;letter-spacing:-.055em;text-transform:uppercase;white-space:nowrap}
+.sf-titles h3 .mask:nth-child(2){padding-left:clamp(40px,9vw,170px)}
+.sf-titles .mask>span{transform:translate3d(0,108%,0);transition:transform 1s var(--ease)}
+.sf-titles h3.on .mask>span{transform:none}
+.sf-titles h3.past .mask>span{transform:translate3d(0,-108%,0)}
+.sf-titles h3 .mask:nth-child(2)>span{transition-delay:.06s}
+
+@keyframes blob{0%{border-radius:24% 36% 28% 40% / 30% 26% 38% 34%}50%{border-radius:34% 26% 40% 24% / 24% 34% 30% 40%}100%{border-radius:28% 40% 22% 34% / 36% 28% 34% 26%}}
+@keyframes blobm{0%{border-radius:30% 40% 34% 44% / 12% 10% 14% 12%}50%{border-radius:40% 30% 44% 32% / 10% 13% 11% 14%}100%{border-radius:34% 44% 28% 38% / 13% 11% 12% 10%}}
+
+/* ---------- Index list ---------- */
+.sec{padding:clamp(80px,11vw,180px) var(--pad) 0}
+.sec-top{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);align-items:start;margin-bottom:clamp(28px,4vw,56px)}
+.sec-top .label{justify-self:end;padding-right:22px}
+.sec-top p{margin:0;max-width:44ch;color:var(--mute);font-size:17px}
+.list{list-style:none;margin:0;padding:0 0 0 calc(34% - var(--pad) * .34);border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line)}
+.list a{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:18px 0;text-decoration:none;transition:padding .45s var(--ease),color .3s}
+.list .n{font-size:13px;color:var(--mute)}
+.list .t{font-size:clamp(18px,2.3vw,36px);line-height:1.05;letter-spacing:-.04em;text-transform:uppercase}
+.list .t em{font-style:normal;color:var(--faint)}
+.list .ar{font-size:20px;transition:transform .45s var(--ease)}
+.list a:hover{padding-left:14px;color:var(--night)}
+.list a:hover .n{color:var(--clay)}
+.list a:hover .ar{transform:translate(4px,-4px)}
+.peek{position:fixed;top:0;left:0;z-index:40;width:200px;aspect-ratio:3/4;pointer-events:none;opacity:0;transform:translate3d(-999px,0,0);transition:opacity .25s;overflow:hidden;background:var(--panel)}
+.peek.on{opacity:1}
+.peek img,.peek video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.peek video{opacity:0}.peek.vid video{opacity:1}
+.list-note{padding-left:calc(34% - var(--pad) * .34);margin:14px 0 0;color:var(--mute);font-size:13.5px}
+
+/* ---------- Slow note ---------- */
+.note{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);padding:clamp(100px,13vw,220px) var(--pad) clamp(40px,6vw,90px)}
+.note .label{justify-self:end;padding-right:22px}
+.note p{margin:0;font-size:clamp(26px,3.3vw,56px);line-height:1.08;letter-spacing:-.035em;max-width:22ch}
+.note p em{font-style:italic;font-weight:400}
+
+/* ---------- Next issue ---------- */
+.v2{padding:clamp(60px,8vw,130px) var(--pad) clamp(60px,8vw,130px);background:var(--sky);margin-top:clamp(60px,8vw,120px)}
+.v2-big{margin:0;font-weight:500;font-size:clamp(58px,15.5vw,270px);line-height:.76;letter-spacing:-.065em;text-transform:uppercase}
+.v2-big .mask:nth-child(2){padding-left:12vw}
+.v2-row{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);margin-top:clamp(40px,6vw,90px)}
+.v2-row .label{justify-self:end;padding-right:22px}
+.v2-row>div>p{margin:0 0 clamp(28px,3vw,44px);font-size:clamp(17px,1.4vw,20px);max-width:52ch}
+.rit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,40px)}
+.rit h4{margin:0 0 12px;font-weight:500;font-size:clamp(20px,1.8vw,28px);line-height:1;letter-spacing:-.035em;text-transform:uppercase}
+.rit h4 small{display:block;font-size:13px;letter-spacing:.02em;color:var(--mute);margin-bottom:10px}
+.rit ul{list-style:none;margin:0;padding:0}
+.rit li{padding:9px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.soon{margin-top:clamp(28px,3vw,44px)}
+
+/* ---------- Closing CTA ---------- */
+.cta{position:relative;padding:clamp(110px,15vw,260px) var(--pad);overflow:hidden;text-align:center}
+.cta h2{margin:0;font-weight:500;font-size:clamp(46px,9.4vw,170px);line-height:.86;letter-spacing:-.06em;text-transform:uppercase;position:relative;z-index:2}
+.roll{display:block;height:1em;overflow:hidden;position:relative}
+.roll span{display:block;transition:transform .9s var(--ease2)}
+.roll span em{color:var(--clay);display:block;height:1em;line-height:1;padding-right:.08em;font-style:italic;font-weight:400}
+.float{position:absolute;z-index:1;margin:0;overflow:hidden;width:clamp(90px,11vw,180px);aspect-ratio:3/4;will-change:transform;background:var(--panel)}
+.float img,.float video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.float video{opacity:0;transition:opacity .6s}.float.playing video{opacity:1}
+.f1{left:6%;top:12%}.f2{right:8%;top:8%;width:clamp(80px,9vw,150px)}.f3{left:14%;bottom:8%;width:clamp(70px,8vw,130px)}.f4{right:14%;bottom:12%}
+.cta .link{margin-top:clamp(24px,3vw,40px);position:relative;z-index:2}
+
+/* ---------- Footer ---------- */
+.foot{background:var(--night);color:var(--paper);padding:clamp(48px,6vw,90px) var(--pad) 24px}
+.foot-top{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,66fr);gap:24px}
+.foot-mark{margin:0;font-size:clamp(30px,4.4vw,72px);line-height:.85;letter-spacing:-.06em;text-transform:uppercase;font-weight:600}
+.foot-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-content:start}
+.foot-links .link{min-height:auto}
+.foot-note{margin:clamp(40px,5vw,72px) 0 0;padding-top:14px;border-top:1px solid rgba(247,244,238,.2);display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;font-size:13px;color:rgba(247,244,238,.72)}
+.foot-note p{margin:0;max-width:70ch}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;padding-top:12px}
+  .brand{grid-column:1;max-width:100%;width:100%;padding-right:70px}
+  .logo{font-size:calc((100vw - 110px) / 8.3)}
+  .ticker{width:100%}
+  .hero-img{grid-column:1;grid-row:2;aspect-ratio:4/5;min-height:0;margin-top:14px}
+  .h1{grid-column:1;grid-row:3;margin-top:-1.2em}
+  .hero-cap{display:none}
+  .intro{grid-template-columns:minmax(0,1fr);padding-left:var(--pad);gap:0}
+  .intro-clip{justify-self:start;max-width:none;margin-top:12px}
+  .sf-pin{grid-template-columns:minmax(0,1fr);padding:64px var(--pad) 16px}
+  .sf-label{display:none}
+  .sf-panel{grid-column:1;padding:34px 24px 40px;grid-template-columns:minmax(0,1fr) auto;border-radius:30% 40% 34% 44% / 12% 10% 14% 12%;animation-name:blobm}
+  .sf-media{width:26vw}
+  .sf-nums{gap:10px}
+  .sf-nums button{font-size:22px}
+  .sf-titles{grid-row:1;grid-column:1;align-self:center;padding:0 20px}
+  .sf-titles h3{left:20px;right:20px;font-size:clamp(34px,10.5vw,72px);white-space:normal}
+  .sf-titles h3 .mask:nth-child(2){padding-left:8vw}
+  .sf-bul ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .sec-top,.note,.v2-row,.foot-top{grid-template-columns:minmax(0,1fr);gap:16px}
+  .sec-top .label,.note .label,.v2-row .label{justify-self:start;justify-items:start;padding:0}
+  .list,.list-note{padding-left:0}
+  .list a{grid-template-columns:36px minmax(0,1fr) auto}
+  .rit{grid-template-columns:minmax(0,1fr)}
+  .float{opacity:.9}.f2,.f3{display:none}
+  .foot-links{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .js .rv .mask>span,.js .fade{transform:none;opacity:1}
+  .hero-img .par,.float{transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button>
+<nav class="menu" id="menu" aria-label="Chapters" inert>
+  <ol>
+    <li><a href="#top"><small>01.</small>Campaign</a></li>
+    <li><a href="#layers"><small>02.</small>The layers</a></li>
+    <li><a href="#index"><small>03.</small>The index</a></li>
+    <li><a href="#issue-two"><small>04.</small>Next issue</a></li>
+  </ol>
+  <div class="menu-foot small"><span>From Germany</span><a class="link" href="https://www.instagram.com/artichoke.bite/" target="_blank" rel="noopener">Instagram <span class="ar">↗</span></a></div>
+</nav>
+
+<main>
+<!-- ============ HERO — wordmark box over the cover, stacked headline ============ -->
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="brand">
+    <a class="logo" href="#top" aria-label="artichoke.bite — top">Artichoke.bite</a>
+    <div class="ticker" aria-hidden="true"><div>
+      <span>Silk-wool</span><span>Secondhand</span><span>Wollwalk</span><span>Postpartum warmth</span><span>Natural fibers</span><span>Slow rhythm</span>
+      <span>Silk-wool</span><span>Secondhand</span><span>Wollwalk</span><span>Postpartum warmth</span><span>Natural fibers</span><span>Slow rhythm</span>
+    </div></div>
+  </div>
+
+  <!-- COVER IMAGE: img/cover-* (≈2:3) -->
+  <figure class="hero-img">
+    <div class="par" data-par>
+      <picture>
+        <source type="image/webp" srcset="img/cover-800.webp 800w, img/cover-1400.webp 1400w" sizes="(max-width:900px) 100vw, 66vw">
+        <img id="coverImg" src="img/cover-1400.jpg" alt="A hand resting on a baby's back as he pushes up in a striped body, on a pale blue cable-knit sweater" width="1400" height="2126" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+  </figure>
+  <span class="hero-cap small">Vol. 1 — Winter Layers</span>
+
+  <h1 class="h1 rv" id="h1">
+    <span class="mask"><span>Kept</span></span>
+    <span class="mask"><span>close</span></span>
+    <span class="mask"><span>in the</span></span>
+    <span class="mask"><span>cold</span></span>
+  </h1>
+</section>
+
+<!-- ============ INTRO — two quiet columns ============ -->
+<section class="intro" aria-label="About this issue">
+  <div class="fade">
+    <p>artichoke.bite is a slow-living journal from Germany about postpartum care and a sustainable, secondhand-first family wardrobe.</p>
+    <p>Vol. 01 follows one winter: how we dress a newborn from the skin outward, in natural fibers, for long walks in the cold.</p>
+  </div>
+  <div class="fade">
+    <p>Every piece is chosen for warmth, breathability and a second life — bought once, worn hard, handed on.</p>
+  </div>
+  <!-- MOVING IMAGE: bonnet clip (vid/bonnet.mp4) with its first frame as the poster still -->
+  <figure class="intro-clip fade" aria-hidden="true"><img id="introImg" src="img/bonnet-1080.jpg" alt="" width="1080" height="1440" decoding="async"><video class="auto" src="vid/bonnet.mp4" muted loop playsinline preload="none" tabindex="-1"></video><span class="small">— Soft layers, laid out</span></figure>
+</section>
+
+<!-- ============ 01.–04. THE LAYERS — pinned while you scroll ============ -->
+<section class="sf" id="layers" aria-labelledby="sf-h">
+  <div class="sf-pin">
+    <div class="sf-label label" id="sf-h"><i>+</i>The layers</div>
+    <div class="sf-panel">
+      <div class="sf-nums" role="tablist" aria-label="Layers">
+        <button role="tab" aria-selected="true" aria-controls="b1" id="n1">01.</button>
+        <button role="tab" aria-selected="false" aria-controls="b2" id="n2" tabindex="-1">02.</button>
+        <button role="tab" aria-selected="false" aria-controls="b3" id="n3" tabindex="-1">03.</button>
+        <button role="tab" aria-selected="false" aria-controls="b4" id="n4" tabindex="-1">04.</button>
+      </div>
+
+      <!-- LAYER MEDIA — photo + optional clip; the clip plays while its step is active -->
+      <figure class="sf-media" aria-hidden="true">
+        <div class="fr on"><img id="l1Img" src="img/base-1080.jpg" alt="" width="1080" height="1440" decoding="async"><video id="v1" src="vid/base.mp4" muted loop playsinline preload="none" tabindex="-1"></video></div>
+        <div class="fr"><img id="l2Img" src="img/knits-1080.jpg" alt="" width="1080" height="1440" decoding="async"><video id="v2c" src="vid/knits.mp4" muted loop playsinline preload="none" tabindex="-1"></video></div>
+        <div class="fr"><img id="l3Img" src="img/overall-1080.jpg" alt="" width="1080" height="1440" decoding="async"><video id="v3" src="vid/overall.mp4" muted loop playsinline preload="none" tabindex="-1"></video></div>
+        <div class="fr kb"><img id="l4Img" src="img/carrier-1080.jpg" alt="" width="1080" height="1440" decoding="async"></div>
+      </figure>
+
+      <div class="sf-bul">
+        <ul class="on" role="tabpanel" id="b1" aria-labelledby="n1">
+          <li>Petit Piao long-sleeve body, Coffee Bean / Dark Off White</li>
+          <li>Fine rib knit — soft and highly stretchy</li>
+          <li>Shoulder snaps, three snaps at the bottom</li>
+          <li><a href="https://luxkids.dk/collections/petit-piao-1/products/body-l-s-modal-bodystockings-coffee-bean-dark-off-white" target="_blank" rel="noopener">Visit Petit Piao ↗</a></li>
+        </ul>
+        <ul role="tabpanel" id="b2" aria-labelledby="n2" aria-hidden="true" inert>
+          <li>Argyle sweater &amp; trousers, handed down</li>
+          <li>Suede mittens &amp; booties on a string</li>
+          <li>Air out instead of washing; de-pill with a wool comb</li>
+          <li><a href="https://www.vinted.de" target="_blank" rel="noopener">Explore Vinted DE ↗</a></li>
+        </ul>
+        <ul role="tabpanel" id="b3" aria-labelledby="n3" aria-hidden="true" inert>
+          <li>Hinzling Wollwalk overall</li>
+          <li>100% merino-quality wool, mulesing-free</li>
+          <li>Water-resistant, not waterproof — add a shell in steady rain</li>
+          <li><a href="https://hinzling.de/collections/wollwalk-overall" target="_blank" rel="noopener">Visit Hinzling ↗</a></li>
+        </ul>
+        <ul role="tabpanel" id="b4" aria-labelledby="n4" aria-hidden="true" inert>
+          <li>Ergobaby Adapt carrier</li>
+          <li>Wool cover or Fußsack over the top</li>
+          <li>Check the back of the neck: warm and dry, never sweaty</li>
+          <li><a href="https://ergobaby.com/de-de/products/adapt-babytrage?variant=51336823243040" target="_blank" rel="noopener">Visit Ergobaby ↗</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sf-titles" aria-hidden="true">
+      <h3 class="on"><span class="mask"><span>Base</span></span><span class="mask"><span>layer</span></span></h3>
+      <h3><span class="mask"><span>Second-life</span></span><span class="mask"><span>mid layer</span></span></h3>
+      <h3><span class="mask"><span>Wollwalk</span></span><span class="mask"><span>outer layer</span></span></h3>
+      <h3><span class="mask"><span>Carrier &amp;</span></span><span class="mask"><span>bag blanket</span></span></h3>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE INDEX — ruled list, all caps ============ -->
+<section class="sec" id="index" aria-labelledby="idx-h">
+  <div class="sec-top">
+    <div class="label" id="idx-h"><i>+</i>The index</div>
+    <p class="fade">Brand — piece — layer. Every link goes straight to the source; nothing here is for sale.</p>
+  </div>
+  <ol class="list">
+    <li><a href="https://luxkids.dk/collections/petit-piao-1/products/body-l-s-modal-bodystockings-coffee-bean-dark-off-white" target="_blank" rel="noopener" data-img="#coverImg"><span class="n">01.</span><span class="t">Petit Piao <em>—</em> Long-sleeve body <em>— base</em></span><span class="ar">↗</span></a></li>
+    <li><a href="https://www.vinted.de" target="_blank" rel="noopener" data-img="#l1Img" data-vid="#v1"><span class="n">02.</span><span class="t">Vinted DE <em>—</em> Ribbed wool tights <em>— base</em></span><span class="ar">↗</span></a></li>
+    <li><a href="https://www.vinted.de" target="_blank" rel="noopener" data-img="#l2Img" data-vid="#v2c"><span class="n">03.</span><span class="t">Vinted DE <em>—</em> Argyle knits <em>— mid</em></span><span class="ar">↗</span></a></li>
+    <li><a href="https://www.vinted.de" target="_blank" rel="noopener" data-img="#l2Img" data-vid="#v2c"><span class="n">04.</span><span class="t">Vinted DE <em>—</em> Suede mittens &amp; booties <em>— extremities</em></span><span class="ar">↗</span></a></li>
+    <li><a href="https://hinzling.de/collections/wollwalk-overall" target="_blank" rel="noopener" data-img="#l3Img" data-vid="#v3"><span class="n">05.</span><span class="t">Hinzling <em>—</em> Wollwalk overall <em>— outer</em></span><span class="ar">↗</span></a></li>
+    <li><a href="https://ergobaby.com/de-de/products/adapt-babytrage?variant=51336823243040" target="_blank" rel="noopener" data-img="#l4Img"><span class="n">06.</span><span class="t">Ergobaby <em>—</em> Adapt carrier <em>— carry</em></span><span class="ar">↗</span></a></li>
+  </ol>
+  <p class="list-note">Check materials against each label before publishing.</p>
+  <div class="peek" aria-hidden="true"><img alt="" width="200" height="267" decoding="async"><video muted loop playsinline tabindex="-1"></video></div>
+</section>
+
+<!-- ============ SLOW NOTE ============ -->
+<section class="note" aria-label="A note on slow">
+  <div class="label"><i>+</i>Slow rhythm</div>
+  <p class="fade">Winter with a newborn is slow by default. We stopped fighting it — <em>fewer, warmer things,</em> worn close, and a walk every day, whatever the weather.</p>
+</section>
+
+<!-- ============ NEXT ISSUE — V02 ============ -->
+<section class="v2" id="issue-two" aria-labelledby="v2-h">
+  <h2 class="v2-big rv" id="v2-h"><span class="mask"><span>Winter skin</span></span><span class="mask"><span>rituals</span></span></h2>
+  <div class="v2-row">
+    <div class="label"><i>+</i>Vol. 02</div>
+    <div>
+      <p class="fade">Postpartum &amp; winter skin, slowly. Rich plant oils, raw lanolin and shea, and tactile natural tools for sensitive baby and mother skin.</p>
+      <div class="rit fade">
+        <section><h4><small>01.</small>Botanical oils &amp; butters</h4><ul><li>Sweet almond &amp; sunflower seed oil</li><li>Raw lanolin &amp; unrefined shea butter</li><li>Waterless moisture for dry cheeks &amp; hands</li></ul></section>
+        <section><h4><small>02.</small>Weleda calendula care</h4><ul><li>Wind &amp; weather protection balm</li><li>Fragrance-free calendula face &amp; body care</li><li>Trusted, simple formulas for delicate skin</li></ul></section>
+        <section><h4><small>03.</small>Natural bath &amp; hair tools</h4><ul><li>Soft natural sea sponge for warm baths</li><li>Gentle goat-hair / wool baby brush</li><li>Slow evening care rituals</li></ul></section>
+      </div>
+      <p class="soon small">[ Vol. 02 · Winter Skin Rituals · Coming soon ]</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING — rotating word ============ -->
+<section class="cta" aria-label="Closing">
+  <figure class="float f1" data-depth=".10" aria-hidden="true"><img data-from="#l2Img" alt=""></figure>
+  <figure class="float f2" data-depth="-.08" aria-hidden="true"><img data-from="#l1Img" alt=""></figure>
+  <figure class="float f3" data-depth=".06" aria-hidden="true"><img data-from="#l4Img" alt=""></figure>
+  <figure class="float f4" data-depth="-.12" aria-hidden="true"><img data-from="#l3Img" alt=""></figure>
+  <h2 class="rv">
+    <span class="mask"><span>Kept close</span></span>
+    <span class="mask"><span>for the next</span></span>
+    <span class="roll" aria-label="walk, nap, snowfall, feed, winter"><span id="roll" aria-hidden="true"><em>walk</em><em>nap</em><em>snowfall</em><em>feed</em><em>winter</em><em>walk</em></span></span>
+  </h2>
+  <a class="link" href="https://www.instagram.com/artichoke.bite/" target="_blank" rel="noopener">Follow on Instagram <span class="ar">↗</span></a>
+</section>
+</main>
+
+<!-- ============ FOOTER — solid soft night ============ -->
+<footer class="foot">
+  <div class="foot-top">
+    <p class="foot-mark">Artichoke<br>.bite</p>
+    <div class="foot-links small">
+      <a class="link" href="https://www.instagram.com/artichoke.bite/" target="_blank" rel="noopener">Instagram <span class="ar">↗</span></a>
+      <span>From Germany</span>
+      <span>© <span data-year>2026</span> avzkitchen</span>
+    </div>
+  </div>
+  <div class="foot-note">
+    <p>Demo site. Brands and shops are linked for reference only — no affiliate links, no sponsorships, no paid placements.</p>
+    <a class="link" href="#top">Back to top <span class="ar">↑</span></a>
+  </div>
+</footer>
+
+<script>
+{
+  const d = document, root = d.documentElement;
+  const rm = matchMedia('(prefers-reduced-motion: reduce)');
+  const srcOf = sel => { const im = d.querySelector(sel); return im ? (im.currentSrc || im.src) : ''; };
+  const vSrc = sel => { const v = d.querySelector(sel); return v ? (v.currentSrc || v.getAttribute('src') || '') : ''; };
+
+  /* ---- Reveals ---- */
+  const rvs = d.querySelectorAll('.rv, .fade');
+  if ('IntersectionObserver' in window && !rm.matches) {
+    const revealIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: .1 });
+    rvs.forEach(el => revealIO.observe(el));
+  } else rvs.forEach(el => el.classList.add('in'));
+
+  /* ---- Menu ---- */
+  const btn = d.getElementById('mbtn'), menu = d.getElementById('menu');
+  const setMenu = open => {
+    menu.classList.toggle('open', open);
+    if (open) menu.removeAttribute('inert'); else menu.setAttribute('inert', '');
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (open) setTimeout(() => menu.querySelector('a').focus({ preventScroll: true }), 350);
+  };
+  btn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  menu.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  d.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); btn.focus(); } });
+
+  /* ---- Pinned layers: scroll position picks the step ---- */
+  const sf = d.getElementById('layers');
+  const nums = [...sf.querySelectorAll('.sf-nums button')];
+  const titles = [...sf.querySelectorAll('.sf-titles h3')];
+  const lists = [...sf.querySelectorAll('.sf-bul ul')];
+  const frames = [...sf.querySelectorAll('.sf-media .fr')];
+  let step = -1, sfVisible = false;
+  const playFrame = () => frames.forEach((f, k) => {
+    const v = f.querySelector('video'); if (!v) return;
+    if (k === step && sfVisible && !rm.matches) { if (v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } }
+    else { if (!v.paused) v.pause(); f.classList.remove('playing'); }
+  });
+  frames.forEach(f => { const v = f.querySelector('video'); if (v) v.addEventListener('playing', () => f.classList.add('playing')); });
+  const setStep = i => {
+    if (i === step) return; step = i;
+    nums.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; b.classList.toggle('done', k < i); });
+    titles.forEach((t, k) => { t.classList.toggle('on', k === i); t.classList.toggle('past', k < i); });
+    lists.forEach((l, k) => { const on = k === i; l.classList.toggle('on', on); if (on) { l.removeAttribute('aria-hidden'); l.removeAttribute('inert'); } else { l.setAttribute('aria-hidden', 'true'); l.setAttribute('inert', ''); } });
+    frames.forEach((f, k) => f.classList.toggle('on', k === i));
+    playFrame();
+  };
+  const sfRange = () => sf.offsetHeight - innerHeight;
+  const sfTop = () => sf.getBoundingClientRect().top + scrollY;
+  const goStep = (i, focus) => {
+    i = Math.max(0, Math.min(nums.length - 1, i));
+    scrollTo({ top: sfTop() + sfRange() * ((i + .5) / nums.length), behavior: rm.matches ? 'auto' : 'smooth' });
+    setStep(i); if (focus) nums[i].focus({ preventScroll: true });
+  };
+  nums.forEach((b, i) => b.addEventListener('click', () => goStep(i)));
+  sf.querySelector('.sf-nums').addEventListener('keydown', e => {
+    const map = { ArrowRight: step + 1, ArrowLeft: step - 1, Home: 0, End: nums.length - 1 };
+    if (e.key in map) { e.preventDefault(); goStep(map[e.key], true); }
+  });
+
+  /* ---- One rAF scroll loop: hero parallax, pinned step, floats ---- */
+  const par = d.querySelector('[data-par]');
+  const cta = d.querySelector('.cta'), floats = [...d.querySelectorAll('.float')];
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    const y = scrollY, vh = innerHeight;
+    if (!rm.matches && par && y < vh * 1.3) par.style.transform = 'translate3d(0,' + (y * .1).toFixed(1) + 'px,0)';
+    const r = sf.getBoundingClientRect();
+    sfVisible = r.top < vh && r.bottom > 0;
+    const p = Math.min(.9999, Math.max(0, -r.top / Math.max(1, sfRange())));
+    setStep(Math.floor(p * nums.length));
+    playFrame();
+    if (!rm.matches) {
+      const c = cta.getBoundingClientRect();
+      if (c.top < vh && c.bottom > 0) {
+        const t = (c.top + c.height / 2 - vh / 2);
+        floats.forEach(f => { f.style.transform = 'translate3d(0,' + (t * parseFloat(f.dataset.depth)).toFixed(1) + 'px,0)'; });
+      }
+    }
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  frame();
+
+  /* ---- Fill float images from the embedded originals ---- */
+  const fill = () => d.querySelectorAll('img[data-from]').forEach(im => { if (!im.getAttribute('src')) { const u = srcOf(im.dataset.from); if (u) im.src = u; } });
+  fill(); addEventListener('load', fill);
+
+  /* ---- Moving images: .auto clips borrow their source from the pinned clips and play only while on screen ---- */
+  const autos = [...d.querySelectorAll('video.auto')];
+  autos.forEach(v => { const box = v.parentElement; v.addEventListener('playing', () => box.classList.add('playing')); });
+  if ('IntersectionObserver' in window && !rm.matches) {
+    const autoIO = new IntersectionObserver(es => es.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting) { if (!v.getAttribute('src')) { const u = vSrc(v.dataset.vfrom); if (u) v.src = u; } const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); }
+      else v.pause();
+    }), { threshold: .25 });
+    autos.forEach(v => autoIO.observe(v));
+  }
+
+  /* ---- Index: cursor-following thumbnail (mouse only) ---- */
+  const peek = d.querySelector('.peek'), peekImg = peek.querySelector('img'), peekVid = peek.querySelector('video');
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches && !rm.matches) {
+    let tx = 0, ty = 0, x = 0, yy = 0, live = false;
+    const loop = () => { x += (tx - x) * .18; yy += (ty - yy) * .18; peek.style.transform = 'translate3d(' + (x + 28).toFixed(1) + 'px,' + (yy - 140).toFixed(1) + 'px,0)'; if (live) requestAnimationFrame(loop); };
+    d.querySelectorAll('.list a').forEach(a => {
+      a.addEventListener('mouseenter', e => {
+        const u = srcOf(a.dataset.img); if (u && peekImg.src !== u) peekImg.src = u;
+        const vs = a.dataset.vid ? vSrc(a.dataset.vid) : '';
+        if (vs) { if (peekVid.src !== vs) peekVid.src = vs; const pr = peekVid.play(); if (pr && pr.catch) pr.catch(() => {}); peek.classList.add('vid'); }
+        else { peekVid.pause(); peek.classList.remove('vid'); }
+        if (!live) { x = tx = e.clientX; yy = ty = e.clientY; live = true; requestAnimationFrame(loop); } peek.classList.add('on'); });
+      a.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
+    });
+    d.querySelector('.list').addEventListener('mouseleave', () => { peek.classList.remove('on'); peekVid.pause(); live = false; });
+  }
+
+  /* ---- Rotating word ---- */
+  const roll = d.getElementById('roll');
+  if (roll && !rm.matches) {
+    const n = roll.children.length - 1; let k = 0;
+    setInterval(() => {
+      k++; roll.style.transition = ''; roll.style.transform = 'translate3d(0,' + (-k) + 'em,0)';
+      if (k === n) setTimeout(() => { roll.style.transition = 'none'; roll.style.transform = 'none'; k = 0; }, 950);
+    }, 1900);
+  }
+
+  d.querySelectorAll('[data-year]').forEach(n => { n.textContent = new Date().getFullYear(); });
+}
+</script>
+</body>
+</html>
