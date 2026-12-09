@@ -1,48 +1,40 @@
-import "./footer.scss";
+import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
-import { getLocalizedPath, getUiText } from "../../i18n/content";
+import { getLocalizedPath } from "../../i18n/content";
+import { getCopy, fill } from "../../i18n/kitchen";
+import "./footer.css";
 
+const SOCIAL = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/avz-kitchen/" },
+  { label: "GitHub", href: "https://github.com/avz-kitchen" },
+  { label: "Instagram", href: "https://www.instagram.com/artichoke.v/" },
+];
+
+/* One quiet line on plum. Every redesigned page ends in a plum section,
+   so the footer reads as part of it. */
 const Footer = ({ locale = "en" }) => {
+  const t = getCopy(locale).footer;
   const year = new Date().getFullYear();
-  const rightsText = getUiText(locale, "footer", "rights").replace("{year}", year);
 
   return (
-    <footer className="footer">
-      <div className="footer-content"></div>
-      <h1 className="xxxl">AVZKITCHEN</h1>
-
-      <div className="sitemap">
-        <Link to={getLocalizedPath("/bio", locale)}>{getUiText(locale, "footer", "bio")}</Link>
-        <Link to={getLocalizedPath("/portfolio", locale)}>{getUiText(locale, "footer", "portfolio")}</Link>
-        <Link to={getLocalizedPath("/portfolio", locale)}>{getUiText(locale, "footer", "branding")}</Link>
-        <Link to={getLocalizedPath("/portfolio", locale)}>{getUiText(locale, "footer", "uxui")}</Link>
-        <Link to={getLocalizedPath("/portfolio", locale)}>{getUiText(locale, "footer", "webdev")}</Link>
-      </div>
-
-      <div className="contact-links">
-        <span className="social-links">
-          <a href="https://github.com/avz-kitchen" target="_blank" rel="noopener noreferrer" aria-label="Github (opens in a new tab)">
-            Github <span className="external-link-hint" aria-hidden="true">↗</span>
-          </a>
-          <a href="https://www.linkedin.com/in/avz-kitchen/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
-            LinkedIn <span className="external-link-hint" aria-hidden="true">↗</span>
-          </a>
-          <a href="https://www.instagram.com/artichoke.v/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (opens in a new tab)">
-            Instagram <span className="external-link-hint" aria-hidden="true">↗</span>
-          </a>
-        </span>
-        <a href="mailto:hello@avzkitchen.com">hello@avzkitchen.com</a>
-      </div>
-
-      <div className="copyright">
-        <Link to={getLocalizedPath("/data", locale)}>{getUiText(locale, "footer", "privacy")}</Link>
-        <a href="https://www.instagram.com/artichoke.v/" target="_blank" rel="noopener noreferrer">
-          {rightsText}
-        </a>
-        <Link to={getLocalizedPath("/legal", locale)}>{getUiText(locale, "footer", "legal")}</Link>
+    <footer className="k-footer k-dark k-page">
+      <div className="k-wrap k-footer__bar">
+        <span>{fill(t.rights, { year })}</span>
+        <nav aria-label={t.legal}>
+          {SOCIAL.map((item) => (
+            <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer">
+              {item.label}
+              <span className="k-sr"> (opens in a new tab)</span>
+            </a>
+          ))}
+          <Link to={getLocalizedPath("/legal", locale)}>{t.impressum}</Link>
+          <Link to={getLocalizedPath("/data", locale)}>{t.privacy}</Link>
+        </nav>
       </div>
     </footer>
   );
 };
+
+Footer.propTypes = { locale: PropTypes.oneOf(["en", "de"]) };
 
 export default Footer;

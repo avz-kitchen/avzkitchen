@@ -1,27 +1,29 @@
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet";
-import { useState, useEffect } from "react";
-import Preloader from "./components/loader/Preloader";
+import { lazy, Suspense, useState, useEffect } from "react";
+import PropTypes from "prop-types";
 import Navbar from "./components/navbar/Navbar";
 import Home from "./components/pages/Home";
-import Portfolio from "./components/pages/Portfolio";
 import ContactSection from "./components/contactSection/ContactSection";
+import LegacyPage from "./components/layout/LegacyPage";
 import Footer from "./components/footer/Footer";
-import portfolioData from "./data/data.json";
-import ProjectDetailRouter from "./components/ProjectDetailRouter";
-import About from "./components/pages/About";
-import Resume from "./components/pages/Resume";
-import UXPortfolio from "./components/pages/uxportfolio";
 import ScrollToTop from "./components/others/ScrollToTop";
-import ServicesPage from "./components/pages/ServicesPage";
-import QuickAuditPage from "./components/pages/QuickAuditPage";
-import ServiceLandingPage from "./components/pages/ServiceLandingPage";
-import ShopifyDesignPage from "./components/pages/ShopifyDesignPage";
 import "./App.scss";
-import DataPrivacy from "./components/pages/DataPrivacy";
-import LegalPage from "./components/pages/LegalPage";
 import { getLocaleFromPath } from "./i18n/content";
 import { loadUmamiScript } from "./umami";
+
+/* Home is eager (first paint); every other page loads on demand. */
+const Portfolio = lazy(() => import("./components/pages/Portfolio"));
+const ProjectDetailRouter = lazy(() => import("./components/ProjectDetailRouter"));
+const About = lazy(() => import("./components/pages/About"));
+const Resume = lazy(() => import("./components/pages/Resume"));
+const UXPortfolio = lazy(() => import("./components/pages/uxportfolio"));
+const ServicesPage = lazy(() => import("./components/pages/ServicesPage"));
+const QuickAuditPage = lazy(() => import("./components/pages/QuickAuditPage"));
+const ServiceLandingPage = lazy(() => import("./components/pages/ServiceLandingPage"));
+const ShopifyDesignPage = lazy(() => import("./components/pages/ShopifyDesignPage"));
+const DataPrivacy = lazy(() => import("./components/pages/DataPrivacy"));
+const LegalPage = lazy(() => import("./components/pages/LegalPage"));
 
 const COOKIE_CONSENT_KEY = "avz-cookie-consent";
 
@@ -90,25 +92,16 @@ function CookieBanner({ onAccept, onReject }) {
   );
 }
 
+CookieBanner.propTypes = {
+  onAccept: PropTypes.func.isRequired,
+  onReject: PropTypes.func.isRequired,
+};
+
 export const AppRoutes = () => {
-  const projects = portfolioData.portfolio;
   const location = useLocation();
   const locale = getLocaleFromPath(location.pathname);
   const currentLang = locale === "de" ? "de" : "en";
-  const [isLoading, setIsLoading] = useState(typeof window === "undefined" ? false : true);
   const [cookieConsent, setCookieConsent] = useState(() => getStoredConsent());
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setIsLoading(false);
-    }, 500);
-
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = isLoading ? 'hidden' : 'auto';
-  }, [isLoading]);
 
   useEffect(() => {
     if (!cookieConsent) {
@@ -128,14 +121,13 @@ export const AppRoutes = () => {
 
   return (
     <>
-    {isLoading && <Preloader />}
     {!cookieConsent && <CookieBanner onAccept={handleCookieAccept} onReject={handleCookieReject} />}
         <Helmet htmlAttributes={{ lang: currentLang }}>
-          <title>Angelica Valenzuela (AVZ Kitchen) | Sustainable UX/UI Design & Green E-Commerce</title>
+          <title>AVZ kitchen | UX design and React development for founders and businesses</title>
           <meta name="robots" content="index, follow" />
           <meta
             name="description"
-            content="AVZ Kitchen by Angelica Valenzuela is a digital visual studio specializing in sustainable UX/UI design, low-carbon Shopify development, and accessible digital products for eco-conscious brands across Germany, DACH, and Europe."
+            content="Angelica Valenzuela (AVZ kitchen) designs and builds websites, Shopify shops and React web apps for founders and businesses in Germany and Europe."
           />
           <script type="application/ld+json">
             {`{
@@ -148,7 +140,7 @@ export const AppRoutes = () => {
                   "alternateName": ["AVZ Kitchen", "AVZKITCHEN"],
                   "url": "https://avzkitchen.com",
                   "jobTitle": "Freelance Product Designer & Amazon Storefront Developer",
-                  "description": "Angelica Valenzuela is the founder of AVZ Kitchen, a digital studio focused on sustainable UX/UI design, low-carbon ecommerce experiences, Amazon storefront development, and conversion-driven digital products for eco-conscious brands.",
+                  "description": "Angelica Valenzuela is the founder of AVZ Kitchen, a digital studio focused on sustainable UX/UI design, ecommerce experiences, Amazon storefront development, and conversion-driven digital products for eco-conscious brands.",
                   "knowsAbout": [
                     "Amazon Storefront Design",
                     "Amazon A+ Content Design",
@@ -180,12 +172,10 @@ export const AppRoutes = () => {
                   "founder": {
                     "@id": "https://avzkitchen.com/#person"
                   },
-                  "description": "AVZ Kitchen is the digital studio founded by Angelica Valenzuela, specializing in sustainable UX/UI design, low-carbon Shopify development, Amazon storefront design, and accessible digital experiences for eco-conscious brands in Germany, DACH, and Europe.",
+                  "description": "AVZ Kitchen is the digital studio founded by Angelica Valenzuela, specializing in sustainable UX/UI design, Shopify development, Amazon storefront design, and accessible digital experiences for eco-conscious brands in Germany, DACH, and Europe.",
                   "areaServed": ["Germany", "Austria", "Switzerland", "Europe"],
                   "knowsAbout": [
                     "Sustainable Web Design",
-                    "Low-Carbon Web Development",
-                    "Green E-Commerce",
                     "Amazon Storefront Design",
                     "Amazon A+ Content Design",
                     "Shopify Development",
@@ -209,51 +199,52 @@ export const AppRoutes = () => {
             }`}
           </script>
         </Helmet>
-      <div className={`main-app-content ${!isLoading ? 'content-visible' : 'content-hidden'}`}>
-        <a className="skip-link" href="#main-content">Skip to content</a>
+      <div className="main-app-content">
+        <a className="k-skip" href="#main-content">{locale === "de" ? "Zum Inhalt springen" : "Skip to content"}</a>
         <ScrollToTop />
         <Navbar locale={locale} />
-        <main id="main-content" className="page-wrapper" tabIndex="-1">
+        <main id="main-content" className="k-page" tabIndex="-1">
+          <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<Home locale={locale} />} />
             <Route path="/de" element={<Home locale="de" />} />
-            <Route path="/portfolio" element={<Portfolio projects={projects} locale={locale} />} />
-            <Route path="/de/portfolio" element={<Portfolio projects={projects} locale="de" />} />
+            <Route path="/portfolio" element={<Portfolio locale={locale} />} />
+            <Route path="/de/portfolio" element={<Portfolio locale="de" />} />
             <Route path="/portfolio/:projectUrl" element={<ProjectDetailRouter locale={locale} />} />
             <Route path="/de/portfolio/:projectUrl" element={<ProjectDetailRouter locale="de" />} />
-            <Route path="/bio" element={<About locale={locale} />} />
-            <Route path="/de/bio" element={<About locale="de" />} />
+            <Route path="/bio" element={<LegacyPage><About locale={locale} /></LegacyPage>} />
+            <Route path="/de/bio" element={<LegacyPage><About locale="de" /></LegacyPage>} />
             <Route path="/services" element={<ServicesPage locale={locale} />} />
             <Route path="/de/services" element={<ServicesPage locale="de" />} />
-            <Route path="/services/quick-ux-audit" element={<QuickAuditPage locale={locale} />} />
-            <Route path="/de/services/quick-ux-audit" element={<QuickAuditPage locale="de" />} />
-            <Route path="/services/amazon" element={<ServiceLandingPage locale={locale} slug="amazon" />} />
-            <Route path="/de/services/amazon" element={<ServiceLandingPage locale="de" slug="amazon" />} />
-            <Route path="/services/shopify-design" element={<ShopifyDesignPage locale={locale} />} />
-            <Route path="/de/services/shopify-design" element={<ShopifyDesignPage locale="de" />} />
-            <Route path="/services/shopify-ux-design" element={<ServiceLandingPage locale={locale} slug="shopify-ux-design" />} />
-            <Route path="/de/services/shopify-ux-design" element={<ServiceLandingPage locale="de" slug="shopify-ux-design" />} />
-            <Route path="/services/shopify-ux-audit" element={<ServiceLandingPage locale={locale} slug="shopify-ux-audit" />} />
-            <Route path="/de/services/shopify-ux-audit" element={<ServiceLandingPage locale="de" slug="shopify-ux-audit" />} />
-            <Route path="/services/accessibility-audit" element={<ServiceLandingPage locale={locale} slug="accessibility-audit" />} />
-            <Route path="/de/services/accessibility-audit" element={<ServiceLandingPage locale="de" slug="accessibility-audit" />} />
-            <Route path="/services/landing-page-design" element={<ServiceLandingPage locale={locale} slug="landing-page-design" />} />
-            <Route path="/de/services/landing-page-design" element={<ServiceLandingPage locale="de" slug="landing-page-design" />} />
-            <Route path="/contact" element={<ContactSection locale={locale} />} />
-            <Route path="/de/contact" element={<ContactSection locale="de" />} />
-            <Route path="/resume" element={<Resume locale={locale} />} />
-            <Route path="/de/resume" element={<Resume locale="de" />} />
-            <Route path="/productdesign" element={<UXPortfolio locale={locale} />} />
-            <Route path="/de/productdesign" element={<UXPortfolio locale="de" />} />
-            <Route path="/data" element={<DataPrivacy locale={locale} />} />
-            <Route path="/de/data" element={<DataPrivacy locale="de" />} />
-            <Route path="/legal" element={<LegalPage locale={locale} />} />
-            <Route path="/de/legal" element={<LegalPage locale="de" />} />
+            <Route path="/services/quick-ux-audit" element={<LegacyPage><QuickAuditPage locale={locale} /></LegacyPage>} />
+            <Route path="/de/services/quick-ux-audit" element={<LegacyPage><QuickAuditPage locale="de" /></LegacyPage>} />
+            <Route path="/services/amazon" element={<LegacyPage><ServiceLandingPage locale={locale} slug="amazon" /></LegacyPage>} />
+            <Route path="/de/services/amazon" element={<LegacyPage><ServiceLandingPage locale="de" slug="amazon" /></LegacyPage>} />
+            <Route path="/services/shopify-design" element={<LegacyPage><ShopifyDesignPage locale={locale} /></LegacyPage>} />
+            <Route path="/de/services/shopify-design" element={<LegacyPage><ShopifyDesignPage locale="de" /></LegacyPage>} />
+            <Route path="/services/shopify-ux-design" element={<LegacyPage><ServiceLandingPage locale={locale} slug="shopify-ux-design" /></LegacyPage>} />
+            <Route path="/de/services/shopify-ux-design" element={<LegacyPage><ServiceLandingPage locale="de" slug="shopify-ux-design" /></LegacyPage>} />
+            <Route path="/services/shopify-ux-audit" element={<LegacyPage><ServiceLandingPage locale={locale} slug="shopify-ux-audit" /></LegacyPage>} />
+            <Route path="/de/services/shopify-ux-audit" element={<LegacyPage><ServiceLandingPage locale="de" slug="shopify-ux-audit" /></LegacyPage>} />
+            <Route path="/services/accessibility-audit" element={<LegacyPage><ServiceLandingPage locale={locale} slug="accessibility-audit" /></LegacyPage>} />
+            <Route path="/de/services/accessibility-audit" element={<LegacyPage><ServiceLandingPage locale="de" slug="accessibility-audit" /></LegacyPage>} />
+            <Route path="/services/landing-page-design" element={<LegacyPage><ServiceLandingPage locale={locale} slug="landing-page-design" /></LegacyPage>} />
+            <Route path="/de/services/landing-page-design" element={<LegacyPage><ServiceLandingPage locale="de" slug="landing-page-design" /></LegacyPage>} />
+            <Route path="/contact" element={<ContactSection locale={locale} asPage />} />
+            <Route path="/de/contact" element={<ContactSection locale="de" asPage />} />
+            <Route path="/resume" element={<LegacyPage><Resume locale={locale} /></LegacyPage>} />
+            <Route path="/de/resume" element={<LegacyPage><Resume locale="de" /></LegacyPage>} />
+            <Route path="/productdesign" element={<LegacyPage><UXPortfolio locale={locale} /></LegacyPage>} />
+            <Route path="/de/productdesign" element={<LegacyPage><UXPortfolio locale="de" /></LegacyPage>} />
+            <Route path="/data" element={<LegacyPage><DataPrivacy locale={locale} /></LegacyPage>} />
+            <Route path="/de/data" element={<LegacyPage><DataPrivacy locale="de" /></LegacyPage>} />
+            <Route path="/legal" element={<LegacyPage><LegalPage locale={locale} /></LegacyPage>} />
+            <Route path="/de/legal" element={<LegacyPage><LegalPage locale="de" /></LegacyPage>} />
           </Routes>
+          </Suspense>
         </main>
         <Footer locale={locale} />
       </div>
-    
     </>
   );
 };

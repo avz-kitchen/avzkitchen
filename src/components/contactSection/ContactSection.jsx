@@ -1,82 +1,88 @@
-/* eslint-disable no-unused-vars */
-import { motion } from "framer-motion";
+import PropTypes from "prop-types";
 import { Helmet } from "react-helmet";
-import { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
-import Button from "../others/Button";
-import { getUiText } from "../../i18n/content";
-import "./ContactSection.scss";
+import TopicPicker from "./TopicPicker";
+import Bloom from "../brand/Bloom";
+import { useEnquiryForm } from "./useEnquiryForm";
+import { getCopy } from "../../i18n/kitchen";
+import "./contact.css";
 
-const ContactSection = ({ locale = "en" }) => {
-  const formRef = useRef();
-  const [error, setError] = useState(false);
-  const [success, setSuccess] = useState(false);
-
-  const sendEmail = (e) => {
-    e.preventDefault();
-
-    emailjs
-      .sendForm(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        formRef.current,
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-      )
-      .then(
-        (result) => {
-          setSuccess(true);
-          setError(false); // Reset error on success
-        },
-        (error) => {
-          setError(true);
-          setSuccess(false); // Reset success on error
-        }
-      );
-  };
+/*
+ * "let's cook": the invitation. Centred title, slash topic picker,
+ * underline fields, one button. Used at the end of the homepage and,
+ * with asPage, as the /contact page.
+ */
+const ContactSection = ({ locale = "en", asPage = false }) => {
+  const t = getCopy(locale).contact;
+  const { bind, topics, setTopics, status, submit } = useEnquiryForm([t.topics[0].value]);
+  const Heading = asPage ? "h1" : "h2";
+  const message = { invalid: t.invalid, sending: t.sending, sent: t.success, error: t.error }[status] || "";
 
   return (
-    <section className="contact-section">
-            <Helmet>
-        <title>Contact Angelica Valenzuela (AVZ Kitchen) | UX/UI Designer & Developer</title>
-        <meta name="description" content="Get in touch with Angelica Valenzuela (AVZ Kitchen) for UX/UI design, Shopify development, and ecommerce projects across Germany and Europe." />
-        <meta name="keywords" content="Angelica Valenzuela , contact digital designer, AVZ Kitchen, hire UI/UX developer,  hire designer , amazon specialist , Branding, Product Design, Code, Portfolio, Angelica, UX, UI, Digital Products , Front End Development , Amazon ,  Shopify , Elementor" />
-        <meta name="robots" content="index, follow" />
-        <link rel="canonical" href="https://avzkitchen.com/contact" />
-      </Helmet>
-      <div className="contact-container">
-   
-                  <h1>{getUiText(locale, "contact", "heading")}</h1>
-          <p>{getUiText(locale, "contact", "intro")}</p>
-                  <a href="mailto:hello@avzkitchen.com">{getUiText(locale, "contact", "email")}</a>
+    <section className="k-sec k-dark k-contact" id="contact" aria-labelledby="contact-h">
+      {asPage && (
+        <Helmet>
+          <title>Contact | AVZ kitchen | Websites, shops and web apps</title>
+          <meta
+            name="description"
+            content="Tell AVZ kitchen about your website, shop or web app. A free 30-minute call with Angelica Valenzuela, UX designer and React developer."
+          />
+          <link rel="canonical" href={`https://avzkitchen.com${locale === "de" ? "/de" : ""}/contact`} />
+        </Helmet>
+      )}
+      <div className="k-wrap">
+        <div className="k-invite">
+          <Heading className="k-title" id="contact-h">
+            {t.title}
+            <span className="k-sr">{t.titleSr}</span>
+          </Heading>
+          <p className="k-lead k-mute">{t.intro}</p>
 
-        <div className="formContainer">
-          <motion.form
-            ref={formRef}
-            onSubmit={sendEmail}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ delay: 0.2, duration: 1 }}
-          >
-            <input type="text" required placeholder={getUiText(locale, "contact", "name")} name="name" />
-            <input type="email" required placeholder={getUiText(locale, "contact", "emailField")} name="reply_to" />
-            <select name="subject" defaultValue="" required>
-              <option value="" disabled>{getUiText(locale, "contact", "projectType")}</option>
-              {getUiText(locale, "contact", "options").map((option) => (
-                <option key={option} value={option}>{option}</option>
-              ))}
-            </select>
-            <textarea rows={8} required placeholder={getUiText(locale, "contact", "message")} name="message" />
-            {error && <p className="error-message">{getUiText(locale, "contact", "error")}</p>}
-            {success && (
-              <p className="success-message">{getUiText(locale, "contact", "success")}</p>
-            )}
-            <Button variant="primary" type="submit">{getUiText(locale, "contact", "send")}</Button>
-          </motion.form>
+          <form className="k-invite__form" onSubmit={submit} noValidate>
+            <TopicPicker legend={t.legend} name="topic" options={t.topics} value={topics} onChange={setTopics} />
+            <div className="k-fields">
+              <label className="k-field">
+                <span>{t.name}</span>
+                <input name="name" autoComplete="name" required {...bind("name")} />
+              </label>
+              <label className="k-field">
+                <span>{t.business}</span>
+                <input name="business" autoComplete="organization" {...bind("business")} />
+              </label>
+              <label className="k-field">
+                <span>{t.email}</span>
+                <input name="email" type="email" autoComplete="email" required {...bind("email")} />
+              </label>
+              <label className="k-field">
+                <span>{t.website}</span>
+                <input name="website" type="url" inputMode="url" autoComplete="url" {...bind("website")} />
+              </label>
+              <label className="k-field k-field--wide">
+                <span>{t.message}</span>
+                <textarea name="message" rows="2" {...bind("message")} />
+              </label>
+            </div>
+            <p className="k-invite__offer k-mute">{t.offer}</p>
+            <button className="k-btn k-btn--big" type="submit" disabled={status === "sending"}>
+              {t.send} <span aria-hidden="true">→</span>
+            </button>
+            <p className="k-invite__status" role="status">
+              {message}
+            </p>
+          </form>
+
+          <p className="k-invite__mail k-mute">
+            {t.mail} <a href="mailto:hello@avzkitchen.com">hello@avzkitchen.com</a>
+          </p>
         </div>
-
+        {!asPage && <Bloom />}
       </div>
     </section>
   );
+};
+
+ContactSection.propTypes = {
+  locale: PropTypes.oneOf(["en", "de"]),
+  asPage: PropTypes.bool,
 };
 
 export default ContactSection;

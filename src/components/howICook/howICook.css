@@ -1,0 +1,188 @@
+.k-story {
+  position: relative;
+  height: 420vh;
+}
+
+.k-story__pin {
+  position: sticky;
+  top: var(--k-header);
+  height: calc(100vh - var(--k-header));
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: center;
+  gap: 40px;
+}
+
+.k-story__texts {
+  position: relative;
+  min-height: 340px;
+}
+
+.k-story__step {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s, transform 0.5s;
+}
+
+.k-story__step.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.k-story__step p {
+  margin: 0;
+  max-width: 40ch;
+  color: var(--k-mute);
+}
+
+.k-story__stage {
+  position: relative;
+  height: min(68vh, 620px);
+}
+
+.k-story__stage > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.k-story__tag {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--k-bg);
+  box-shadow: 0 6px 20px rgba(30, 19, 32, 0.08);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+}
+
+.k-story__tag .k-lab {
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.k-story__code {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  transform: translateX(-50%);
+  font: 14px/1.9 var(--k-mono);
+  color: var(--k-wine);
+  text-align: center;
+  opacity: 0;
+}
+
+.k-story__code span {
+  display: block;
+  animation: k-steam 3s ease-in-out infinite;
+}
+
+.k-story__code span:nth-child(2) {
+  animation-delay: 0.6s;
+}
+
+.k-story__code span:nth-child(3) {
+  animation-delay: 1.2s;
+}
+
+@keyframes k-steam {
+  0%,
+  100% {
+    transform: translateY(6px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-6px);
+    opacity: 0.9;
+  }
+}
+
+.k-story__bar {
+  position: absolute;
+  left: var(--k-gutter);
+  bottom: 28px;
+  width: 120px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(30, 19, 32, 0.12);
+}
+
+.k-story__bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--k-wine);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@media (max-width: 800px) {
+  .k-story__pin {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 44vh 1fr;
+    align-items: start;
+    gap: 0;
+  }
+
+  .k-story__stage {
+    height: 44vh;
+  }
+
+  .k-story__texts {
+    min-height: 300px;
+  }
+
+  .k-story__tag {
+    padding: 6px 10px;
+  }
+
+  .k-story__tag .k-lab {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+  }
+
+  .k-story__bar {
+    bottom: 20px;
+  }
+}
+
+/* reduced motion: the story as a plain list next to the finished heart */
+.k-story.is-still {
+  height: auto;
+}
+
+.k-story.is-still .k-story__pin {
+  position: static;
+  height: auto;
+  overflow: visible;
+  padding-block: var(--k-section);
+}
+
+.k-story.is-still .k-story__step {
+  position: static;
+  opacity: 1;
+  transform: none;
+  margin-bottom: 40px;
+}
+
+.k-story.is-still .k-story__texts {
+  min-height: 0;
+}
+
+.k-story.is-still .k-story__bar {
+  display: none;
+}

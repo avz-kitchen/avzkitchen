@@ -1,0 +1,130 @@
+.k-cover {
+  padding-block: 28px clamp(40px, 5vw, 64px);
+}
+
+.k-cover__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4.4fr);
+  grid-template-areas:
+    "w1 mark side"
+    "lede mark side"
+    "w2 w2 w2";
+  column-gap: clamp(20px, 3vw, 48px);
+  align-items: start;
+}
+
+.k-cover__w1,
+.k-cover__w2 {
+  margin: 0;
+  letter-spacing: -0.075em;
+  white-space: nowrap;
+}
+
+.k-cover__w1 {
+  grid-area: w1;
+  margin-left: -0.04em;
+  margin-top: 0.02em;
+  font-weight: 200;
+  font-size: clamp(120px, 23vw, 330px);
+  line-height: 0.86;
+}
+
+.k-cover__w2 {
+  grid-area: w2;
+  justify-self: end;
+  margin-top: clamp(-110px, -6vw, -20px);
+  font-weight: 600;
+  font-size: clamp(92px, 16.4vw, 236px);
+  line-height: 0.8;
+  animation-delay: 0.1s;
+}
+
+.k-cover__mark {
+  grid-area: mark;
+  justify-self: center;
+  width: clamp(120px, 16vw, 240px);
+  height: auto;
+  margin-top: clamp(20px, 2.4vw, 36px);
+  animation-delay: 0.15s;
+}
+
+.k-cover__side {
+  grid-area: side;
+  padding-top: clamp(20px, 2.4vw, 36px);
+}
+
+.k-cover__intro {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(19px, 1.6vw, 22px);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.k-cover__toc {
+  margin-top: 28px;
+  border-top: 1px solid var(--k-ink);
+}
+
+.k-cover__toc a {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  min-height: 46px;
+  border-bottom: 1px solid rgba(30, 19, 32, 0.18);
+  font-weight: 400;
+  transition: padding 0.3s;
+}
+
+.k-cover__toc a span:first-child {
+  color: var(--k-wine);
+}
+
+.k-cover__toc a:hover {
+  padding-left: 6px;
+}
+
+.k-cover__lede {
+  grid-area: lede;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  max-width: 460px;
+  margin-top: clamp(12px, 2vw, 28px);
+  padding-top: 24px;
+  border-top: 1px solid var(--k-ink);
+}
+
+.k-cover__lede p {
+  margin: 0;
+  font-size: 17px;
+}
+
+@media (max-width: 1180px) {
+  .k-cover__w2 {
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  .k-cover__grid {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "w1 mark"
+      "w2 w2"
+      "side side"
+      "lede lede";
+  }
+
+  .k-cover__w2 {
+    justify-self: start;
+    margin: 4px 0 28px;
+    font-size: 22vw;
+  }
+
+  .k-cover__side {
+    padding-top: 8px;
+  }
+}

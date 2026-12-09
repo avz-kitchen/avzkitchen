@@ -1,37 +1,32 @@
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import BrandingDetail from "./pages/BrandingDetail";
+import PropTypes from "prop-types";
+import { Link, useParams } from "react-router-dom";
 import ProjectDetail from "./pages/ProjectDetail";
-import portfolioData from "../data/data.json"; // Import directly from data.json
+import { getProjectBySlug } from "../data/projects";
+import { getLocalizedPath } from "../i18n/content";
+import { getCopy } from "../i18n/kitchen";
 
-const transformToUrl = (title) => title.replace(/\s+/g, "-").toLowerCase();
-
-const ProjectDetailRouter = () => {
+/* /portfolio/:projectUrl → the matching dish, or a friendly not-found */
+const ProjectDetailRouter = ({ locale = "en" }) => {
   const { projectUrl } = useParams();
-  const [project, setProject] = useState(undefined);
-  const [error, setError] = useState(null);
+  const project = getProjectBySlug(projectUrl);
+  const t = getCopy(locale).dish;
 
-  useEffect(() => {
-    const foundProject = portfolioData.portfolio.find(
-      (item) =>
-        transformToUrl(item.title).toLowerCase() === projectUrl.toLowerCase()
+  if (!project) {
+    return (
+      <section className="k-wrap k-sec k-page">
+        <h1 className="k-title">{t.notFound}</h1>
+        <p>
+          <Link className="k-link" to={getLocalizedPath("/portfolio", locale)}>
+            {t.back} <span aria-hidden="true">→</span>
+          </Link>
+        </p>
+      </section>
     );
+  }
 
-    if (foundProject) {
-      setProject(foundProject);
-    } else {
-      setProject(null);
-    }
-  }, [projectUrl]);
-
-  if (project === undefined) return <p>Loading...</p>;
-  if (project === null) return <p>Project not found!</p>;
-
-  return project.category === "Branding" ? (
-    <BrandingDetail project={project} />
-  ) : (
-    <ProjectDetail project={project} />
-  );
+  return <ProjectDetail key={project.slug} project={project} locale={locale} />;
 };
+
+ProjectDetailRouter.propTypes = { locale: PropTypes.oneOf(["en", "de"]) };
 
 export default ProjectDetailRouter;

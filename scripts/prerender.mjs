@@ -4,7 +4,10 @@ import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(__dirname, '../dist');
-const routes = [
+const projects = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/data.json'), 'utf8')).portfolio;
+const toSlug = (title) => title.trim().replace(/\s+/g, '-').toLowerCase();
+
+const staticRoutes = [
   '/',
   '/portfolio',
   '/bio',
@@ -29,15 +32,28 @@ const routes = [
   '/de/services/landing-page-design'
 ];
 
+/* one prerendered page per case study, so each has its own title and description */
+const projectMeta = Object.fromEntries(
+  projects.map((project) => [
+    `/portfolio/${toSlug(project.title)}`,
+    {
+      title: `${project.title}: ${project.subtitle} | AVZ kitchen case study`,
+      description: (project.shortDesc || project.desc || '').replace(/"/g, '&quot;').slice(0, 155),
+    },
+  ])
+);
+
+const routes = [...staticRoutes, ...Object.keys(projectMeta)];
+
 const routeMeta = {
   '/': {
-    title: 'Angelica Valenzuela (AVZ Kitchen) | Sustainable UX/UI Design & Green E-Commerce',
-    description: 'AVZ Kitchen creates sustainable UX/UI design, Shopify storefronts, and eco-conscious digital experiences for brands across Germany, DACH, and Europe.',
+    title: 'AVZ kitchen | UX design and React development for founders and businesses',
+    description: 'Angelica Valenzuela (AVZ kitchen) designs and builds websites, Shopify shops and React web apps for founders and businesses in Germany and Europe.',
     heading: 'AVZ Kitchen',
     intro: 'Sustainable UX/UI design, Shopify storefronts, and brand experiences for eco-conscious businesses.'
   },
   '/portfolio': {
-    title: 'Portfolio | Sustainable UX/UI & E-Commerce | AVZ Kitchen',
+    title: 'Projects: UX design, Shopify and React work | AVZ kitchen',
     description: 'Explore AVZ Kitchen portfolio work in UX/UI design, Shopify storefronts, Amazon storefront design, and digital product experiences.',
     heading: 'Portfolio',
     intro: 'Selected work across sustainable UX/UI design, ecommerce experiences, and customer-focused digital product design.'
@@ -139,7 +155,7 @@ function renderRoute(route) {
   ensureDir(dir);
 
   const shell = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
-  const meta = routeMeta[route] || routeMeta['/'];
+  const meta = routeMeta[route] || projectMeta[route] || routeMeta['/'];
   const { title, description } = meta;
 
   const withTitle = shell.replace(/<title>.*?<\/title>/i, `<title>${title}</title>`);

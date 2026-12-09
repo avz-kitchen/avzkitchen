@@ -1,0 +1,31 @@
+/*
+ * AVZ kitchen design tokens.
+ * One palette, one typeface. Change values here, never in components.
+ */
+:root {
+  /* colour */
+  --k-bg: #f6f3ea;        /* cream */
+  --k-ink: #1e1320;       /* plum-charcoal */
+  --k-mute: #5f565d;      /* secondary text on cream (AA on --k-bg) */
+  --k-mute-dark: #bdb3bb; /* secondary text on plum */
+  --k-wine: #8a2b4a;      /* accent on cream */
+  --k-ember: #f0a868;     /* accent on plum */
+  --k-leaf: #5d7a4e;
+  --k-soft: #e9e4d8;      /* image placeholders */
+  --k-box: #ede8dc;       /* boxes, FAQ rows */
+  --k-line: rgba(30, 19, 32, 0.14);
+
+  /* type */
+  --k-font: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --k-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --k-title: clamp(44px, 6.4vw, 96px);
+  --k-lead: clamp(20px, 1.9vw, 26px);
+
+  /* layout */
+  --k-max: 1320px;
+  --k-gutter: clamp(20px, 4vw, 56px);
+  --k-section: clamp(80px, 11vw, 150px);
+  --k-header: 76px;
+  --k-radius: 20px;
+  --k-ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}

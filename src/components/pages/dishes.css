@@ -1,0 +1,200 @@
+.k-dishes-top {
+  padding-top: clamp(36px, 5vw, 64px);
+}
+
+.k-dishes-title {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(76px, 17vw, 250px);
+  line-height: 0.86;
+  letter-spacing: -0.075em;
+  white-space: nowrap;
+}
+
+.k-dishes-title span {
+  font-weight: 200;
+}
+
+.k-dishes-title b {
+  font-weight: 600;
+}
+
+.k-dishes-intro {
+  max-width: 40ch;
+  margin: 28px auto 0;
+  text-align: center;
+  font-weight: 400;
+  font-size: clamp(19px, 1.6vw, 22px);
+  line-height: 1.4;
+}
+
+/* sticky chapter bar */
+.k-fbar {
+  position: sticky;
+  top: var(--k-header);
+  z-index: 15;
+  margin-top: clamp(40px, 5vw, 64px);
+  background: rgba(246, 243, 234, 0.94);
+  backdrop-filter: blur(8px);
+}
+
+.k-fbar nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 6px;
+  padding: 12px 0;
+}
+
+.k-fbar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-weight: 400;
+  transition: background 0.3s, color 0.3s;
+}
+
+.k-fbar a:hover {
+  color: var(--k-wine);
+}
+
+.k-fbar a[aria-current] {
+  background: var(--k-ink);
+  color: var(--k-bg);
+}
+
+.k-fbar i {
+  font-style: normal;
+  color: var(--k-mute);
+}
+
+/* chapters */
+.k-chapter {
+  padding-top: clamp(80px, 10vw, 140px);
+  scroll-margin-top: calc(var(--k-header) + 70px);
+}
+
+.k-chapter > .k-lab {
+  display: block;
+  margin-bottom: 20px;
+}
+
+.k-chapter__word {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(16px, 3vw, 40px);
+}
+
+.k-chapter__word h2 {
+  margin: 0;
+  font-weight: 200;
+  font-size: clamp(64px, 14vw, 210px);
+  line-height: 0.86;
+  letter-spacing: -0.07em;
+  white-space: nowrap;
+}
+
+.k-chapter__word p {
+  margin: 0;
+  font-weight: 500;
+  font-size: clamp(15px, 1.6vw, 22px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--k-wine);
+  text-transform: lowercase;
+}
+
+.k-chapter__word p:first-child {
+  justify-self: end;
+  text-align: right;
+}
+
+.k-chapter__statement {
+  max-width: 30ch;
+  margin: clamp(28px, 3vw, 40px) auto clamp(40px, 5vw, 64px);
+  text-align: center;
+  font-weight: 300;
+  font-size: clamp(22px, 2.4vw, 34px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+/* sideways rows */
+.k-row {
+  position: relative;
+  display: flex;
+  gap: clamp(20px, 2.4vw, 36px);
+  padding-bottom: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.k-row::-webkit-scrollbar {
+  display: none;
+}
+
+.k-row .k-card {
+  flex: 0 0 clamp(260px, 30vw, 420px);
+  scroll-snap-align: start;
+}
+
+.k-rowctl {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.k-rowctl > div {
+  display: flex;
+  gap: 10px;
+}
+
+.k-rowctl .k-btn {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+}
+
+.k-dishes-gap {
+  height: var(--k-section);
+}
+
+@media (max-width: 720px) {
+  .k-chapter__word {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 10px;
+    text-align: center;
+  }
+
+  .k-chapter__word p,
+  .k-chapter__word p:first-child {
+    justify-self: center;
+    text-align: center;
+  }
+
+  .k-chapter__word p:first-child {
+    order: -1;
+  }
+
+  .k-chapter__word p br {
+    display: none;
+  }
+
+  .k-fbar nav {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .k-fbar a {
+    flex: none;
+  }
+}
