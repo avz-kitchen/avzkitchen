@@ -5,6 +5,8 @@ import { getLocalizedPath } from "../../i18n/content";
 import { getCopy } from "../../i18n/kitchen";
 import "./homeHero.css";
 
+const LINKEDIN_URL = "https://www.linkedin.com/in/avz-kitchen/";
+
 /* Homepage hero: a magazine cover. Huge light "avz", the artichoke,
    heavy "kitchen", one intro line and a table of contents. */
 const HomeHero = ({ locale = "en", markRef }) => {
@@ -23,9 +25,29 @@ const HomeHero = ({ locale = "en", markRef }) => {
         </p>
         <PlantMark ref={markRef} className="k-cover__mark k-rise" />
         <div className="k-cover__side">
+          <p className="k-cover__who">
+            <span className="k-cover__name">{t.name}</span>
+            <span className="k-cover__role">{t.role}</span>
+          </p>
           <p className="k-cover__intro">
             {t.intro} <span className="k-mute">{t.introMute}</span>
           </p>
+          <div className="k-cover__meta">
+            <ul aria-label={t.metaLabel}>
+              {t.meta.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p className="k-cover__links">
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+                {t.linkedin} <span aria-hidden="true">↗</span>
+                <span className="k-sr"> {t.newTab}</span>
+              </a>
+              <Link to={getLocalizedPath("/resume", locale)}>
+                {t.cv} <span aria-hidden="true">→</span>
+              </Link>
+            </p>
+          </div>
           <nav className="k-cover__toc" aria-label={t.toc}>
             {t.tocItems.map((label, i) => (
               <Link key={label} to={tocTargets[i]}>

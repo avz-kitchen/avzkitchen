@@ -47,7 +47,7 @@ const routes = [...staticRoutes, ...Object.keys(projectMeta)];
 
 const routeMeta = {
   '/': {
-    title: 'AVZ kitchen | UX design and React development for founders and businesses',
+    title: 'Angelica Valenzuela | UX designer & React developer | AVZ kitchen',
     description: 'Angelica Valenzuela (AVZ kitchen) designs and builds websites, Shopify shops and React web apps for founders and businesses in Germany and Europe.',
     heading: 'AVZ Kitchen',
     intro: 'Sustainable UX/UI design, Shopify storefronts, and brand experiences for eco-conscious businesses.'

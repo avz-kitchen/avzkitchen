@@ -19,7 +19,7 @@ const Home = ({ locale = "en" }) => {
   return (
     <>
       <Helmet>
-        <title>AVZ kitchen | UX design and React development for founders and businesses</title>
+        <title>Angelica Valenzuela | UX designer & React developer | AVZ kitchen</title>
         <meta
           name="description"
           content="Angelica Valenzuela (AVZ kitchen) designs and builds websites, Shopify shops and React web apps for founders and businesses in Germany and Europe. UX audits, e-commerce design and accessibility."

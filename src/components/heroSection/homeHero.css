@@ -32,7 +32,7 @@
 .k-cover__w2 {
   grid-area: w2;
   justify-self: end;
-  margin-top: clamp(-110px, -6vw, -20px);
+  margin-top: clamp(12px, 1.6vw, 24px);
   font-weight: 600;
   font-size: clamp(92px, 16.4vw, 236px);
   line-height: 0.8;
@@ -127,4 +127,61 @@
   .k-cover__side {
     padding-top: 8px;
   }
+}
+
+/* who: name, role, work details (for clients and recruiters) */
+.k-cover__who {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 14px;
+}
+
+.k-cover__name {
+  font-weight: 600;
+  font-size: clamp(19px, 1.6vw, 22px);
+  letter-spacing: -0.01em;
+}
+
+.k-cover__role {
+  color: var(--k-wine);
+  font-size: 15px;
+  letter-spacing: 0.01em;
+}
+
+.k-cover__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.k-cover__meta ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.k-cover__meta li + li::before {
+  content: "·";
+  margin: 0 8px;
+  opacity: 0.6;
+}
+
+.k-cover__links {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+}
+
+.k-cover__links a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
