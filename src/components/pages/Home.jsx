@@ -7,11 +7,13 @@ import ArtichokeJourney from "../howICook/ArtichokeJourney";
 import SignatureDishes from "../project/SignatureDishes";
 import AboutTeaser from "../aboutSection/AboutTeaser";
 import ContactSection from "../contactSection/ContactSection";
+import { getCopy } from "../../i18n/kitchen";
 
 /* Lean homepage: hero → how I cook → signature dishes → about → contact */
 const Home = ({ locale = "en" }) => {
   /* the hero artichoke travels into the story: both ends share refs */
   const heroMarkRef = useRef(null);
+  const seo = getCopy(locale).seo.home;
   const storyRef = useRef(null);
   const storySvgRef = useRef(null);
   const storyPlantRef = useRef(null);
@@ -19,10 +21,10 @@ const Home = ({ locale = "en" }) => {
   return (
     <>
       <Helmet>
-        <title>Angelica Valenzuela | UX designer & React developer | AVZ kitchen</title>
+        <title>{seo.title}</title>
         <meta
           name="description"
-          content="Angelica Valenzuela (AVZ kitchen) designs and builds websites, Shopify shops and React web apps for founders and businesses in Germany and Europe. UX audits, e-commerce design and accessibility."
+          content={seo.description}
         />
         <link rel="canonical" href={locale === "de" ? "https://avzkitchen.com/de" : "https://avzkitchen.com"} />
         <link rel="alternate" hrefLang="en" href="https://avzkitchen.com" />

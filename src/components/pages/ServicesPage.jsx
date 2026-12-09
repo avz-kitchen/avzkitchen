@@ -18,6 +18,7 @@ import "./services.css";
 const ServicesPage = ({ locale = "en" }) => {
   const t = getCopy(locale).services;
   const c = getCopy(locale).contact;
+  const seo = getCopy(locale).seo.services;
   const proof = getProjectBySlug("naturgut");
   const { bind, topics, setTopics, status, submit } = useEnquiryForm([t.bookTopics[0].value]);
   const message = { invalid: c.invalid, sending: c.sending, sent: c.success, error: c.error }[status] || "";
@@ -26,10 +27,10 @@ const ServicesPage = ({ locale = "en" }) => {
   return (
     <>
       <Helmet>
-        <title>Kitchen Table UX Audit and services | AVZ kitchen</title>
+        <title>{seo.title}</title>
         <meta
           name="description"
-          content="A fixed-fee UX audit for websites, Shopify shops and web apps, plus e-commerce design, React development and accessibility by Angelica Valenzuela (AVZ kitchen)."
+          content={seo.description}
         />
         <link rel="canonical" href={canonical} />
         <script type="application/ld+json">

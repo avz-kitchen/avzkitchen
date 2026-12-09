@@ -12,7 +12,6 @@ const LINKEDIN_URL = "https://www.linkedin.com/in/avz-kitchen/";
 const HomeHero = ({ locale = "en", markRef }) => {
   const t = getCopy(locale).hero;
   const home = getLocalizedPath("/", locale);
-  const tocTargets = [`${home}#how`, `${home}#work`, getLocalizedPath("/services", locale), `${home}#contact`];
 
   return (
     <section className="k-wrap k-cover" aria-labelledby="home-h1">
@@ -48,14 +47,6 @@ const HomeHero = ({ locale = "en", markRef }) => {
               </Link>
             </p>
           </div>
-          <nav className="k-cover__toc" aria-label={t.toc}>
-            {t.tocItems.map((label, i) => (
-              <Link key={label} to={tocTargets[i]}>
-                <span>{String(i + 1).padStart(2, "0")}</span>
-                <span>{label}</span>
-              </Link>
-            ))}
-          </nav>
         </div>
         <div className="k-cover__lede">
           <p className="k-mute">{t.lede}</p>

@@ -9,14 +9,14 @@ import { getCopy } from "../../i18n/kitchen";
 /* one line per signature dish, kept short on purpose (AV: less text) */
 const LINES = {
   en: {
-    naturgut: "Shopify and Amazon shop design",
-    "partner-tech": "React front-end for point of sale",
-    "wdr-radio-app": "Accessible app design",
+    naturgut: "Product stories for Shopify and Amazon",
+    "partner-tech": "A React platform for checkout hardware",
+    "wdr-radio-app": "A radio app everyone can use",
   },
   de: {
-    naturgut: "Shop-Design für Shopify und Amazon",
-    "partner-tech": "React-Frontend für Kassensysteme",
-    "wdr-radio-app": "Barrierefreies App-Design",
+    naturgut: "Produktgeschichten für Shopify und Amazon",
+    "partner-tech": "Eine React-Plattform für Kassen-Hardware",
+    "wdr-radio-app": "Eine Radio-App für alle",
   },
 };
 

@@ -5,7 +5,7 @@ import ContactStrip from "../contactSection/ContactStrip";
 import ProjectJSONLD from "../structuredData/ProjectJSONLD";
 import { getLiveUrl, getNextProject } from "../../data/projects";
 import { getLocalizedPath } from "../../i18n/content";
-import { getCopy } from "../../i18n/kitchen";
+import { getCopy, fill } from "../../i18n/kitchen";
 import "./dish.css";
 
 /* Case study chapters come from data.json: "dropdowns" for UX projects,
@@ -33,7 +33,7 @@ const ProjectDetail = ({ project, locale = "en" }) => {
   return (
     <>
       <Helmet>
-        <title>{`${project.title}: ${project.subtitle} | AVZ kitchen case study`}</title>
+        <title>{fill(getCopy(locale).seo.dish, { title: project.title, subtitle: project.subtitle })}</title>
         <meta name="description" content={project.shortDesc || project.desc?.slice(0, 155)} />
         <link rel="canonical" href={canonical} />
         <meta property="og:image" content={`https://avzkitchen.com${project.image}`} />

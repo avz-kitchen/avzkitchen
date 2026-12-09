@@ -15,6 +15,7 @@ import "./dishes.css";
  */
 const Portfolio = ({ locale = "en" }) => {
   const t = getCopy(locale).dishesPage;
+  const seo = getCopy(locale).seo.dishes;
   const chapters = CHAPTERS.map((chapter) => ({
     ...chapter,
     copy: t.chapters[chapter.id],
@@ -27,10 +28,10 @@ const Portfolio = ({ locale = "en" }) => {
   return (
     <>
       <Helmet>
-        <title>Projects: UX design, Shopify and React work | AVZ kitchen</title>
+        <title>{seo.title}</title>
         <meta
           name="description"
-          content="Case studies by Angelica Valenzuela (AVZ kitchen): Shopify and Amazon e-commerce design, React front-end development, accessible app design and branding."
+          content={seo.description}
         />
         <link rel="canonical" href={canonical} />
         <script type="application/ld+json">

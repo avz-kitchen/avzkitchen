@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { getCopy, fill } from '../src/i18n/kitchen.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(__dirname, '../dist');
@@ -37,7 +38,7 @@ const projectMeta = Object.fromEntries(
   projects.map((project) => [
     `/portfolio/${toSlug(project.title)}`,
     {
-      title: `${project.title}: ${project.subtitle} | AVZ kitchen case study`,
+      title: fill(getCopy('en').seo.dish, { title: project.title, subtitle: project.subtitle }),
       description: (project.shortDesc || project.desc || '').replace(/"/g, '&quot;').slice(0, 155),
     },
   ])
@@ -47,62 +48,56 @@ const routes = [...staticRoutes, ...Object.keys(projectMeta)];
 
 const routeMeta = {
   '/': {
-    title: 'Angelica Valenzuela | UX designer & React developer | AVZ kitchen',
-    description: 'Angelica Valenzuela (AVZ kitchen) designs and builds websites, Shopify shops and React web apps for founders and businesses in Germany and Europe.',
+    ...getCopy('en').seo.home,
     heading: 'AVZ Kitchen',
     intro: 'Sustainable UX/UI design, Shopify storefronts, and brand experiences for eco-conscious businesses.'
   },
   '/portfolio': {
-    title: 'Projects: UX design, Shopify and React work | AVZ kitchen',
-    description: 'Explore AVZ Kitchen portfolio work in UX/UI design, Shopify storefronts, Amazon storefront design, and digital product experiences.',
+    ...getCopy('en').seo.dishes,
     heading: 'Portfolio',
     intro: 'Selected work across sustainable UX/UI design, ecommerce experiences, and customer-focused digital product design.'
   },
   '/bio': {
     title: 'Bio | Angelica Valenzuela | AVZ Kitchen',
-    description: 'Learn about Angelica Valenzuela, a freelance product designer and developer creating sustainable UX/UI design and impactful digital experiences.',
+    description: 'Meet Angelica Valenzuela, a freelance UX designer and React developer in Germany who designs and builds websites, shops and web apps.',
     heading: 'About Angelica Valenzuela',
     intro: 'I combine strategy, design, and code to create digital experiences that feel clear, intuitive, and memorable.'
   },
   '/services': {
-    title: 'Services | Sustainable UX/UI & E-Commerce | AVZ Kitchen',
-    description: 'AVZ Kitchen offers sustainable UX/UI design, Shopify design, Amazon storefront design, accessibility audits, and digital presence strategy.',
+    ...getCopy('en').seo.services,
     heading: 'Services',
     intro: 'Design and development support for sustainable ecommerce growth, conversion-focused storefronts, and digital clarity.'
   },
   '/contact': {
-    title: 'Contact | AVZ Kitchen | UX/UI & Amazon Storefront Design',
-    description: 'Get in touch with Angelica Valenzuela for Shopify design, Amazon storefront design, UX/UI consulting, and digital product projects.',
+    title: 'Contact | Angelica Valenzuela, UX designer & React developer',
+    description: 'Tell me about your website, shop, app or freelance role. The first call is free and takes 30 minutes.',
     heading: 'Contact',
     intro: 'Share your goals and I’ll help shape a thoughtful, conversion-focused digital experience.'
   },
   '/de': {
-    title: 'Angelica Valenzuela (AVZ Kitchen) | Nachhaltiges UX/UI Design & Green E-Commerce',
-    description: 'AVZ Kitchen erstellt nachhaltiges UX/UI-Design, Shopify-Storefronts und ökologische digitale Erlebnisse für Marken in Deutschland, DACH und Europa.',
+    ...getCopy('de').seo.home,
     heading: 'AVZ Kitchen',
     intro: 'Nachhaltiges UX/UI-Design, Shopify-Storefronts und digitale Erlebnisse für ökologische Marken.'
   },
   '/de/portfolio': {
-    title: 'Portfolio | Nachhaltiges UX/UI & E-Commerce | AVZ Kitchen',
-    description: 'Entdecke AVZ Kitchen Portfolio-Arbeiten in UX/UI Design, Shopify-Stores, Amazon Storefront Design und digitalen Produkt-Erlebnissen.',
+    ...getCopy('de').seo.dishes,
     heading: 'Portfolio',
     intro: 'Ausgewählte Arbeiten im Bereich nachhaltiges UX/UI-Design und konversionsstarkes E-Commerce.'
   },
   '/de/bio': {
     title: 'Bio | Angelica Valenzuela | AVZ Kitchen',
-    description: 'Erfahre mehr über Angelica Valenzuela, Produktdesignerin und Entwicklerin für nachhaltiges UX/UI Design und digitale Produkte.',
+    description: 'Lerne Angelica Valenzuela kennen, Freelance UX-Designerin und React-Entwicklerin in Deutschland, die Websites, Shops und Web-Apps gestaltet und baut.',
     heading: 'Über Angelica Valenzuela',
     intro: 'Ich kombiniere Strategie, Design und Code, um digitale Erlebnisse zu schaffen, die klar, intuitiv und einprägsam sind.'
   },
   '/de/services': {
-    title: 'Leistungen | Nachhaltiges UX/UI & E-Commerce | AVZ Kitchen',
-    description: 'AVZ Kitchen bietet nachhaltiges UX/UI-Design, Shopify-Design, Amazon Storefront Design, Accessibility Audits und digitale Präsenzstrategie an.',
+    ...getCopy('de').seo.services,
     heading: 'Leistungen',
     intro: 'Design- und Entwicklungsunterstützung für nachhaltiges Wachstum, konversionsstarke Storefronts und digitale Klarheit.'
   },
   '/de/contact': {
-    title: 'Kontakt | AVZ Kitchen | UX/UI & Amazon Storefront Design',
-    description: 'Nimm Kontakt mit Angelica Valenzuela auf für Shopify-Design, Amazon Storefront Design, UX/UI-Beratung und digitale Produktprojekte.',
+    title: 'Kontakt | Angelica Valenzuela, UX-Designerin & React-Entwicklerin',
+    description: 'Erzähl mir von deiner Website, deinem Shop, deiner App oder deiner Freelance-Rolle. Das erste Gespräch ist kostenlos und dauert 30 Minuten.',
     heading: 'Kontakt',
     intro: 'Teile deine Ziele und ich helfe dir, ein durchdachtes, konversionsstarkes digitales Erlebnis zu gestalten.'
   },

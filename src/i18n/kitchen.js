@@ -13,6 +13,21 @@
  * sentence case.
  */
 const en = {
+  seo: {
+    home: {
+      title: "Freelance UX designer & React developer | Angelica Valenzuela",
+      description: "Freelance UX designer and React developer based in Germany. I design and build websites, Shopify shops and web apps for founders and businesses.",
+    },
+    dishes: {
+      title: "Projects: UX design, Shopify and React case studies | AVZ kitchen",
+      description: "Case studies by Angelica Valenzuela: Shopify and Amazon shops, React web apps and accessible app design, for brands like WDR and Partner Tech.",
+    },
+    services: {
+      title: "UX audit for websites, shops and apps | AVZ kitchen",
+      description: "A fixed-fee UX audit for your website, Shopify shop or web app, plus e-commerce design, React development and accessibility. Remote, from Germany.",
+    },
+    dish: "{title}: {subtitle} | Case study by Angelica Valenzuela",
+  },
   nav: {
     how: "How I cook",
     dishes: "Dishes",
@@ -36,10 +51,8 @@ const en = {
     linkedin: "LinkedIn",
     cv: "CV",
     newTab: "(opens in a new tab)",
-    intro: "I design and build websites, shops and web apps for founders and businesses.",
-    introMute: "One person, from first sketch to launch.",
-    toc: "On this page",
-    tocItems: ["How I cook", "Signature dishes", "Services", "Let's cook"],
+    intro: "I help founders and businesses turn a full basket of ideas into a website, shop or web app people enjoy using.",
+    introMute: "I design it, then I build it. One person, from first sketch to launch.",
     lede: "Peel the layers, find the heart, build it in React.",
     cta: "Let's cook",
   },
@@ -49,19 +62,19 @@ const en = {
     steps: [
       {
         title: "how I cook",
-        text: "You arrive with a full basket: goals, ideas, pages that half work. I take it apart like an artichoke.",
+        text: "Most projects start the same way: a full basket of goals, ideas and pages that half work. I treat it like an artichoke.",
       },
       {
         title: "peel the layers",
-        text: "We sit down with your goals, your customers and what you already have. Layer by layer, until it's clear what matters.",
+        text: "First we talk about your goals, your customers and what you already have. I peel back one layer at a time, until we both see what matters.",
       },
       {
         title: "find the heart",
-        text: "Under the layers is the one thing your users need most. I turn it into flows and screens you can see and approve.",
+        text: "In the middle is the one thing your users need most. I shape it into flows and screens you can click through and approve before anything is built.",
       },
       {
         title: "build it in React",
-        text: "I write the code myself. What you approve is what goes live: fast, accessible and easy to grow.",
+        text: "Then I write the code myself, so nothing gets lost in a handover. What you approve is what goes live: fast, accessible and ready to grow.",
       },
     ],
     tags: ["Your goals", "Your customers", "Your users", "Your brand"],
@@ -76,14 +89,14 @@ const en = {
   },
   about: {
     title: ["one kitchen,", "one pair of hands"],
-    text: "For five years I've designed and built shops and apps, for Partner Tech, LEO and WDR among others. You always talk to the person doing the work.",
+    text: "I'm Angelica. For five years I've designed and built shops, apps and websites, for Partner Tech, LEO and WDR among others. With me, you talk to the person doing the work, from the first question to the last line of code.",
     portraitAlt: "Portrait of Angelica Valenzuela",
     more: "Read my story",
   },
   contact: {
     title: "let's cook",
     titleSr: ": get in touch",
-    intro: "Tell me what you have: a new idea, a website that doesn't sell, a shop that needs care. The first call is free and takes 30 minutes.",
+    intro: "Tell me what's on your table: a new idea, a website that doesn't sell, a shop that needs care, or a team that needs an extra pair of hands. The first call is free and takes 30 minutes.",
     legend: "What are we cooking? Pick any that fit.",
     topics: [
       { value: "UX audit", label: "UX audit" },
@@ -98,7 +111,7 @@ const en = {
     business: "Business or product",
     email: "Email",
     website: "Website (if you have one)",
-    message: "What should we look at first?",
+    message: "What should I know first?",
     offer: "Not sure where to start? The Kitchen Table UX Audit is a fixed-price review of your site, shop or app, with a list of what to fix first.",
     send: "Send",
     sending: "Sending…",
@@ -106,7 +119,7 @@ const en = {
     success: "Thank you. I'll reply within two working days.",
     error: "Something went wrong. Please write to hello@avzkitchen.com instead.",
     mail: "Or write to",
-    strip: "A shop, an app or a brand that needs care? Tell me what you have. The first call is free.",
+    strip: "Need someone who can design it and build it? Tell me what's on your table. The first call is free.",
   },
   footer: {
     rights: "© {year} AVZ kitchen · Designed and built by Angelica Valenzuela",
@@ -118,8 +131,8 @@ const en = {
     h1: "Projects: UX design, e-commerce and React development by AVZ kitchen",
     word1: "all ",
     word2: "dishes",
-    intro: "Shops, apps and brands I've designed and built.",
-    introMute: "Pick a chapter or scroll through everything on the table.",
+    intro: "Every project here started as someone's full basket. These are the dishes that came out of it.",
+    introMute: "Pick a chapter, or scroll through everything I've made.",
     filter: "Dish categories",
     all: "All",
     chapter: "Chapter",
@@ -133,21 +146,21 @@ const en = {
         word: "e-commerce",
         left: ["shops", "that"],
         right: ["sell", "online"],
-        statement: "Product pages, checkouts and Amazon A+ content that turn browsing into orders.",
+        statement: "Product pages, shops and Amazon A+ content that tell the product's story, so browsing turns into buying.",
       },
       "web-development": {
         name: "Web development",
         word: "react",
         left: ["built"],
         right: ["to last"],
-        statement: "Kiosks, shops and web apps, designed and coded by the same person.",
+        statement: "Web apps and websites in React, designed and coded by the same person, so nothing gets lost on the way.",
       },
       "ux-ui": {
         name: "UX/UI",
         word: "ux/ui",
         left: ["for"],
         right: ["everyone"],
-        statement: "Interfaces people understand on the first try, screen readers included.",
+        statement: "Interfaces people understand on the first try, with or without a screen reader.",
       },
       branding: {
         name: "Branding",
@@ -178,7 +191,7 @@ const en = {
     tags: "UX audit · conversion · accessibility",
     title: ["kitchen table", "UX audit"],
     note: "Fixed fee. No surprises.",
-    intro: "Visitors leave somewhere between looking and buying, and you don't know where. I go through your website, shop or app. You get a list of what to fix first.",
+    intro: "Visitors leave somewhere between looking and buying, and you don't know where. I go through your website, shop or app the way your customers do, and you get a clear list of what to fix first.",
     facts: [
       ["For", "Websites, shops and apps"],
       ["Format", "Kickoff call + review"],
@@ -199,7 +212,7 @@ const en = {
       ["You get the plan", "Fix list, screens and video. I can build the fixes too."],
     ],
     proofKicker: "The same approach on a real project",
-    proofText: "Product pages rebuilt around the product's story, on Shopify and Amazon.",
+    proofText: "For NATURGUT, I rebuilt the product pages around each product's story, on Shopify and Amazon.",
     moreTitle: "need more than an audit?",
     more: [
       ["Websites & shops", "Websites and Shopify stores, designed and built to turn visitors into customers."],
@@ -231,6 +244,21 @@ const en = {
 };
 
 const de = {
+  seo: {
+    home: {
+      title: "Freelance UX-Designerin & React-Entwicklerin | Angelica Valenzuela",
+      description: "Freelance UX-Designerin und React-Entwicklerin in Deutschland. Ich gestalte und baue Websites, Shopify-Shops und Web-Apps für Gründer:innen und Unternehmen.",
+    },
+    dishes: {
+      title: "Projekte: UX-Design, Shopify und React Case Studies | AVZ kitchen",
+      description: "Case Studies von Angelica Valenzuela: Shopify- und Amazon-Shops, React-Web-Apps und barrierefreies App-Design, für Marken wie WDR und Partner Tech.",
+    },
+    services: {
+      title: "UX-Audit für Websites, Shops und Apps | AVZ kitchen",
+      description: "Ein UX-Audit zum Festpreis für deine Website, deinen Shopify-Shop oder deine Web-App, dazu E-Commerce-Design, React-Entwicklung und Barrierefreiheit.",
+    },
+    dish: "{title}: {subtitle} | Case Study von Angelica Valenzuela",
+  },
   nav: {
     how: "Wie ich koche",
     dishes: "Gerichte",
@@ -251,10 +279,8 @@ const de = {
     meta: ["Freelance", "In Deutschland", "Remote"],
     metaLabel: "Eckdaten",
     newTab: "(öffnet in neuem Tab)",
-    intro: "Ich gestalte und baue Websites, Shops und Web-Apps für Gründer:innen und Unternehmen.",
-    introMute: "Eine Person, von der ersten Skizze bis zum Launch.",
-    toc: "Auf dieser Seite",
-    tocItems: ["Wie ich koche", "Signature-Gerichte", "Leistungen", "Lass uns kochen"],
+    intro: "Ich helfe Gründer:innen und Unternehmen, aus einem vollen Korb an Ideen eine Website, einen Shop oder eine Web-App zu machen, die Menschen gern nutzen.",
+    introMute: "Ich gestalte sie, dann baue ich sie. Eine Person, von der ersten Skizze bis zum Launch.",
     lede: "Schichten schälen, das Herz finden, in React bauen.",
     cta: "Lass uns kochen",
   },
@@ -262,10 +288,10 @@ const de = {
     title: "wie ich koche",
     titleSr: ": wie ich arbeite",
     steps: [
-      { title: "wie ich koche", text: "Du kommst mit einem vollen Korb: Ziele, Ideen, Seiten, die halb funktionieren. Ich nehme ihn auseinander wie eine Artischocke." },
-      { title: "Schichten schälen", text: "Wir setzen uns mit deinen Zielen, deinen Kund:innen und dem, was du schon hast, zusammen. Schicht für Schicht, bis klar ist, was zählt." },
-      { title: "das Herz finden", text: "Unter den Schichten liegt das, was deine Nutzer:innen am meisten brauchen. Daraus forme ich Abläufe und Screens, die du sehen und freigeben kannst." },
-      { title: "in React bauen", text: "Ich schreibe den Code selbst. Was du freigibst, geht so live: schnell, barrierefrei und leicht erweiterbar." },
+      { title: "wie ich koche", text: "Die meisten Projekte beginnen gleich: mit einem vollen Korb aus Zielen, Ideen und Seiten, die halb funktionieren. Ich behandle ihn wie eine Artischocke." },
+      { title: "Schichten schälen", text: "Zuerst sprechen wir über deine Ziele, deine Kund:innen und das, was du schon hast. Ich schäle Schicht für Schicht ab, bis wir beide sehen, was zählt." },
+      { title: "das Herz finden", text: "In der Mitte liegt das, was deine Nutzer:innen am meisten brauchen. Daraus forme ich Abläufe und Screens, die du durchklicken und freigeben kannst, bevor gebaut wird." },
+      { title: "in React bauen", text: "Dann schreibe ich den Code selbst, damit bei keiner Übergabe etwas verloren geht. Was du freigibst, geht so live: schnell, barrierefrei und bereit zu wachsen." },
     ],
     tags: ["Deine Ziele", "Deine Kund:innen", "Deine Nutzer:innen", "Deine Marke"],
     art: "Eine Artischocke wird geschält, ihr Herz freigelegt und in einer Pfanne gekocht",
@@ -279,14 +305,14 @@ const de = {
   },
   about: {
     title: ["eine Küche,", "ein Paar Hände"],
-    text: "Seit fünf Jahren gestalte und baue ich Shops und Apps, unter anderem für Partner Tech, LEO und den WDR. Du sprichst immer mit der Person, die die Arbeit macht.",
+    text: "Ich bin Angelica. Seit fünf Jahren gestalte und baue ich Shops, Apps und Websites, unter anderem für Partner Tech, LEO und den WDR. Bei mir sprichst du mit der Person, die die Arbeit macht, von der ersten Frage bis zur letzten Zeile Code.",
     portraitAlt: "Porträt von Angelica Valenzuela",
     more: "Meine Geschichte lesen",
   },
   contact: {
     title: "lass uns kochen",
     titleSr: ": Kontakt",
-    intro: "Erzähl mir, was du hast: eine neue Idee, eine Website, die nicht verkauft, einen Shop, der Pflege braucht. Das erste Gespräch ist kostenlos und dauert 30 Minuten.",
+    intro: "Erzähl mir, was auf deinem Tisch liegt: eine neue Idee, eine Website, die nicht verkauft, ein Shop, der Pflege braucht, oder ein Team, das ein extra Paar Hände braucht. Das erste Gespräch ist kostenlos und dauert 30 Minuten.",
     legend: "Was kochen wir? Wähle alles, was passt.",
     topics: [
       { value: "UX audit", label: "UX-Audit" },
@@ -301,7 +327,7 @@ const de = {
     business: "Unternehmen oder Produkt",
     email: "E-Mail",
     website: "Website (falls vorhanden)",
-    message: "Was sollen wir uns zuerst ansehen?",
+    message: "Was sollte ich zuerst wissen?",
     offer: "Unsicher, wo du anfangen sollst? Das Kitchen Table UX Audit ist ein Festpreis-Review deiner Website, deines Shops oder deiner App, mit einer Liste, was du zuerst angehen solltest.",
     send: "Senden",
     sending: "Wird gesendet…",
@@ -309,7 +335,7 @@ const de = {
     success: "Danke. Ich antworte innerhalb von zwei Werktagen.",
     error: "Da ist etwas schiefgelaufen. Schreib mir bitte an hello@avzkitchen.com.",
     mail: "Oder schreib an",
-    strip: "Ein Shop, eine App oder eine Marke, die Pflege braucht? Erzähl mir, was du hast. Das erste Gespräch ist kostenlos.",
+    strip: "Du brauchst jemanden, der gestaltet und baut? Erzähl mir, was auf deinem Tisch liegt. Das erste Gespräch ist kostenlos.",
   },
   footer: {
     rights: "© {year} AVZ kitchen · Gestaltet und gebaut von Angelica Valenzuela",
@@ -321,8 +347,8 @@ const de = {
     h1: "Projekte: UX-Design, E-Commerce und React-Entwicklung von AVZ kitchen",
     word1: "alle ",
     word2: "gerichte",
-    intro: "Shops, Apps und Marken, die ich gestaltet und gebaut habe.",
-    introMute: "Wähle ein Kapitel oder scrolle durch alles, was auf dem Tisch steht.",
+    intro: "Jedes Projekt hier begann als voller Korb. Das sind die Gerichte, die daraus wurden.",
+    introMute: "Wähle ein Kapitel oder scrolle durch alles, was ich gemacht habe.",
     filter: "Kategorien",
     all: "Alle",
     chapter: "Kapitel",
@@ -333,19 +359,19 @@ const de = {
         name: "E-Commerce",
         left: ["shops, die"],
         right: ["online", "verkaufen"],
-        statement: "Produktseiten, Checkouts und Amazon-A+-Content, die aus Stöbern Bestellungen machen.",
+        statement: "Produktseiten, Shops und Amazon-A+-Content, die die Geschichte des Produkts erzählen, damit aus Stöbern Kaufen wird.",
       },
       "web-development": {
         name: "Webentwicklung",
         left: ["gebaut"],
         right: ["für lange"],
-        statement: "Kiosks, Shops und Web-Apps, gestaltet und programmiert von derselben Person.",
+        statement: "Web-Apps und Websites in React, gestaltet und programmiert von derselben Person, damit unterwegs nichts verloren geht.",
       },
       "ux-ui": {
         name: "UX/UI",
         left: ["für"],
         right: ["alle"],
-        statement: "Oberflächen, die man beim ersten Versuch versteht, auch mit Screenreader.",
+        statement: "Oberflächen, die man beim ersten Versuch versteht, mit oder ohne Screenreader.",
       },
       branding: {
         name: "Branding",
@@ -378,7 +404,7 @@ const de = {
     tags: "UX-Audit · Conversion · Barrierefreiheit",
     title: ["Küchentisch-", "UX-Audit"],
     note: "Festpreis. Keine Überraschungen.",
-    intro: "Besucher:innen springen irgendwo zwischen Anschauen und Kaufen ab, und du weißt nicht, wo. Ich gehe durch deine Website, deinen Shop oder deine App. Du bekommst eine Liste, was du zuerst angehen solltest.",
+    intro: "Besucher:innen springen irgendwo zwischen Anschauen und Kaufen ab, und du weißt nicht, wo. Ich gehe durch deine Website, deinen Shop oder deine App, so wie deine Kund:innen, und du bekommst eine klare Liste, was du zuerst angehen solltest.",
     facts: [
       ["Für", "Websites, Shops und Apps"],
       ["Ablauf", "Kickoff-Call + Review"],
@@ -396,7 +422,7 @@ const de = {
       ["Ich prüfe", "Jeden Schritt von der Landingpage bis zur Zahlung, mobile first."],
       ["Du bekommst den Plan", "Fix-Liste, Screens und Video. Die Fixes kann ich auch umsetzen."],
     ],
-    proofText: "Produktseiten rund um die Geschichte des Produkts neu gebaut, auf Shopify und Amazon.",
+    proofText: "Für NATURGUT habe ich die Produktseiten rund um die Geschichte jedes Produkts neu gebaut, auf Shopify und Amazon.",
     more: [
       ["Websites & Shops", "Websites und Shopify-Stores, gestaltet und gebaut, um Besucher:innen zu Kund:innen zu machen."],
       ["Web-Apps & Produkte", "Apps und Dashboards: von den ersten Abläufen bis zum schnellen React-Frontend."],
