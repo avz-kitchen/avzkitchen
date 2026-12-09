@@ -5,6 +5,7 @@ import Bloom from "../brand/Bloom";
 import { useEnquiryForm } from "./useEnquiryForm";
 import { getCopy } from "../../i18n/kitchen";
 import "./contact.css";
+import { BOOKING_URL } from "../../data/site";
 
 /*
  * "let's cook": the invitation. Centred title, slash topic picker,
@@ -69,9 +70,22 @@ const ContactSection = ({ locale = "en", asPage = false }) => {
               </label>
             </div>
             <p className="k-invite__offer k-mute">{t.offer}</p>
-            <button className="k-btn k-btn--big" type="submit" disabled={status === "sending"}>
-              {t.send} <span aria-hidden="true">→</span>
-            </button>
+            <div className="k-invite__send">
+              <button className="k-btn k-btn--big" type="submit" disabled={status === "sending"}>
+                {t.send} <span aria-hidden="true">→</span>
+              </button>
+              <p className="k-mute">
+                {t.promise}
+                {BOOKING_URL && (
+                  <>
+                    {" "}
+                    <a className="k-link" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                      {t.book} <span aria-hidden="true">↗</span>
+                    </a>
+                  </>
+                )}
+              </p>
+            </div>
             <p className="k-invite__status" role="status">
               {message}
             </p>

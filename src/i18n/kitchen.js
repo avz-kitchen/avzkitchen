@@ -13,6 +13,33 @@
  * sentence case.
  */
 const en = {
+  bio: {
+    seo: {
+      title: "About Angelica Valenzuela | Freelance UX designer & React developer",
+      description: "Angelica Valenzuela is a freelance UX designer and React developer in Freiburg, Germany. Five years of designing and building websites, shops and web apps.",
+    },
+    h1: "About Angelica Valenzuela, freelance UX designer and React developer",
+    eyebrow: ["About", "Freiburg, Germany", "Remote"],
+    lead: "hi, I'm",
+    subject: "angelica",
+    note: "UX designer & React developer",
+    portraitAlt: "Portrait of Angelica Valenzuela",
+    text: [
+      "I'm a UX designer and front-end developer based in Freiburg, Germany. I work remotely with founders, businesses and product teams across Europe.",
+      "For five years I've designed and built websites, online shops and web apps, for Partner Tech, LEO and WDR among others. I like the whole journey: talking to users, sketching flows, designing screens, and writing the React code that ships them.",
+      "Because I do both, nothing gets lost between design and development. You work with one person who understands why something matters and knows how to build it.",
+      "Accessibility is part of the work from the first sketch, not a check at the end. I design and build to WCAG, so everyone can use what we make.",
+    ],
+    factsLabel: "At a glance",
+    facts: [
+      ["Role", "UX designer & React developer"],
+      ["Based in", "Freiburg, Germany · remote"],
+      ["Experience", "5 years of design and front-end"],
+      ["Work with", "Founders, businesses, product teams"],
+    ],
+    toolsTitle: "tools I use",
+    links: "Find me elsewhere",
+  },
   seo: {
     home: {
       title: "Freelance UX designer & React developer | Angelica Valenzuela",
@@ -30,7 +57,7 @@ const en = {
   },
   nav: {
     how: "How I cook",
-    dishes: "Dishes",
+    dishes: "Work",
     services: "Services",
     about: "About",
     cta: "Let's cook",
@@ -55,6 +82,7 @@ const en = {
     introMute: "UX research, UI design and React development, from first sketch to launch.",
     lede: "Peel the layers, find the heart, build it in React.",
     cta: "Let's cook",
+    seeWork: "See work",
   },
   how: {
     title: "how I cook",
@@ -115,6 +143,8 @@ const en = {
     message: "What should I know first?",
     offer: "Not sure where to start? The Kitchen Table UX Audit is a fixed-price review of your site, shop or app, with a list of what to fix first.",
     send: "Send",
+    promise: "I reply within two working days.",
+    book: "Or book a 30-minute call",
     sending: "Sending…",
     invalid: "Please add your name and a valid email.",
     success: "Thank you. I'll reply within two working days.",
@@ -224,7 +254,7 @@ const en = {
     pantryTitle: "the pantry",
     pantrySr: ": tech stack",
     pantryText: "The tools I work with every day.",
-    pantry: ["React", "JavaScript", "HTML & CSS", "Shopify", "Amazon A+ content", "UX research", "UI design", "WCAG accessibility"],
+    pantry: ["Figma", "UX research", "UI design", "React", "TypeScript", "JavaScript", "HTML & CSS", "Node.js", "Shopify", "Amazon A+ content", "WCAG accessibility", "Git"],
     faqTitle: "questions",
     faq: [
       ["Is it only for food and drink businesses?", "No. Any website, shop or app where people need to find, choose and pay. Food and drink is a growing focus of mine."],
@@ -245,6 +275,33 @@ const en = {
 };
 
 const de = {
+  bio: {
+    seo: {
+      title: "Über Angelica Valenzuela | Freelance UX-Designerin & React-Entwicklerin",
+      description: "Angelica Valenzuela ist Freelance UX-Designerin und React-Entwicklerin in Freiburg. Seit fünf Jahren gestaltet und baut sie Websites, Shops und Web-Apps.",
+    },
+    h1: "Über Angelica Valenzuela, Freelance UX-Designerin und React-Entwicklerin",
+    eyebrow: ["Über mich", "Freiburg", "Remote"],
+    lead: "hallo, ich bin",
+    subject: "angelica",
+    note: "UX-Designerin & React-Entwicklerin",
+    portraitAlt: "Porträt von Angelica Valenzuela",
+    text: [
+      "Ich bin UX-Designerin und Frontend-Entwicklerin in Freiburg. Ich arbeite remote mit Gründer:innen, Unternehmen und Produktteams in ganz Europa.",
+      "Seit fünf Jahren gestalte und baue ich Websites, Onlineshops und Web-Apps, unter anderem für Partner Tech, LEO und den WDR. Ich mag den ganzen Weg: mit Nutzer:innen sprechen, Abläufe skizzieren, Screens gestalten und den React-Code schreiben, der sie live bringt.",
+      "Weil ich beides mache, geht zwischen Design und Entwicklung nichts verloren. Du arbeitest mit einer Person, die versteht, warum etwas wichtig ist, und weiß, wie man es baut.",
+      "Barrierefreiheit gehört ab der ersten Skizze dazu, nicht erst am Ende. Ich gestalte und entwickle nach WCAG, damit alle nutzen können, was wir bauen.",
+    ],
+    factsLabel: "Auf einen Blick",
+    facts: [
+      ["Rolle", "UX-Designerin & React-Entwicklerin"],
+      ["Standort", "Freiburg · remote"],
+      ["Erfahrung", "5 Jahre Design und Frontend"],
+      ["Für", "Gründer:innen, Unternehmen, Produktteams"],
+    ],
+    toolsTitle: "meine Werkzeuge",
+    links: "Mehr von mir",
+  },
   seo: {
     home: {
       title: "Freelance UX-Designerin & React-Entwicklerin | Angelica Valenzuela",
@@ -262,7 +319,7 @@ const de = {
   },
   nav: {
     how: "Wie ich koche",
-    dishes: "Gerichte",
+    dishes: "Projekte",
     services: "Leistungen",
     about: "Über mich",
     cta: "Lass uns kochen",
@@ -284,6 +341,7 @@ const de = {
     introMute: "UX-Research, UI-Design und React-Entwicklung, von der ersten Skizze bis zum Launch.",
     lede: "Schichten schälen, das Herz finden, in React bauen.",
     cta: "Lass uns kochen",
+    seeWork: "Arbeiten ansehen",
   },
   how: {
     title: "wie ich koche",
@@ -332,6 +390,8 @@ const de = {
     message: "Was sollte ich zuerst wissen?",
     offer: "Unsicher, wo du anfangen sollst? Das Kitchen Table UX Audit ist ein Festpreis-Review deiner Website, deines Shops oder deiner App, mit einer Liste, was du zuerst angehen solltest.",
     send: "Senden",
+    promise: "Ich antworte innerhalb von zwei Werktagen.",
+    book: "Oder buch ein 30-Minuten-Gespräch",
     sending: "Wird gesendet…",
     invalid: "Bitte gib deinen Namen und eine gültige E-Mail an.",
     success: "Danke. Ich antworte innerhalb von zwei Werktagen.",

@@ -195,3 +195,15 @@
     display: none;
   }
 }
+
+.k-invite__send {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--k-s3);
+}
+
+.k-invite__send p {
+  margin: 0;
+  font-size: var(--k-small);
+}

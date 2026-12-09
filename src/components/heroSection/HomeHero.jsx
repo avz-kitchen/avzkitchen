@@ -3,9 +3,8 @@ import { Link } from "react-router-dom";
 import PlantMark from "../brand/PlantMark";
 import { getLocalizedPath } from "../../i18n/content";
 import { getCopy } from "../../i18n/kitchen";
+import { CV_PATH, LINKEDIN_URL } from "../../data/site";
 import "./homeHero.css";
-
-const LINKEDIN_URL = "https://www.linkedin.com/in/avz-kitchen/";
 
 /* Homepage hero: a magazine cover. Huge light "avz", the artichoke,
    heavy "kitchen", one intro line and a table of contents. */
@@ -42,7 +41,7 @@ const HomeHero = ({ locale = "en", markRef }) => {
                 {t.linkedin} <span aria-hidden="true">↗</span>
                 <span className="k-sr"> {t.newTab}</span>
               </a>
-              <Link to={getLocalizedPath("/resume", locale)}>
+              <Link to={getLocalizedPath(CV_PATH, locale)}>
                 {t.cv} <span aria-hidden="true">→</span>
               </Link>
             </p>
@@ -50,9 +49,14 @@ const HomeHero = ({ locale = "en", markRef }) => {
         </div>
         <div className="k-cover__lede">
           <p className="k-mute">{t.lede}</p>
-          <Link to={`${home}#contact`} className="k-btn k-btn--fill">
-            {t.cta} <span aria-hidden="true">→</span>
-          </Link>
+          <div className="k-cover__acts">
+            <Link to={`${home}#contact`} className="k-btn k-btn--fill">
+              {t.cta} <span aria-hidden="true">→</span>
+            </Link>
+            <Link to={`${home}#work`} className="k-link">
+              {t.seeWork} <span aria-hidden="true">↓</span>
+            </Link>
+          </div>
         </div>
         <p className="k-cover__w2 k-rise" aria-hidden="true">
           kitchen

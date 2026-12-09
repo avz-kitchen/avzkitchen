@@ -1,19 +1,22 @@
-/* the cover fills the first screen and sits low, with open space above */
+/* the cover fills the first screen: who I am at the top right,
+   open space in the middle, the big wordmark low */
 .k-cover {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
   min-height: calc(100svh - var(--k-header));
-  padding-block: clamp(96px, 16vh, 200px) clamp(40px, 5vw, 64px);
+  padding-block: var(--k-hero-top) clamp(40px, 5vw, 64px);
 }
 
 .k-cover__grid {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4.4fr);
+  grid-template-rows: auto minmax(var(--k-s4), 1fr) auto auto;
   grid-template-areas:
-    "w1 mark side"
-    "lede mark side"
-    "w2 w2 w2";
+    ".    .    side"
+    ".    .    ."
+    "w1   mark lede"
+    "w2   w2   w2";
+  flex: 1;
   column-gap: clamp(20px, 3vw, 48px);
   align-items: start;
 }
@@ -30,16 +33,16 @@
   margin-left: -0.04em;
   margin-top: 0.02em;
   font-weight: 200;
-  font-size: clamp(120px, 23vw, 330px);
+  font-size: clamp(110px, min(23vw, 28vh), 330px);
   line-height: 0.86;
 }
 
 .k-cover__w2 {
   grid-area: w2;
   justify-self: end;
-  margin-top: clamp(-110px, -6vw, -20px);
+  margin-top: clamp(8px, 1vw, 16px);
   font-weight: 600;
-  font-size: clamp(92px, 16.4vw, 236px);
+  font-size: clamp(84px, min(16.4vw, 20vh), 236px);
   line-height: 0.8;
   animation-delay: 0.1s;
 }
@@ -47,7 +50,7 @@
 .k-cover__mark {
   grid-area: mark;
   justify-self: center;
-  width: clamp(120px, 16vw, 240px);
+  width: clamp(110px, min(16vw, 22vh), 240px);
   height: auto;
   margin-top: clamp(20px, 2.4vw, 36px);
   animation-delay: 0.15s;
@@ -55,7 +58,6 @@
 
 .k-cover__side {
   grid-area: side;
-  padding-top: clamp(20px, 2.4vw, 36px);
 }
 
 .k-cover__intro {
@@ -96,10 +98,12 @@
 @media (max-width: 900px) {
   .k-cover__grid {
     grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(var(--k-s5), 1fr) auto auto auto;
     grid-template-areas:
-      "w1 mark"
-      "w2 w2"
       "side side"
+      ".    ."
+      "w1   mark"
+      "w2   w2"
       "lede lede";
   }
 
@@ -109,9 +113,6 @@
     font-size: 22vw;
   }
 
-  .k-cover__side {
-    padding-top: 8px;
-  }
 }
 
 /* who: name, role, work details (for clients and recruiters) */
@@ -169,4 +170,11 @@
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
+}
+
+.k-cover__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--k-s3) var(--k-s4);
 }

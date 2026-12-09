@@ -6,10 +6,10 @@
 }
 
 .k-about__portrait {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 1;
   overflow: hidden;
-  border-radius: var(--k-radius);
-  background: var(--k-soft);
+  border-radius: 50%;
+  background: none;
 }
 
 .k-about__portrait img {
