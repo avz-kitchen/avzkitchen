@@ -7,6 +7,7 @@ import { getLiveUrl, getNextProject } from "../../data/projects";
 import { getLocalizedPath } from "../../i18n/content";
 import { getCopy, fill } from "../../i18n/kitchen";
 import "./dish.css";
+import PageHero from "../layout/PageHero";
 
 /* Case study chapters come from data.json: "dropdowns" for UX projects,
    or the branding fields (text, title2, design) for brand projects. */
@@ -40,21 +41,15 @@ const ProjectDetail = ({ project, locale = "en" }) => {
       </Helmet>
       <ProjectJSONLD project={project} />
 
-      <section className="k-wrap k-dish-top" aria-labelledby="dish-h1">
-        <div className="k-dish-top__back">
-          <Link className="k-lab k-link" to={getLocalizedPath("/portfolio", locale)}>
-            <span aria-hidden="true">←</span> {t.back}
-          </Link>
-          <span className="k-lab k-mute">{t.caseStudy}</span>
-        </div>
-        <p className="k-dish-top__tags">({(project.skills || []).join(", ")})</p>
-        <h1 id="dish-h1">
-          <span className="k-sr">
-            {project.title}: {project.subtitle}
-          </span>
-          <span aria-hidden="true">{project.title.toLowerCase()}</span>
-        </h1>
-        <p className="k-dish-top__sub">“{project.subtitle}”</p>
+      <PageHero
+        id="dish"
+        back={{ to: getLocalizedPath("/portfolio", locale), label: t.back }}
+        aside={t.caseStudy}
+        eyebrow={project.skills || []}
+        subject={project.title.toLowerCase()}
+        srTitle={`${project.title}: ${project.subtitle}`}
+        note={`“${project.subtitle}”`}
+      >
 
         <div className="k-dish-facts">
           <div>
@@ -89,7 +84,7 @@ const ProjectDetail = ({ project, locale = "en" }) => {
         <figure className="k-dish-hero">
           <img src={hero} alt={project.imageAlt} width="1300" height="1000" fetchPriority="high" decoding="async" />
         </figure>
-      </section>
+      </PageHero>
 
       <section className="k-wrap" aria-label={project.subtitle}>
         <p className="k-dish-big">{project.desc}</p>

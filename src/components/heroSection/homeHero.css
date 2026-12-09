@@ -1,5 +1,10 @@
+/* the cover fills the first screen and sits low, with open space above */
 .k-cover {
-  padding-block: 28px clamp(40px, 5vw, 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: calc(100svh - var(--k-header));
+  padding-block: clamp(96px, 16vh, 200px) clamp(40px, 5vw, 64px);
 }
 
 .k-cover__grid {

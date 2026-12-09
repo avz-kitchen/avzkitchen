@@ -14,7 +14,6 @@ import "./contact.css";
 const ContactSection = ({ locale = "en", asPage = false }) => {
   const t = getCopy(locale).contact;
   const { bind, topics, setTopics, status, submit } = useEnquiryForm([t.topics[0].value]);
-  const Heading = asPage ? "h1" : "h2";
   const message = { invalid: t.invalid, sending: t.sending, sent: t.success, error: t.error }[status] || "";
 
   return (
@@ -31,10 +30,18 @@ const ContactSection = ({ locale = "en", asPage = false }) => {
       )}
       <div className="k-wrap">
         <div className="k-invite">
-          <Heading className="k-title" id="contact-h">
-            {t.title}
-            <span className="k-sr">{t.titleSr}</span>
-          </Heading>
+          {asPage ? (
+            <h1 className="k-display" id="contact-h">
+              <span className="k-display__lead">{t.pageTitle[0]} </span>
+              <span className="k-display__subject">{t.pageTitle[1]}</span>
+              <span className="k-sr">{t.titleSr}</span>
+            </h1>
+          ) : (
+            <h2 className="k-title" id="contact-h">
+              {t.title}
+              <span className="k-sr">{t.titleSr}</span>
+            </h2>
+          )}
           <p className="k-lead k-mute">{t.intro}</p>
 
           <form className="k-invite__form" onSubmit={submit} noValidate>

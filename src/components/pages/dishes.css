@@ -1,33 +1,3 @@
-.k-dishes-top {
-  padding-top: clamp(36px, 5vw, 64px);
-}
-
-.k-dishes-title {
-  margin: 0;
-  text-align: center;
-  font-size: clamp(76px, 17vw, 250px);
-  line-height: 0.86;
-  letter-spacing: -0.075em;
-  white-space: nowrap;
-}
-
-.k-dishes-title span {
-  font-weight: 200;
-}
-
-.k-dishes-title b {
-  font-weight: 600;
-}
-
-.k-dishes-intro {
-  max-width: 40ch;
-  margin: 28px auto 0;
-  text-align: center;
-  font-weight: 400;
-  font-size: clamp(19px, 1.6vw, 22px);
-  line-height: 1.4;
-}
-
 /* sticky chapter bar */
 .k-fbar {
   position: sticky;

@@ -51,8 +51,8 @@ const en = {
     linkedin: "LinkedIn",
     cv: "CV",
     newTab: "(opens in a new tab)",
-    intro: "I help founders and businesses turn a full basket of ideas into a website, shop or web app people enjoy using.",
-    introMute: "I design it, then I build it. One person, from first sketch to launch.",
+    intro: "I design and build digital products: websites, online shops and web apps.",
+    introMute: "UX research, UI design and React development, from first sketch to launch.",
     lede: "Peel the layers, find the heart, build it in React.",
     cta: "Let's cook",
   },
@@ -96,6 +96,7 @@ const en = {
   contact: {
     title: "let's cook",
     titleSr: ": get in touch",
+    pageTitle: ["let's", "cook"],
     intro: "Tell me what's on your table: a new idea, a website that doesn't sell, a shop that needs care, or a team that needs an extra pair of hands. The first call is free and takes 30 minutes.",
     legend: "What are we cooking? Pick any that fit.",
     topics: [
@@ -279,8 +280,8 @@ const de = {
     meta: ["Freelance", "In Deutschland", "Remote"],
     metaLabel: "Eckdaten",
     newTab: "(öffnet in neuem Tab)",
-    intro: "Ich helfe Gründer:innen und Unternehmen, aus einem vollen Korb an Ideen eine Website, einen Shop oder eine Web-App zu machen, die Menschen gern nutzen.",
-    introMute: "Ich gestalte sie, dann baue ich sie. Eine Person, von der ersten Skizze bis zum Launch.",
+    intro: "Ich gestalte und entwickle digitale Produkte: Websites, Onlineshops und Web-Apps.",
+    introMute: "UX-Research, UI-Design und React-Entwicklung, von der ersten Skizze bis zum Launch.",
     lede: "Schichten schälen, das Herz finden, in React bauen.",
     cta: "Lass uns kochen",
   },
@@ -312,6 +313,7 @@ const de = {
   contact: {
     title: "lass uns kochen",
     titleSr: ": Kontakt",
+    pageTitle: ["lass uns", "kochen"],
     intro: "Erzähl mir, was auf deinem Tisch liegt: eine neue Idee, eine Website, die nicht verkauft, ein Shop, der Pflege braucht, oder ein Team, das ein extra Paar Hände braucht. Das erste Gespräch ist kostenlos und dauert 30 Minuten.",
     legend: "Was kochen wir? Wähle alles, was passt.",
     topics: [

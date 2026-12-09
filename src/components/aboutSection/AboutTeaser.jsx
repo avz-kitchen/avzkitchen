@@ -1,6 +1,5 @@
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
-import ArtichokeMark from "../brand/ArtichokeMark";
 import { getLocalizedPath } from "../../i18n/content";
 import { getCopy } from "../../i18n/kitchen";
 import "./aboutTeaser.css";
@@ -18,7 +17,6 @@ const AboutTeaser = ({ locale = "en" }) => {
         </div>
         <div>
           <h2 className="k-title" id="about-h">
-            <ArtichokeMark className="k-hmark" />
             {t.title[0]}
             <br />
             {t.title[1]}

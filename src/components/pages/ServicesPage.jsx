@@ -1,7 +1,6 @@
 import PropTypes from "prop-types";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
-import ArtichokeMark from "../brand/ArtichokeMark";
 import TopicPicker from "../contactSection/TopicPicker";
 import { useEnquiryForm } from "../contactSection/useEnquiryForm";
 import { getProjectBySlug } from "../../data/projects";
@@ -9,6 +8,7 @@ import { getLocalizedPath } from "../../i18n/content";
 import { getCopy } from "../../i18n/kitchen";
 import "../contactSection/contact.css";
 import "./services.css";
+import PageHero from "../layout/PageHero";
 
 /*
  * Services, led by the entry offer: the Kitchen Table UX Audit.
@@ -57,19 +57,14 @@ const ServicesPage = ({ locale = "en" }) => {
         </script>
       </Helmet>
 
-      <section className="k-wrap k-svc-hero" aria-labelledby="svc-h1">
-        <Link to={getLocalizedPath("/", locale)} className="k-svc-hero__back">
-          <span aria-hidden="true">←</span>&nbsp;{t.back}
-        </Link>
-        <p className="k-mute">{t.tags}</p>
-        <h1 className="k-title" id="svc-h1">
-          <ArtichokeMark className="k-hmark" />
-          {t.title[0]}
-          <br />
-          {t.title[1]}
-        </h1>
-        <p className="k-svc-hero__note">{t.note}</p>
-      </section>
+      <PageHero
+        id="svc"
+        back={{ to: getLocalizedPath("/", locale), label: t.back }}
+        eyebrow={t.tags.split(" · ")}
+        lead={t.title[0]}
+        subject={t.title[1]}
+        note={t.note}
+      />
 
       <section className="k-wrap" aria-label={t.title.join(" ")}>
         <p className="k-svc-intro">{t.intro}</p>

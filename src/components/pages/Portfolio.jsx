@@ -7,6 +7,7 @@ import { useActiveSection } from "../../hooks/useActiveSection";
 import { CHAPTERS, getChapterProjects } from "../../data/projects";
 import { getCopy, fill } from "../../i18n/kitchen";
 import "./dishes.css";
+import PageHero from "../layout/PageHero";
 
 /*
  * All dishes: a giant title, a sticky chapter bar, then one chapter per
@@ -45,18 +46,7 @@ const Portfolio = ({ locale = "en" }) => {
         </script>
       </Helmet>
 
-      <section className="k-wrap k-dishes-top" id="all" aria-labelledby="dishes-h1">
-        <h1 className="k-sr" id="dishes-h1">
-          {t.h1}
-        </h1>
-        <p className="k-dishes-title" aria-hidden="true">
-          <span>{t.word1}</span>
-          <b>{t.word2}</b>
-        </p>
-        <p className="k-dishes-intro">
-          {t.intro} <span className="k-mute">{t.introMute}</span>
-        </p>
-      </section>
+      <PageHero id="all" lead={t.word1.trim()} subject={t.word2} srTitle={t.h1} intro={t.intro} introMute={t.introMute} />
 
       <div className="k-fbar">
         <div className="k-wrap">

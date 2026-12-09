@@ -1,6 +1,5 @@
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
-import ArtichokeMark from "../brand/ArtichokeMark";
 import DishCard from "./DishCard";
 import { getSignatureDishes } from "../../data/projects";
 import { getLocalizedPath } from "../../i18n/content";
@@ -28,7 +27,6 @@ const SignatureDishes = ({ locale = "en" }) => {
     <section className="k-wrap k-sec" id="work" aria-labelledby="work-h">
       <div className="k-head">
         <h2 className="k-title" id="work-h">
-          <ArtichokeMark className="k-hmark" />
           {t.title}
           <span className="k-sr">{t.titleSr}</span>
         </h2>

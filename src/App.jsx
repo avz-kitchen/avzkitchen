@@ -19,6 +19,7 @@ const About = lazy(() => import("./components/pages/About"));
 const Resume = lazy(() => import("./components/pages/Resume"));
 const UXPortfolio = lazy(() => import("./components/pages/uxportfolio"));
 const ServicesPage = lazy(() => import("./components/pages/ServicesPage"));
+const StyleGuide = lazy(() => import("./components/pages/StyleGuide"));
 const QuickAuditPage = lazy(() => import("./components/pages/QuickAuditPage"));
 const ServiceLandingPage = lazy(() => import("./components/pages/ServiceLandingPage"));
 const ShopifyDesignPage = lazy(() => import("./components/pages/ShopifyDesignPage"));
@@ -214,6 +215,7 @@ export const AppRoutes = () => {
             <Route path="/de/portfolio/:projectUrl" element={<ProjectDetailRouter locale="de" />} />
             <Route path="/bio" element={<LegacyPage><About locale={locale} /></LegacyPage>} />
             <Route path="/de/bio" element={<LegacyPage><About locale="de" /></LegacyPage>} />
+            <Route path="/styleguide" element={<StyleGuide />} />
             <Route path="/services" element={<ServicesPage locale={locale} />} />
             <Route path="/de/services" element={<ServicesPage locale="de" />} />
             <Route path="/services/quick-ux-audit" element={<LegacyPage><QuickAuditPage locale={locale} /></LegacyPage>} />
