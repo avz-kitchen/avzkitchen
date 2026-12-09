@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import ArtichokeDefs from "../brand/ArtichokeDefs";
-import { COLORS, leafPath, storyLeaves } from "../brand/artichoke";
+import StoryPlant from "../brand/StoryPlant";
+import { COLORS, STORY_VIEW, leafPath, storyLeaves } from "../brand/artichoke";
 import { useSvgId } from "../brand/useSvgId";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import { getCopy } from "../../i18n/kitchen";
@@ -16,7 +17,7 @@ const TAG_POSITIONS = [
   [-310, -150],
   [310, -150],
 ];
-const VIEW = { x: -420, y: -470, w: 840, h: 680 };
+const VIEW = STORY_VIEW;
 
 /*
  * "How I cook": a pinned scroll story in four steps.
@@ -24,17 +25,21 @@ const VIEW = { x: -420, y: -470, w: 840, h: 680 };
  * into a React pan. Scroll position drives everything; with reduced
  * motion it becomes a plain list with the finished heart.
  */
-const HowICook = ({ locale = "en" }) => {
+const HowICook = ({ locale = "en", svgRef: outerSvgRef, plantRef: outerPlantRef, sectionRef: outerSectionRef }) => {
   const t = getCopy(locale).how;
   const id = useSvgId("st");
   const leaves = useMemo(() => storyLeaves(), []);
   const reduced = usePrefersReducedMotion();
   const [step, setStep] = useState(0);
 
-  const sectionRef = useRef(null);
+  const ownSectionRef = useRef(null);
+  const sectionRef = outerSectionRef || ownSectionRef;
   const leafRefs = useRef([]);
   const tagRefs = useRef([]);
-  const plantRef = useRef(null);
+  const ownPlantRef = useRef(null);
+  const ownSvgRef = useRef(null);
+  const plantRef = outerPlantRef || ownPlantRef;
+  const svgRef = outerSvgRef || ownSvgRef;
   const stemRef = useRef(null);
   const heartRef = useRef(null);
   const panRef = useRef(null);
@@ -98,7 +103,7 @@ const HowICook = ({ locale = "en" }) => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [leaves, reduced]);
+  }, [leaves, reduced, plantRef, sectionRef]);
 
   const fringe = Array.from({ length: 17 }, (_, j) => {
     const x = -80 + j * 10;
@@ -134,7 +139,7 @@ const HowICook = ({ locale = "en" }) => {
         </div>
 
         <div className="k-story__stage">
-          <svg viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} role="img" aria-label={t.art}>
+          <svg ref={svgRef} viewBox={`${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}`} role="img" aria-label={t.art}>
             <ArtichokeDefs id={id} />
             <g ref={panRef} transform="translate(900 -60)" style={{ opacity: 0 }}>
               <rect x="180" y="-20" width="260" height="40" rx="20" fill="#2F252A" />
@@ -142,23 +147,7 @@ const HowICook = ({ locale = "en" }) => {
               <circle r="200" fill="none" stroke="#43363B" strokeWidth="18" />
             </g>
             <g ref={plantRef} style={reduced ? { opacity: 0 } : undefined}>
-              <path
-                ref={stemRef}
-                d="M-18 20 C -16 70, -20 110, -14 140 L 14 140 C 20 110, 16 70, 18 20 Z"
-                fill={`url(#${id}-st)`}
-              />
-              {leaves.map((leaf, i) => (
-                <path
-                  key={i}
-                  ref={(node) => (leafRefs.current[i] = node)}
-                  d={leafPath(leaf.w, leaf.h)}
-                  fill={`url(#${id}-${leaf.dark ? "lfd" : "lf"})`}
-                  stroke={COLORS.outline}
-                  strokeOpacity=".35"
-                  strokeWidth="1.5"
-                  transform={`translate(${leaf.x} ${leaf.y}) rotate(${leaf.a})`}
-                />
-              ))}
+              <StoryPlant leaves={leaves} gradientId={id} leafRefs={leafRefs} stemRef={stemRef} />
             </g>
             <g ref={heartRef} opacity={reduced ? 1 : 0} transform="translate(0 -60) scale(.6)">
               {fringe}
@@ -208,6 +197,14 @@ const HowICook = ({ locale = "en" }) => {
   );
 };
 
-HowICook.propTypes = { locale: PropTypes.oneOf(["en", "de"]) };
+const refShape = PropTypes.shape({ current: PropTypes.any });
+
+HowICook.propTypes = {
+  locale: PropTypes.oneOf(["en", "de"]),
+  /* optional: lets the homepage hand the hero artichoke over to this one */
+  svgRef: refShape,
+  plantRef: refShape,
+  sectionRef: refShape,
+};
 
 export default HowICook;

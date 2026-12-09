@@ -1,13 +1,13 @@
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
-import ArtichokeMark from "../brand/ArtichokeMark";
+import PlantMark from "../brand/PlantMark";
 import { getLocalizedPath } from "../../i18n/content";
 import { getCopy } from "../../i18n/kitchen";
 import "./homeHero.css";
 
 /* Homepage hero: a magazine cover. Huge light "avz", the artichoke,
    heavy "kitchen", one intro line and a table of contents. */
-const HomeHero = ({ locale = "en" }) => {
+const HomeHero = ({ locale = "en", markRef }) => {
   const t = getCopy(locale).hero;
   const home = getLocalizedPath("/", locale);
   const tocTargets = [`${home}#how`, `${home}#work`, getLocalizedPath("/services", locale), `${home}#contact`];
@@ -21,7 +21,7 @@ const HomeHero = ({ locale = "en" }) => {
         <p className="k-cover__w1 k-rise" aria-hidden="true">
           avz
         </p>
-        <ArtichokeMark className="k-cover__mark k-rise" />
+        <PlantMark ref={markRef} className="k-cover__mark k-rise" />
         <div className="k-cover__side">
           <p className="k-cover__intro">
             {t.intro} <span className="k-mute">{t.introMute}</span>
@@ -49,6 +49,10 @@ const HomeHero = ({ locale = "en" }) => {
   );
 };
 
-HomeHero.propTypes = { locale: PropTypes.oneOf(["en", "de"]) };
+HomeHero.propTypes = {
+  locale: PropTypes.oneOf(["en", "de"]),
+  /* the homepage uses this to start the artichoke's trip */
+  markRef: PropTypes.shape({ current: PropTypes.any }),
+};
 
 export default HomeHero;

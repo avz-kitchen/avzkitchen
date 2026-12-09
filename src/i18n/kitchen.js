@@ -3,6 +3,14 @@
  * footer). English is the source; German falls back to English key by key.
  * German lines are first drafts: please review before launch.
  * Values in [brackets] are placeholders for real content.
+ *
+ * Voice (see the wording guide): one person talking across a kitchen
+ * table. "I", never "we". The reader is "you", their people "your
+ * customers" or "your users". Short sentences, concrete things, no
+ * buzzwords, no numbers until they are real. At most one kitchen phrase
+ * per section, in a title or a button. The main action is always
+ * "Let's cook". Display titles are lowercase, everything else is
+ * sentence case.
  */
 const en = {
   nav: {
@@ -21,11 +29,11 @@ const en = {
   },
   hero: {
     h1: "AVZ kitchen: websites, shops and web apps for founders and businesses, designed and built from scratch",
-    intro: "Websites, shops and web apps for founders and businesses.",
-    introMute: "Designed and built from scratch by one cook.",
+    intro: "I design and build websites, shops and web apps for founders and businesses.",
+    introMute: "One person, from first sketch to launch.",
     toc: "On this page",
     tocItems: ["How I cook", "Signature dishes", "Services", "Let's cook"],
-    lede: "Like a good recipe: peel the layers, find the heart, cook it in code.",
+    lede: "Peel the layers, find the heart, build it in React.",
     cta: "Let's cook",
   },
   how: {
@@ -34,19 +42,19 @@ const en = {
     steps: [
       {
         title: "how I cook",
-        text: "Every business arrives with a full basket: goals, opinions, half-built pages. I take it apart like an artichoke.",
+        text: "You arrive with a full basket: goals, ideas, pages that half work. I take it apart like an artichoke.",
       },
       {
         title: "peel the layers",
-        text: "We start at your kitchen table with your goals, your customers and what already exists, until we know what really matters.",
+        text: "We sit down with your goals, your customers and what you already have. Layer by layer, until it's clear what matters.",
       },
       {
         title: "find the heart",
-        text: "Under the layers is the one thing your users need most. I shape it into flows and screens you can see and approve.",
+        text: "Under the layers is the one thing your users need most. I turn it into flows and screens you can see and approve.",
       },
       {
         title: "build it in React",
-        text: "I write the code myself, so what you approved is what goes live: fast, accessible and easy to grow.",
+        text: "I write the code myself. What you approve is what goes live: fast, accessible and easy to grow.",
       },
     ],
     tags: ["Your goals", "Your customers", "Your users", "Your brand"],
@@ -61,16 +69,14 @@ const en = {
   },
   about: {
     title: ["one kitchen,", "one pair of hands"],
-    text: "For five years I've designed and built shops and apps for Partner Tech, LEO and WDR. You talk to the person doing the work, from first sketch to launch.",
+    text: "For five years I've designed and built shops and apps, for Partner Tech, LEO and WDR among others. You always talk to the person doing the work.",
     portraitAlt: "Portrait of Angelica Valenzuela",
-    quote: "“[A short quote from a client: what changed for their business.]”",
-    quoteBy: "[Name], [Role] at [Company]",
-    more: "More about me",
+    more: "Read my story",
   },
   contact: {
     title: "let's cook",
     titleSr: ": get in touch",
-    intro: "Bring what you have: a new idea, a website that doesn't sell, a shop that needs care. A free 30-minute call, no pitch deck needed.",
+    intro: "Tell me what you have: a new idea, a website that doesn't sell, a shop that needs care. The first call is free and takes 30 minutes.",
     legend: "What are we cooking? Pick any that fit.",
     topics: [
       { value: "UX audit", label: "UX audit" },
@@ -85,14 +91,14 @@ const en = {
     email: "Email",
     website: "Website (if you have one)",
     message: "What should we look at first?",
-    offer: "Not sure where to start? The Kitchen Table UX Audit is a fixed-price look at your site, shop or app, with a prioritised list of fixes.",
-    send: "Send the invitation",
+    offer: "Not sure where to start? The Kitchen Table UX Audit is a fixed-price review of your site, shop or app, with a list of what to fix first.",
+    send: "Send",
     sending: "Sending…",
     invalid: "Please add your name and a valid email.",
-    success: "Thank you. Your message is in the kitchen, I'll reply within two working days.",
+    success: "Thank you. I'll reply within two working days.",
     error: "Something went wrong. Please write to hello@avzkitchen.com instead.",
     mail: "Or write to",
-    strip: "Have a shop, an app or a brand that needs care? Tell me what you have. The first call is free.",
+    strip: "A shop, an app or a brand that needs care? Tell me what you have. The first call is free.",
   },
   footer: {
     rights: "© {year} AVZ kitchen · Designed and built by Angelica Valenzuela",
@@ -105,7 +111,7 @@ const en = {
     word1: "all ",
     word2: "dishes",
     intro: "Shops, apps and brands I've designed and built.",
-    introMute: "Pick a chapter, or scroll through everything on the table.",
+    introMute: "Pick a chapter or scroll through everything on the table.",
     filter: "Dish categories",
     all: "All",
     chapter: "Chapter",
@@ -126,28 +132,28 @@ const en = {
         word: "react",
         left: ["built"],
         right: ["to last"],
-        statement: "Tills, kiosks and web apps, designed and written by the same person.",
+        statement: "Kiosks, shops and web apps, designed and coded by the same person.",
       },
       "ux-ui": {
         name: "UX/UI",
         word: "ux/ui",
         left: ["for"],
         right: ["everyone"],
-        statement: "Interfaces people can use on the first try, screen readers included.",
+        statement: "Interfaces people understand on the first try, screen readers included.",
       },
       branding: {
         name: "Branding",
         word: "brands",
         left: ["drawn"],
         right: ["by hand"],
-        statement: "Identities, packaging and illustration for small food and lifestyle brands.",
+        statement: "Logos, packaging and illustration for small brands.",
       },
     },
   },
   dish: {
     back: "All dishes",
     caseStudy: "Case study",
-    role: "Role",
+    role: "Category",
     platforms: "Made with",
     year: "Year",
     live: "Live",
@@ -156,15 +162,15 @@ const en = {
     steps: "How it was made",
     screens: "Screens",
     result: "What I learned",
-    next: "Next dish",
-    notFound: "This dish is not on the menu.",
+    next: "next dish",
+    notFound: "I can't find this dish.",
   },
   services: {
     back: "Back to the kitchen",
     tags: "UX audit · conversion · accessibility",
     title: ["kitchen table", "UX audit"],
     note: "Fixed fee. No surprises.",
-    intro: "People drop off somewhere between looking and buying, and you're not sure where. In [X] days I go through your website, shop or app, and you get a list of what to fix first, in order.",
+    intro: "Visitors leave somewhere between looking and buying, and you don't know where. In [X] days I go through your website, shop or app. You get a list of what to fix first.",
     facts: [
       ["For", "Websites, shops and apps"],
       ["Format", "Kickoff call + review"],
@@ -178,16 +184,16 @@ const en = {
       ["A walkthrough video", "A recorded walkthrough you can share with your developers and partners."],
       ["An accessibility quick check", "The biggest WCAG problems flagged, so nobody gets locked out."],
     ],
-    stepsTitle: "how it's cooked",
+    stepsTitle: "how it works",
     steps: [
-      ["Pick a time", "Tell me what to look at and book a kickoff."],
+      ["Book a time", "Tell me what to look at and pick a time for the kickoff."],
       ["Kickoff call", "Your goals, your customers and where it hurts."],
       ["I review", "Every step from landing to paying, mobile first."],
       ["You get the plan", "Fix list, screens and video. I can build the fixes too."],
     ],
-    proofKicker: "The same thinking, in practice",
+    proofKicker: "The same approach on a real project",
     proofText: "Product pages rebuilt around the product's story, on Shopify and Amazon.",
-    moreTitle: "or bring the whole meal",
+    moreTitle: "need more than an audit?",
     more: [
       ["Websites & shops", "Websites and Shopify stores, designed and built to turn visitors into customers."],
       ["Web apps & products", "Apps and dashboards: from first flows to a fast React front-end."],
@@ -196,7 +202,7 @@ const en = {
     ask: "Ask about it",
     pantryTitle: "the pantry",
     pantrySr: ": tech stack",
-    pantryText: "The tools and ingredients I cook with.",
+    pantryText: "The tools I work with every day.",
     pantry: ["React", "JavaScript", "HTML & CSS", "Shopify", "Amazon A+ content", "UX research", "UI design", "WCAG accessibility"],
     faqTitle: "questions",
     faq: [
@@ -213,7 +219,7 @@ const en = {
       { value: "Accessibility", label: "accessibility" },
     ],
     bookLink: "Link to your website, shop or app",
-    bookSend: "Book the audit",
+    bookSend: "Book a UX audit",
   },
 };
 
@@ -234,21 +240,21 @@ const de = {
   },
   hero: {
     h1: "AVZ kitchen: Websites, Shops und Web-Apps für Gründer:innen und Unternehmen, von Grund auf gestaltet und entwickelt",
-    intro: "Websites, Shops und Web-Apps für Gründer:innen und Unternehmen.",
-    introMute: "Von einer Köchin gestaltet und gebaut.",
+    intro: "Ich gestalte und baue Websites, Shops und Web-Apps für Gründer:innen und Unternehmen.",
+    introMute: "Eine Person, von der ersten Skizze bis zum Launch.",
     toc: "Auf dieser Seite",
     tocItems: ["Wie ich koche", "Signature-Gerichte", "Leistungen", "Lass uns kochen"],
-    lede: "Wie ein gutes Rezept: Schichten schälen, das Herz finden, in Code kochen.",
+    lede: "Schichten schälen, das Herz finden, in React bauen.",
     cta: "Lass uns kochen",
   },
   how: {
     title: "wie ich koche",
     titleSr: ": wie ich arbeite",
     steps: [
-      { title: "wie ich koche", text: "Jedes Unternehmen kommt mit einem vollen Korb: Ziele, Meinungen, halbfertige Seiten. Ich nehme ihn auseinander wie eine Artischocke." },
-      { title: "Schichten schälen", text: "Wir beginnen an deinem Küchentisch mit deinen Zielen, deinen Kund:innen und dem, was es schon gibt, bis klar ist, was wirklich zählt." },
+      { title: "wie ich koche", text: "Du kommst mit einem vollen Korb: Ziele, Ideen, Seiten, die halb funktionieren. Ich nehme ihn auseinander wie eine Artischocke." },
+      { title: "Schichten schälen", text: "Wir setzen uns mit deinen Zielen, deinen Kund:innen und dem, was du schon hast, zusammen. Schicht für Schicht, bis klar ist, was zählt." },
       { title: "das Herz finden", text: "Unter den Schichten liegt das, was deine Nutzer:innen am meisten brauchen. Daraus forme ich Abläufe und Screens, die du sehen und freigeben kannst." },
-      { title: "in React bauen", text: "Ich schreibe den Code selbst. Was du freigibst, geht genau so live: schnell, barrierefrei und leicht erweiterbar." },
+      { title: "in React bauen", text: "Ich schreibe den Code selbst. Was du freigibst, geht so live: schnell, barrierefrei und leicht erweiterbar." },
     ],
     tags: ["Deine Ziele", "Deine Kund:innen", "Deine Nutzer:innen", "Deine Marke"],
     art: "Eine Artischocke wird geschält, ihr Herz freigelegt und in einer Pfanne gekocht",
@@ -262,14 +268,14 @@ const de = {
   },
   about: {
     title: ["eine Küche,", "ein Paar Hände"],
-    text: "Seit fünf Jahren gestalte und baue ich Shops und Apps, unter anderem für Partner Tech, LEO und den WDR. Du sprichst mit der Person, die die Arbeit macht, von der ersten Skizze bis zum Launch.",
+    text: "Seit fünf Jahren gestalte und baue ich Shops und Apps, unter anderem für Partner Tech, LEO und den WDR. Du sprichst immer mit der Person, die die Arbeit macht.",
     portraitAlt: "Porträt von Angelica Valenzuela",
-    more: "Mehr über mich",
+    more: "Meine Geschichte lesen",
   },
   contact: {
     title: "lass uns kochen",
     titleSr: ": Kontakt",
-    intro: "Bring mit, was du hast: eine neue Idee, eine Website, die nicht verkauft, einen Shop, der Pflege braucht. Ein kostenloses 30-Minuten-Gespräch, ganz ohne Pitch-Deck.",
+    intro: "Erzähl mir, was du hast: eine neue Idee, eine Website, die nicht verkauft, einen Shop, der Pflege braucht. Das erste Gespräch ist kostenlos und dauert 30 Minuten.",
     legend: "Was kochen wir? Wähle alles, was passt.",
     topics: [
       { value: "UX audit", label: "UX-Audit" },
@@ -284,11 +290,11 @@ const de = {
     email: "E-Mail",
     website: "Website (falls vorhanden)",
     message: "Was sollen wir uns zuerst ansehen?",
-    offer: "Unsicher, wo du anfangen sollst? Das Kitchen Table UX Audit ist ein Festpreis-Check deiner Website, deines Shops oder deiner App, mit einer priorisierten Liste an Verbesserungen.",
-    send: "Einladung senden",
+    offer: "Unsicher, wo du anfangen sollst? Das Kitchen Table UX Audit ist ein Festpreis-Review deiner Website, deines Shops oder deiner App, mit einer Liste, was du zuerst angehen solltest.",
+    send: "Senden",
     sending: "Wird gesendet…",
     invalid: "Bitte gib deinen Namen und eine gültige E-Mail an.",
-    success: "Danke! Deine Nachricht ist in der Küche, ich antworte innerhalb von zwei Werktagen.",
+    success: "Danke. Ich antworte innerhalb von zwei Werktagen.",
     error: "Da ist etwas schiefgelaufen. Schreib mir bitte an hello@avzkitchen.com.",
     mail: "Oder schreib an",
     strip: "Ein Shop, eine App oder eine Marke, die Pflege braucht? Erzähl mir, was du hast. Das erste Gespräch ist kostenlos.",
@@ -310,13 +316,40 @@ const de = {
     chapter: "Kapitel",
     count: "{n} Gerichte",
     countOne: "1 Gericht",
+    chapters: {
+      "e-commerce": {
+        name: "E-Commerce",
+        left: ["shops, die"],
+        right: ["online", "verkaufen"],
+        statement: "Produktseiten, Checkouts und Amazon-A+-Content, die aus Stöbern Bestellungen machen.",
+      },
+      "web-development": {
+        name: "Webentwicklung",
+        left: ["gebaut"],
+        right: ["für lange"],
+        statement: "Kiosks, Shops und Web-Apps, gestaltet und programmiert von derselben Person.",
+      },
+      "ux-ui": {
+        name: "UX/UI",
+        left: ["für"],
+        right: ["alle"],
+        statement: "Oberflächen, die man beim ersten Versuch versteht, auch mit Screenreader.",
+      },
+      branding: {
+        name: "Branding",
+        word: "marken",
+        left: ["von Hand"],
+        right: ["gezeichnet"],
+        statement: "Logos, Verpackungen und Illustrationen für kleine Marken.",
+      },
+    },
     prev: "Vorheriges Gericht: {name}",
     next: "Nächstes Gericht: {name}",
   },
   dish: {
     back: "Alle Gerichte",
     caseStudy: "Fallstudie",
-    role: "Rolle",
+    role: "Kategorie",
     platforms: "Gemacht mit",
     year: "Jahr",
     live: "Live",
@@ -325,15 +358,15 @@ const de = {
     steps: "So ist es entstanden",
     screens: "Screens",
     result: "Was ich gelernt habe",
-    next: "Nächstes Gericht",
-    notFound: "Dieses Gericht steht nicht auf der Karte.",
+    next: "nächstes Gericht",
+    notFound: "Dieses Gericht finde ich nicht.",
   },
   services: {
     back: "Zurück in die Küche",
     tags: "UX-Audit · Conversion · Barrierefreiheit",
     title: ["Küchentisch-", "UX-Audit"],
     note: "Festpreis. Keine Überraschungen.",
-    intro: "Irgendwo zwischen Anschauen und Kaufen springen Menschen ab, und du weißt nicht genau, wo. In [X] Tagen gehe ich durch deine Website, deinen Shop oder deine App, und du bekommst eine Liste, was du zuerst angehen solltest, in der richtigen Reihenfolge.",
+    intro: "Besucher:innen springen irgendwo zwischen Anschauen und Kaufen ab, und du weißt nicht, wo. In [X] Tagen gehe ich durch deine Website, deinen Shop oder deine App. Du bekommst eine Liste, was du zuerst angehen solltest.",
     facts: [
       ["Für", "Websites, Shops und Apps"],
       ["Ablauf", "Kickoff-Call + Review"],
@@ -347,7 +380,7 @@ const de = {
       ["Ein Barrierefreiheits-Schnellcheck", "Die größten WCAG-Probleme markiert, damit niemand ausgesperrt wird."],
     ],
     steps: [
-      ["Termin wählen", "Sag mir, was ich mir ansehen soll, und buche einen Kickoff."],
+      ["Termin buchen", "Sag mir, was ich mir ansehen soll, und wähle einen Termin für den Kickoff."],
       ["Kickoff-Call", "Deine Ziele, deine Kund:innen und wo es hakt."],
       ["Ich prüfe", "Jeden Schritt von der Landingpage bis zur Zahlung, mobile first."],
       ["Du bekommst den Plan", "Fix-Liste, Screens und Video. Die Fixes kann ich auch umsetzen."],
@@ -371,17 +404,17 @@ const de = {
       { value: "Accessibility", label: "Barrierefreiheit" },
     ],
     getTitle: "was du bekommst",
-    stepsTitle: "wie es gekocht wird",
-    proofKicker: "Dasselbe Denken, in der Praxis",
-    moreTitle: "oder das ganze Menü",
+    stepsTitle: "so läuft es ab",
+    proofKicker: "Derselbe Ansatz in einem echten Projekt",
+    moreTitle: "mehr als ein Audit?",
     ask: "Anfragen",
     pantryTitle: "die Speisekammer",
     pantrySr: ": Tech-Stack",
-    pantryText: "Die Werkzeuge und Zutaten, mit denen ich koche.",
+    pantryText: "Die Werkzeuge, mit denen ich jeden Tag arbeite.",
     faqTitle: "Fragen",
     bookIntro: "Wähle, was du brauchst, und schick einen Link. Ich antworte innerhalb von zwei Werktagen.",
     bookLink: "Link zu deiner Website, deinem Shop oder deiner App",
-    bookSend: "Audit buchen",
+    bookSend: "UX-Audit buchen",
   },
 };
 

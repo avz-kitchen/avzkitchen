@@ -5,7 +5,8 @@ import { getLocalizedPath } from "../../i18n/content";
 import { getCopy } from "../../i18n/kitchen";
 import "./aboutTeaser.css";
 
-/* Homepage "about": portrait, two lines and one client quote. */
+/* Homepage "about": portrait, a title and two sentences.
+   A client quote can be added here once there is a real one. */
 const AboutTeaser = ({ locale = "en" }) => {
   const t = getCopy(locale).about;
 
@@ -26,10 +27,6 @@ const AboutTeaser = ({ locale = "en" }) => {
           <Link className="k-link" to={getLocalizedPath("/bio", locale)}>
             {t.more} <span aria-hidden="true">→</span>
           </Link>
-          <blockquote className="k-about__quote">
-            <p>{t.quote}</p>
-            <footer className="k-mute">{t.quoteBy}</footer>
-          </blockquote>
         </div>
       </div>
     </section>

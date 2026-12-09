@@ -186,3 +186,14 @@
 .k-story.is-still .k-story__bar {
   display: none;
 }
+
+/* the hero artichoke on its way into the story */
+.k-journey {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 30;
+  transform-origin: 0 0;
+  pointer-events: none;
+  will-change: transform;
+}

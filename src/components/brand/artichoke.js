@@ -144,3 +144,13 @@ export const BLOOM_BRACTS = [
   [34, 95, -85, 0],
   [34, 95, 85, 1],
 ];
+
+/* Drawing-unit box that holds the whole plant (leaves + stem).
+   The hero mark and the travelling artichoke use it as their viewBox,
+   so all three drawings line up exactly. */
+export const PLANT_BOX = { x: -230, y: -440, w: 460, h: 590 };
+export const PLANT_VIEWBOX = `${PLANT_BOX.x} ${PLANT_BOX.y} ${PLANT_BOX.w} ${PLANT_BOX.h}`;
+export const STEM_PATH = "M-18 20 C -16 70, -20 110, -14 140 L 14 140 C 20 110, 16 70, 18 20 Z";
+
+/* the scroll-story drawing area; the plant sits inside it at PLANT_BOX */
+export const STORY_VIEW = { x: -420, y: -470, w: 840, h: 680 };

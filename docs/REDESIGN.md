@@ -31,9 +31,8 @@ the cookie banner and the build scripts.
 - **CLAUDE.md:** describes a different brand (Artichoke.bite, babywear), so AI tools get the wrong context.
 - **Deploy:** `.github/workflows/static.yml` deploys the raw repo (not `dist`) to GitHub Pages, while `npm run deploy` uses Netlify. Keep one.
 - **SEO:** `react-helmet` is unmaintained. `react-helmet-async`, or real static rendering (for example `vite-react-ssg`), would put page content, not only meta tags, into the HTML.
-- **Placeholders** (in `src/i18n/kitchen.js`):
-  - the client quote
-  - the audit price and turnaround
+- **Placeholders** (in `src/i18n/kitchen.js`): the audit price and turnaround. The client quote is removed until there is a real one.
+- **Case study text:** the body copy still comes from `data.json` and is in the old voice.
 - **German copy:** the German lines are first drafts.
 - **Pages not redesigned yet:** these still use the old components inside `<LegacyPage>`.
   - bio
