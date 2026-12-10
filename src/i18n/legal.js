@@ -97,9 +97,10 @@ const en = {
         ],
       },
       {
-        h: "8. CV on Notion (only on click)",
+        h: "8. CV on Notion and slides on Figma (only on click)",
         body: [
           "My CV is hosted on Notion (Notion Labs, Inc., USA). It only loads when you click \"Load CV\" on the CV page; until then no connection to Notion is made. When it loads, Notion receives your IP address and browser data. Legal basis: Art. 6 (1) (a) GDPR (your click). Notion Labs, Inc. is certified under the EU-US Data Privacy Framework.",
+          "The same applies to my product design slides, which are hosted on Figma (Figma, Inc., USA). They only load when you click \"Load slides\" on the product design page. When they load, Figma receives your IP address and browser data. Legal basis: Art. 6 (1) (a) GDPR (your click). Figma, Inc. is certified under the EU-US Data Privacy Framework.",
         ],
       },
       {
@@ -236,9 +237,10 @@ const de = {
         ],
       },
       {
-        h: "8. Lebenslauf auf Notion (nur nach Klick)",
+        h: "8. Lebenslauf auf Notion und Folien auf Figma (nur nach Klick)",
         body: [
           "Mein Lebenslauf liegt bei Notion (Notion Labs, Inc., USA). Er lädt erst, wenn du auf der Lebenslauf-Seite auf „Lebenslauf laden“ klickst; vorher wird keine Verbindung zu Notion aufgebaut. Beim Laden erhält Notion deine IP-Adresse und Browserdaten. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO (dein Klick). Notion Labs, Inc. ist unter dem EU-US Data Privacy Framework zertifiziert.",
+          "Dasselbe gilt für meine Produktdesign-Folien, die bei Figma (Figma, Inc., USA) liegen. Sie laden erst, wenn du auf der Produktdesign-Seite auf „Folien laden“ klickst. Beim Laden erhält Figma deine IP-Adresse und Browserdaten. Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO (dein Klick). Figma, Inc. ist unter dem EU-US Data Privacy Framework zertifiziert.",
         ],
       },
       {

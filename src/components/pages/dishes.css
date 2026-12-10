@@ -168,3 +168,16 @@
     flex: none;
   }
 }
+
+/* small phones: the giant chapter word shrinks to fit 320 px (WCAG 1.4.10) */
+@media (max-width: 480px) {
+  .k-chapter__word h2 {
+    font-size: clamp(44px, 17vw, 64px);
+  }
+
+  .k-fbar a {
+    flex: none;
+    padding: 0 12px;
+    white-space: nowrap;
+  }
+}

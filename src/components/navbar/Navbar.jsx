@@ -89,7 +89,7 @@ const Navbar = ({ locale = "en" }) => {
             to={getLocalizedPath(pathname, otherLocale)}
             lang={otherLocale}
             hrefLang={otherLocale}
-            aria-label={t.language}
+            aria-label={`${t.languageShort}, ${t.language}`}
           >
             {t.languageShort}
           </Link>

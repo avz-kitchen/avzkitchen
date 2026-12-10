@@ -37,7 +37,11 @@ const staticRoutes = [
   '/de/services/shopify-ux-design',
   '/de/services/shopify-ux-audit',
   '/de/services/accessibility-audit',
-  '/de/services/landing-page-design'
+  '/de/services/landing-page-design',
+  '/resume',
+  '/de/resume',
+  '/productdesign',
+  '/de/productdesign'
 ];
 
 /* one prerendered page per case study, so each has its own title and description */
@@ -59,6 +63,16 @@ const legalMeta = (locale, kind) => {
 };
 
 const routeMeta = {
+  '/resume': legalMeta('en', 'cv'),
+  '/de/resume': legalMeta('de', 'cv'),
+  '/productdesign': {
+    title: 'Product design slides | Angelica Valenzuela',
+    description: 'Product design portfolio slides by Angelica Valenzuela, freelance UX designer and React developer based in Germany.',
+  },
+  '/de/productdesign': {
+    title: 'Produktdesign-Folien | Angelica Valenzuela',
+    description: 'Produktdesign-Portfolio von Angelica Valenzuela, freiberufliche UX-Designerin und React-Entwicklerin in Deutschland.',
+  },
   '/impressum': legalMeta('en', 'impressum'),
   '/privacy': legalMeta('en', 'privacy'),
   '/de/impressum': legalMeta('de', 'impressum'),

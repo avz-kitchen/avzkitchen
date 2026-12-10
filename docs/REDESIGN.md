@@ -75,3 +75,9 @@ src/
   1. Rebuild it with `k-` components.
   2. Remove its `<LegacyPage>` wrapper in `App.jsx`.
   3. Delete its SCSS.
+
+## Build and deploy notes (Dec 10 audit fixes)
+
+- `npm run build` now ends with `scripts/snapshot.mjs`, which saves each page's rendered HTML into `dist`, so crawlers without JavaScript see the content. It needs Chromium once per computer: `npx playwright install chromium`. Without it the build still finishes, with a warning.
+- `public/_headers` sets security headers and a Content-Security-Policy. If you add a new outside service (a booking widget, a video embed), add its host to the CSP, or the browser will block it.
+- `public/_redirects` sends unknown addresses to the app with a real 404 status. A new page that isn't prerendered needs its own `200` line above the last rule.

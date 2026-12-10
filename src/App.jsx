@@ -8,6 +8,8 @@ import ContactSection from "./components/contactSection/ContactSection";
 import LegacyPage from "./components/layout/LegacyPage";
 import Footer from "./components/footer/Footer";
 import ScrollToTop from "./components/others/ScrollToTop";
+import ErrorBoundary from "./components/layout/ErrorBoundary";
+import { LINKEDIN_URL } from "./data/site";
 import "./App.scss";
 import { getLocaleFromPath } from "./i18n/content";
 import { loadGoogleTag, loadUmamiScript } from "./umami";
@@ -26,6 +28,7 @@ const QuickAuditPage = lazy(() => import("./components/pages/QuickAuditPage"));
 const ServiceLandingPage = lazy(() => import("./components/pages/ServiceLandingPage"));
 const ShopifyDesignPage = lazy(() => import("./components/pages/ShopifyDesignPage"));
 const LegalDoc = lazy(() => import("./components/pages/LegalDoc"));
+const NotFound = lazy(() => import("./components/pages/NotFound"));
 
 const COOKIE_CONSENT_KEY = "avz-cookie-consent";
 
@@ -129,20 +132,21 @@ export const AppRoutes = () => {
                   "name": "Angelica Valenzuela",
                   "alternateName": ["AVZ Kitchen", "AVZKITCHEN"],
                   "url": "https://avzkitchen.com",
-                  "jobTitle": "Freelance Product Designer & Amazon Storefront Developer",
-                  "description": "Angelica Valenzuela is the founder of AVZ Kitchen, a digital studio focused on sustainable UX/UI design, ecommerce experiences, Amazon storefront development, and conversion-driven digital products for eco-conscious brands.",
+                  "jobTitle": "UX designer and React developer",
+                  "description": "Freelance UX designer and React developer based in Germany, working remotely. Angelica Valenzuela designs and builds websites, online shops and web apps for founders and businesses, from UX research and UI design to React development.",
                   "knowsAbout": [
-                    "Amazon Storefront Design",
-                    "Amazon A+ Content Design",
-                    "Amazon Brand Registry",
-                    "Sustainable E-Commerce",
-                    "Eco-Friendly Brand Storytelling",
-                    "UX/UI Design",
-                    "Shopify Development",
-                    "Frontend Development"
+                    "UX design",
+                    "UX research",
+                    "UI design",
+                    "React",
+                    "Front-end development",
+                    "Shopify",
+                    "E-commerce UX",
+                    "Amazon A+ Content",
+                    "Web accessibility"
                   ],
                   "sameAs": [
-                    "https://www.linkedin.com/in/avzkitchen",
+                    "${LINKEDIN_URL}",
                     "https://github.com/avz-kitchen",
                     "https://www.instagram.com/artichoke.v",
                     "https://www.twine.net/AngelicaValenzuela",
@@ -162,15 +166,14 @@ export const AppRoutes = () => {
                   "founder": {
                     "@id": "https://avzkitchen.com/#person"
                   },
-                  "description": "AVZ Kitchen is the digital studio founded by Angelica Valenzuela, specializing in sustainable UX/UI design, Shopify development, Amazon storefront design, and accessible digital experiences for eco-conscious brands in Germany, DACH, and Europe.",
+                  "description": "AVZ kitchen is the freelance practice of Angelica Valenzuela: UX design and React development for websites, Shopify shops and web apps, for founders and businesses in Germany and Europe.",
                   "areaServed": ["Germany", "Austria", "Switzerland", "Europe"],
                   "knowsAbout": [
-                    "Sustainable Web Design",
-                    "Amazon Storefront Design",
-                    "Amazon A+ Content Design",
-                    "Shopify Development",
-                    "UX/UI Design",
-                    "Accessibility"
+                    "UX design",
+                    "React development",
+                    "Shopify",
+                    "E-commerce UX",
+                    "Web accessibility"
                   ],
                   "sameAs": [
                     "https://avzkitchen.com"
@@ -178,12 +181,12 @@ export const AppRoutes = () => {
                 },
                 {
                   "@type": "Service",
-                  "name": "Sustainable Amazon Storefront & A+ Content Design",
+                  "name": "UX design and React development",
                   "provider": {
                     "@id": "https://avzkitchen.com/#organization"
                   },
                   "areaServed": ["Germany", "Austria", "Switzerland", "Europe"],
-                  "description": "Custom Amazon Brand Store layouts and A+ Content designed for sustainable, eco-conscious brands selling on Amazon.de and European marketplaces."
+                  "description": "UX audits, UX and UI design, and React front-end development for websites, online shops and web apps."
                 }
               ]
             }`}
@@ -194,6 +197,7 @@ export const AppRoutes = () => {
         <ScrollToTop />
         <Navbar locale={locale} />
         <main id="main-content" className="k-page" tabIndex="-1">
+          <ErrorBoundary key={location.pathname} locale={locale}>
           <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<Home locale={locale} />} />
@@ -232,8 +236,8 @@ export const AppRoutes = () => {
             <Route path="/de/contact" element={<ContactSection locale="de" asPage />} />
             <Route path="/resume" element={<Resume locale={locale} />} />
             <Route path="/de/resume" element={<Resume locale="de" />} />
-            <Route path="/productdesign" element={<LegacyPage><UXPortfolio locale={locale} /></LegacyPage>} />
-            <Route path="/de/productdesign" element={<LegacyPage><UXPortfolio locale="de" /></LegacyPage>} />
+            <Route path="/productdesign" element={<UXPortfolio locale={locale} />} />
+            <Route path="/de/productdesign" element={<UXPortfolio locale="de" />} />
             <Route path="/impressum" element={<LegalDoc kind="impressum" locale={locale} />} />
             <Route path="/de/impressum" element={<LegalDoc kind="impressum" locale="de" />} />
             <Route path="/privacy" element={<LegalDoc kind="privacy" locale={locale} />} />
@@ -242,8 +246,10 @@ export const AppRoutes = () => {
             <Route path="/de/legal" element={<Navigate to="/de/impressum" replace />} />
             <Route path="/data" element={<Navigate to="/privacy" replace />} />
             <Route path="/de/data" element={<Navigate to="/de/privacy" replace />} />
+            <Route path="*" element={<NotFound locale={locale} />} />
           </Routes>
           </Suspense>
+          </ErrorBoundary>
         </main>
         <Footer locale={locale} />
       </div>

@@ -76,6 +76,7 @@ const Portfolio = ({ locale = "en" }) => {
               {chapter.copy.left.map((word, n) => (
                 <Fragment key={word}>
                   {n > 0 && <br />}
+                  {n > 0 && " "}
                   {word}
                 </Fragment>
               ))}
@@ -85,6 +86,7 @@ const Portfolio = ({ locale = "en" }) => {
               {chapter.copy.right.map((word, n) => (
                 <Fragment key={word}>
                   {n > 0 && <br />}
+                  {n > 0 && " "}
                   {word}
                 </Fragment>
               ))}

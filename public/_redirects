@@ -10,4 +10,11 @@
 /data                 /privacy         301
 /de/data              /de/privacy      301
 
-/*    /index.html   200
+# pages that exist but aren't prerendered: serve the app with status 200
+/styleguide                /index.html   200
+/services/shopify-design   /index.html   200
+/de/services/shopify-design /index.html  200
+/de/work/*                 /index.html   200
+
+# every other unknown address: the app shows "not on the menu" with a real 404 status
+/*    /index.html   404
