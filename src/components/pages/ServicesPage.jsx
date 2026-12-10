@@ -118,7 +118,7 @@ const ServicesPage = ({ locale = "en" }) => {
                 {proof.title.toUpperCase()}
               </h2>
               <p className="k-lead k-mute">{t.proofText}</p>
-              <Link to={getLocalizedPath(`/portfolio/${proof.slug}`, locale)} className="k-link">
+              <Link to={getLocalizedPath(`/work/${proof.slug}`, locale)} className="k-link">
                 {getCopy(locale).dishes.view} <span aria-hidden="true">→</span>
               </Link>
             </div>

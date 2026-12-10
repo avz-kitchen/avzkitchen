@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Link, useLocation } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Link, Navigate, useLocation, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import { lazy, Suspense, useState, useEffect } from "react";
 import PropTypes from "prop-types";
@@ -68,6 +68,14 @@ const applyAnalyticsConsent = (consent) => {
     loadUmamiScript();
   }
 };
+
+/* /portfolio/:slug → /work/:slug */
+function OldWorkRedirect({ prefix = "" }) {
+  const { projectUrl } = useParams();
+  return <Navigate to={`${prefix}/work/${projectUrl}`} replace />;
+}
+
+OldWorkRedirect.propTypes = { prefix: PropTypes.string };
 
 function CookieBanner({ onAccept, onReject }) {
   return (
@@ -209,12 +217,19 @@ export const AppRoutes = () => {
           <Routes>
             <Route path="/" element={<Home locale={locale} />} />
             <Route path="/de" element={<Home locale="de" />} />
-            <Route path="/portfolio" element={<Portfolio locale={locale} />} />
-            <Route path="/de/portfolio" element={<Portfolio locale="de" />} />
-            <Route path="/portfolio/:projectUrl" element={<ProjectDetailRouter locale={locale} />} />
-            <Route path="/de/portfolio/:projectUrl" element={<ProjectDetailRouter locale="de" />} />
-            <Route path="/bio" element={<BioPage locale={locale} />} />
-            <Route path="/de/bio" element={<BioPage locale="de" />} />
+            <Route path="/work" element={<Portfolio locale={locale} />} />
+            <Route path="/de/work" element={<Portfolio locale="de" />} />
+            <Route path="/work/:projectUrl" element={<ProjectDetailRouter locale={locale} />} />
+            <Route path="/de/work/:projectUrl" element={<ProjectDetailRouter locale="de" />} />
+            <Route path="/about" element={<BioPage locale={locale} />} />
+            <Route path="/de/about" element={<BioPage locale="de" />} />
+            {/* old addresses, kept so existing links and search results still work */}
+            <Route path="/portfolio" element={<Navigate to="/work" replace />} />
+            <Route path="/de/portfolio" element={<Navigate to="/de/work" replace />} />
+            <Route path="/portfolio/:projectUrl" element={<OldWorkRedirect />} />
+            <Route path="/de/portfolio/:projectUrl" element={<OldWorkRedirect prefix="/de" />} />
+            <Route path="/bio" element={<Navigate to="/about" replace />} />
+            <Route path="/de/bio" element={<Navigate to="/de/about" replace />} />
             <Route path="/styleguide" element={<StyleGuide />} />
             <Route path="/services" element={<ServicesPage locale={locale} />} />
             <Route path="/de/services" element={<ServicesPage locale="de" />} />

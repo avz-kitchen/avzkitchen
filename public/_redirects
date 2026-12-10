@@ -1,2 +1,9 @@
-/*    /index.html   200
+# old addresses → new ones (nav: Work, About)
+/portfolio            /work            301
+/portfolio/*          /work/:splat     301
+/de/portfolio         /de/work         301
+/de/portfolio/*       /de/work/:splat  301
+/bio                  /about           301
+/de/bio               /de/about        301
 
+/*    /index.html   200

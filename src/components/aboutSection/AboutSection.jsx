@@ -53,7 +53,7 @@ const AboutSection = ({ isAboutPage, locale = "en" }) => {
             alt="Portrait of Angelica Valenzuela (AVZ Kitchen)"
           />
           {!isAboutPage && (
-            <Button variant="secondary" to={getLocalizedPath("/bio", locale)} style={{ justifySelf: "center" }}>
+            <Button variant="secondary" to={getLocalizedPath("/about", locale)} style={{ justifySelf: "center" }}>
               {aboutButton}
             </Button>
           )}

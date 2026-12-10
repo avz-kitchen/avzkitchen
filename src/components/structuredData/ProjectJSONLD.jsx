@@ -13,7 +13,7 @@ const ProjectJSONLD = ({ project }) => {
     name: project.title,
     headline: `${project.title}: ${project.subtitle}`,
     description: project.shortDesc || project.desc,
-    url: `${SITE}/portfolio/${project.slug}`,
+    url: `${SITE}/work/${project.slug}`,
     image: `${SITE}${project.image}`,
     keywords: (project.skills || []).join(", "),
     dateCreated: project.year ? `${project.year}-${project.month || "01"}` : undefined,

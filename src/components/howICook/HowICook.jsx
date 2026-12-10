@@ -121,7 +121,7 @@ const HowICook = ({ locale = "en", svgRef: outerSvgRef, plantRef: outerPlantRef,
   });
 
   return (
-    <section ref={sectionRef} className={`k-story${reduced ? " is-still" : ""}`} id="how" aria-labelledby="how-h">
+    <section ref={sectionRef} className={`k-story${reduced ? " is-still" : ""}`} id="how-i-cook" aria-labelledby="how-h">
       <div className="k-wrap k-story__pin">
         <div className="k-story__texts">
           {t.steps.map((item, i) => {

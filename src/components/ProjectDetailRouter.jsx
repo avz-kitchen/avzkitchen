@@ -5,7 +5,7 @@ import { getProjectBySlug } from "../data/projects";
 import { getLocalizedPath } from "../i18n/content";
 import { getCopy } from "../i18n/kitchen";
 
-/* /portfolio/:projectUrl → the matching dish, or a friendly not-found */
+/* /work/:projectUrl → the matching dish, or a friendly not-found */
 const ProjectDetailRouter = ({ locale = "en" }) => {
   const { projectUrl } = useParams();
   const project = getProjectBySlug(projectUrl);
@@ -16,7 +16,7 @@ const ProjectDetailRouter = ({ locale = "en" }) => {
       <section className="k-wrap k-sec k-page">
         <h1 className="k-title">{t.notFound}</h1>
         <p>
-          <Link className="k-link" to={getLocalizedPath("/portfolio", locale)}>
+          <Link className="k-link" to={getLocalizedPath("/work", locale)}>
             {t.back} <span aria-hidden="true">→</span>
           </Link>
         </p>

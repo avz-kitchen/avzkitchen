@@ -30,7 +30,7 @@ const SignatureDishes = ({ locale = "en" }) => {
           {t.title}
           <span className="k-sr">{t.titleSr}</span>
         </h2>
-        <Link to={getLocalizedPath("/portfolio", locale)} className="k-link">
+        <Link to={getLocalizedPath("/work", locale)} className="k-link">
           {t.all} <span aria-hidden="true">→</span>
         </Link>
       </div>

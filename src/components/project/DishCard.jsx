@@ -10,7 +10,7 @@ import { getLiveUrl, getTagline } from "../../data/projects";
  */
 const DishCard = ({ project, locale = "en", full = false, line, headingLevel = 3 }) => {
   const t = getCopy(locale).dishes;
-  const href = getLocalizedPath(`/portfolio/${project.slug}`, locale);
+  const href = getLocalizedPath(`/work/${project.slug}`, locale);
   const live = getLiveUrl(project);
   const Heading = `h${headingLevel}`;
   const caption = line ?? getTagline(project);

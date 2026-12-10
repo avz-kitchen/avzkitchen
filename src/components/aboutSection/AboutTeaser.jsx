@@ -22,7 +22,7 @@ const AboutTeaser = ({ locale = "en" }) => {
             {t.title[1]}
           </h2>
           <p className="k-lead k-mute k-about__text">{t.text}</p>
-          <Link className="k-link" to={getLocalizedPath("/bio", locale)}>
+          <Link className="k-link" to={getLocalizedPath("/about", locale)}>
             {t.more} <span aria-hidden="true">→</span>
           </Link>
         </div>

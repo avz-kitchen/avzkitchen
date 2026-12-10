@@ -10,13 +10,13 @@ const toSlug = (title) => title.trim().replace(/\s+/g, '-').toLowerCase();
 
 const staticRoutes = [
   '/',
-  '/portfolio',
-  '/bio',
+  '/work',
+  '/about',
   '/services',
   '/contact',
   '/de',
-  '/de/portfolio',
-  '/de/bio',
+  '/de/work',
+  '/de/about',
   '/de/services',
   '/de/contact',
   '/services/quick-ux-audit',
@@ -36,7 +36,7 @@ const staticRoutes = [
 /* one prerendered page per case study, so each has its own title and description */
 const projectMeta = Object.fromEntries(
   projects.map((project) => [
-    `/portfolio/${toSlug(project.title)}`,
+    `/work/${toSlug(project.title)}`,
     {
       title: fill(getCopy('en').seo.dish, { title: project.title, subtitle: project.subtitle }),
       description: (project.shortDesc || project.desc || '').replace(/"/g, '&quot;').slice(0, 155),
@@ -52,14 +52,13 @@ const routeMeta = {
     heading: 'AVZ Kitchen',
     intro: 'Sustainable UX/UI design, Shopify storefronts, and brand experiences for eco-conscious businesses.'
   },
-  '/portfolio': {
+  '/work': {
     ...getCopy('en').seo.dishes,
     heading: 'Portfolio',
     intro: 'Selected work across sustainable UX/UI design, ecommerce experiences, and customer-focused digital product design.'
   },
-  '/bio': {
-    title: 'Bio | Angelica Valenzuela | AVZ Kitchen',
-    description: 'Meet Angelica Valenzuela, a freelance UX designer and React developer in Germany who designs and builds websites, shops and web apps.',
+  '/about': {
+    ...getCopy('en').bio.seo,
     heading: 'About Angelica Valenzuela',
     intro: 'I combine strategy, design, and code to create digital experiences that feel clear, intuitive, and memorable.'
   },
@@ -79,14 +78,13 @@ const routeMeta = {
     heading: 'AVZ Kitchen',
     intro: 'Nachhaltiges UX/UI-Design, Shopify-Storefronts und digitale Erlebnisse für ökologische Marken.'
   },
-  '/de/portfolio': {
+  '/de/work': {
     ...getCopy('de').seo.dishes,
     heading: 'Portfolio',
     intro: 'Ausgewählte Arbeiten im Bereich nachhaltiges UX/UI-Design und konversionsstarkes E-Commerce.'
   },
-  '/de/bio': {
-    title: 'Bio | Angelica Valenzuela | AVZ Kitchen',
-    description: 'Lerne Angelica Valenzuela kennen, Freelance UX-Designerin und React-Entwicklerin in Deutschland, die Websites, Shops und Web-Apps gestaltet und baut.',
+  '/de/about': {
+    ...getCopy('de').bio.seo,
     heading: 'Über Angelica Valenzuela',
     intro: 'Ich kombiniere Strategie, Design und Code, um digitale Erlebnisse zu schaffen, die klar, intuitiv und einprägsam sind.'
   },

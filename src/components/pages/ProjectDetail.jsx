@@ -43,7 +43,7 @@ const ProjectDetail = ({ project, locale = "en" }) => {
 
       <PageHero
         id="dish"
-        back={{ to: getLocalizedPath("/portfolio", locale), label: t.back }}
+        back={{ to: getLocalizedPath("/work", locale), label: t.back }}
         aside={t.caseStudy}
         eyebrow={project.skills || []}
         subject={project.title.toLowerCase()}
@@ -132,7 +132,7 @@ const ProjectDetail = ({ project, locale = "en" }) => {
             <h2 className="k-lab k-accent" id="dish-next-h">
               {t.next}
             </h2>
-            <Link className="k-dish-next__name" to={getLocalizedPath(`/portfolio/${next.slug}`, locale)}>
+            <Link className="k-dish-next__name" to={getLocalizedPath(`/work/${next.slug}`, locale)}>
               {next.title.toLowerCase()} <span aria-hidden="true">→</span>
             </Link>
             <p className="k-mute">{next.subtitle}</p>

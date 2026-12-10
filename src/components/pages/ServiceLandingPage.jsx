@@ -157,7 +157,7 @@ const ServiceLandingPage = ({ locale = "en", slug = "quick-ux-audit" }) => {
             {relatedProjects.map((project, index) => (
               <Link
                 key={project.title}
-                to={`/portfolio/${getSlugFromTitle(project.title)}`}
+                to={`/work/${getSlugFromTitle(project.title)}`}
                 className="showcase-feature reveal"
                 style={{ transitionDelay: `${index * 120}ms` }}
               >

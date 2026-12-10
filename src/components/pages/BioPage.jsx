@@ -13,7 +13,7 @@ const BioPage = ({ locale = "en" }) => {
   const copy = getCopy(locale);
   const t = copy.bio;
   const home = getLocalizedPath("/", locale);
-  const canonical = `https://avzkitchen.com${locale === "de" ? "/de" : ""}/bio`;
+  const canonical = `https://avzkitchen.com${locale === "de" ? "/de" : ""}/about`;
   const newTab = copy.hero.newTab;
 
   return (
@@ -23,7 +23,7 @@ const BioPage = ({ locale = "en" }) => {
         <meta name="description" content={t.seo.description} />
         <link rel="canonical" href={canonical} />
         <link rel="alternate" hrefLang="en" href="https://avzkitchen.com/bio" />
-        <link rel="alternate" hrefLang="de" href="https://avzkitchen.com/de/bio" />
+        <link rel="alternate" hrefLang="de" href="https://avzkitchen.com/de/about" />
         <script type="application/ld+json">
           {JSON.stringify({
             "@context": "https://schema.org",
