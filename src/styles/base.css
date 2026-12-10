@@ -303,19 +303,6 @@ main:focus,
   }
 }
 
-/* test kitchen teaser: one line under signature dishes */
-.k-tk-teaser {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--k-s2) var(--k-s4);
-  margin-top: var(--k-s6);
-}
-
-.k-tk-teaser .k-link {
-  font-size: var(--k-lead);
-}
-
 /* entrance used by the big cover words */
 @media (prefers-reduced-motion: no-preference) {
   .k-rise {

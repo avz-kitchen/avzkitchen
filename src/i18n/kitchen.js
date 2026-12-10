@@ -63,6 +63,7 @@ const en = {
   nav: {
     how: "How I cook",
     dishes: "Work",
+    testKitchen: "Test kitchen",
     services: "Services",
     about: "About",
     cta: "Let's cook",
@@ -303,6 +304,8 @@ const en = {
     simmering: "Simmering",
     teaser: "Fresh from the test kitchen",
     teaserNote: "Self-initiated AI experiments",
+    all: "All experiments",
+    readRecipe: "Read the recipe",
   },
 };
 
@@ -357,6 +360,7 @@ const de = {
   nav: {
     how: "Wie ich koche",
     dishes: "Projekte",
+    testKitchen: "Testküche",
     services: "Leistungen",
     about: "Über mich",
     cta: "Lass uns kochen",
@@ -576,6 +580,8 @@ const de = {
     simmering: "Köchelt noch",
     teaser: "Frisch aus der Testküche",
     teaserNote: "Eigene KI-Experimente",
+    all: "Alle Experimente",
+    readRecipe: "Zum Rezept",
   },
 };
 

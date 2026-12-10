@@ -6,10 +6,11 @@ import HowICook from "../howICook/HowICook";
 import ArtichokeJourney from "../howICook/ArtichokeJourney";
 import SignatureDishes from "../project/SignatureDishes";
 import AboutTeaser from "../aboutSection/AboutTeaser";
+import TestKitchenTeaser from "../testKitchen/TestKitchenTeaser";
 import ContactSection from "../contactSection/ContactSection";
 import { getCopy } from "../../i18n/kitchen";
 
-/* Lean homepage: hero → how I cook → signature dishes → about → contact */
+/* Lean homepage: hero → how I cook → signature dishes → about → test kitchen → contact */
 const Home = ({ locale = "en" }) => {
   /* the hero artichoke travels into the story: both ends share refs */
   const heroMarkRef = useRef(null);
@@ -40,6 +41,7 @@ const Home = ({ locale = "en" }) => {
       />
       <SignatureDishes locale={locale} />
       <AboutTeaser locale={locale} />
+      <TestKitchenTeaser locale={locale} />
       <ContactSection locale={locale} />
     </>
   );
