@@ -1,4 +1,11 @@
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useParams } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+  useLocation,
+  useParams,
+} from "react-router-dom";
 import { Helmet } from "react-helmet";
 import { lazy, Suspense, useState, useEffect } from "react";
 import PropTypes from "prop-types";
@@ -18,15 +25,21 @@ import { COOKIE_SETTINGS_EVENT } from "./components/cookie/cookieSettings";
 
 /* Home is eager (first paint); every other page loads on demand. */
 const Portfolio = lazy(() => import("./components/pages/Portfolio"));
-const ProjectDetailRouter = lazy(() => import("./components/ProjectDetailRouter"));
+const ProjectDetailRouter = lazy(
+  () => import("./components/ProjectDetailRouter"),
+);
 const Resume = lazy(() => import("./components/pages/Resume"));
 const UXPortfolio = lazy(() => import("./components/pages/uxportfolio"));
 const ServicesPage = lazy(() => import("./components/pages/ServicesPage"));
 const StyleGuide = lazy(() => import("./components/pages/StyleGuide"));
 const BioPage = lazy(() => import("./components/pages/BioPage"));
 const QuickAuditPage = lazy(() => import("./components/pages/QuickAuditPage"));
-const ServiceLandingPage = lazy(() => import("./components/pages/ServiceLandingPage"));
-const ShopifyDesignPage = lazy(() => import("./components/pages/ShopifyDesignPage"));
+const ServiceLandingPage = lazy(
+  () => import("./components/pages/ServiceLandingPage"),
+);
+const ShopifyDesignPage = lazy(
+  () => import("./components/pages/ShopifyDesignPage"),
+);
 const LegalDoc = lazy(() => import("./components/pages/LegalDoc"));
 const NotFound = lazy(() => import("./components/pages/NotFound"));
 
@@ -46,9 +59,11 @@ const updateGoogleAnalyticsConsent = (consent) => {
   }
 
   window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function gtag() {
-    window.dataLayer.push(arguments);
-  };
+  window.gtag =
+    window.gtag ||
+    function gtag() {
+      window.dataLayer.push(arguments);
+    };
 
   const status = consent === "granted" ? "granted" : "denied";
   window.gtag("consent", "update", {
@@ -114,16 +129,25 @@ export const AppRoutes = () => {
 
   return (
     <>
-    {!cookieConsent && <CookieBanner locale={locale} onAccept={handleCookieAccept} onReject={handleCookieReject} />}
-        <Helmet htmlAttributes={{ lang: currentLang }}>
-          <title>AVZ kitchen | UX design and React development for founders and businesses</title>
-          <meta name="robots" content="index, follow" />
-          <meta
-            name="description"
-            content="Angelica Valenzuela (AVZ kitchen) designs and builds websites, Shopify shops and React web apps for founders and businesses in Germany and Europe."
-          />
-          <script type="application/ld+json">
-            {`{
+      {!cookieConsent && (
+        <CookieBanner
+          locale={locale}
+          onAccept={handleCookieAccept}
+          onReject={handleCookieReject}
+        />
+      )}
+      <Helmet htmlAttributes={{ lang: currentLang }}>
+        <title>
+          AVZ kitchen | UX design and React development for founders and
+          businesses
+        </title>
+        <meta name="robots" content="index, follow" />
+        <meta
+          name="description"
+          content="Angelica Valenzuela (AVZ kitchen) designs and builds websites, Shopify shops and React web apps for founders and businesses in Germany and Europe."
+        />
+        <script type="application/ld+json">
+          {`{
               "@context": "https://schema.org",
               "@graph": [
                 {
@@ -148,7 +172,7 @@ export const AppRoutes = () => {
                   "sameAs": [
                     "${LINKEDIN_URL}",
                     "https://github.com/avz-kitchen",
-                    "https://www.instagram.com/artichoke.v",
+                    "https://www.instagram.com/avzkitchen",
                     "https://www.twine.net/AngelicaValenzuela",
                     "https://www.xing.com/profile/Angelica_Valenzuela032612",
                     "https://www.behance.net/avzkitchen"
@@ -190,65 +214,249 @@ export const AppRoutes = () => {
                 }
               ]
             }`}
-          </script>
-        </Helmet>
+        </script>
+      </Helmet>
       <div className="main-app-content">
-        <a className="k-skip" href="#main-content">{locale === "de" ? "Zum Inhalt springen" : "Skip to content"}</a>
+        <a className="k-skip" href="#main-content">
+          {locale === "de" ? "Zum Inhalt springen" : "Skip to content"}
+        </a>
         <ScrollToTop />
         <Navbar locale={locale} />
         <main id="main-content" className="k-page" tabIndex="-1">
           <ErrorBoundary key={location.pathname} locale={locale}>
-          <Suspense fallback={null}>
-          <Routes>
-            <Route path="/" element={<Home locale={locale} />} />
-            <Route path="/de" element={<Home locale="de" />} />
-            <Route path="/work" element={<Portfolio locale={locale} />} />
-            <Route path="/de/work" element={<Portfolio locale="de" />} />
-            <Route path="/work/:projectUrl" element={<ProjectDetailRouter locale={locale} />} />
-            <Route path="/de/work/:projectUrl" element={<ProjectDetailRouter locale="de" />} />
-            <Route path="/about" element={<BioPage locale={locale} />} />
-            <Route path="/de/about" element={<BioPage locale="de" />} />
-            {/* old addresses, kept so existing links and search results still work */}
-            <Route path="/portfolio" element={<Navigate to="/work" replace />} />
-            <Route path="/de/portfolio" element={<Navigate to="/de/work" replace />} />
-            <Route path="/portfolio/:projectUrl" element={<OldWorkRedirect />} />
-            <Route path="/de/portfolio/:projectUrl" element={<OldWorkRedirect prefix="/de" />} />
-            <Route path="/bio" element={<Navigate to="/about" replace />} />
-            <Route path="/de/bio" element={<Navigate to="/de/about" replace />} />
-            <Route path="/styleguide" element={<StyleGuide />} />
-            <Route path="/services" element={<ServicesPage locale={locale} />} />
-            <Route path="/de/services" element={<ServicesPage locale="de" />} />
-            <Route path="/services/quick-ux-audit" element={<LegacyPage><QuickAuditPage locale={locale} /></LegacyPage>} />
-            <Route path="/de/services/quick-ux-audit" element={<LegacyPage><QuickAuditPage locale="de" /></LegacyPage>} />
-            <Route path="/services/amazon" element={<LegacyPage><ServiceLandingPage locale={locale} slug="amazon" /></LegacyPage>} />
-            <Route path="/de/services/amazon" element={<LegacyPage><ServiceLandingPage locale="de" slug="amazon" /></LegacyPage>} />
-            <Route path="/services/shopify-design" element={<LegacyPage><ShopifyDesignPage locale={locale} /></LegacyPage>} />
-            <Route path="/de/services/shopify-design" element={<LegacyPage><ShopifyDesignPage locale="de" /></LegacyPage>} />
-            <Route path="/services/shopify-ux-design" element={<LegacyPage><ServiceLandingPage locale={locale} slug="shopify-ux-design" /></LegacyPage>} />
-            <Route path="/de/services/shopify-ux-design" element={<LegacyPage><ServiceLandingPage locale="de" slug="shopify-ux-design" /></LegacyPage>} />
-            <Route path="/services/shopify-ux-audit" element={<LegacyPage><ServiceLandingPage locale={locale} slug="shopify-ux-audit" /></LegacyPage>} />
-            <Route path="/de/services/shopify-ux-audit" element={<LegacyPage><ServiceLandingPage locale="de" slug="shopify-ux-audit" /></LegacyPage>} />
-            <Route path="/services/accessibility-audit" element={<LegacyPage><ServiceLandingPage locale={locale} slug="accessibility-audit" /></LegacyPage>} />
-            <Route path="/de/services/accessibility-audit" element={<LegacyPage><ServiceLandingPage locale="de" slug="accessibility-audit" /></LegacyPage>} />
-            <Route path="/services/landing-page-design" element={<LegacyPage><ServiceLandingPage locale={locale} slug="landing-page-design" /></LegacyPage>} />
-            <Route path="/de/services/landing-page-design" element={<LegacyPage><ServiceLandingPage locale="de" slug="landing-page-design" /></LegacyPage>} />
-            <Route path="/contact" element={<ContactSection locale={locale} asPage />} />
-            <Route path="/de/contact" element={<ContactSection locale="de" asPage />} />
-            <Route path="/resume" element={<Resume locale={locale} />} />
-            <Route path="/de/resume" element={<Resume locale="de" />} />
-            <Route path="/productdesign" element={<UXPortfolio locale={locale} />} />
-            <Route path="/de/productdesign" element={<UXPortfolio locale="de" />} />
-            <Route path="/impressum" element={<LegalDoc kind="impressum" locale={locale} />} />
-            <Route path="/de/impressum" element={<LegalDoc kind="impressum" locale="de" />} />
-            <Route path="/privacy" element={<LegalDoc kind="privacy" locale={locale} />} />
-            <Route path="/de/privacy" element={<LegalDoc kind="privacy" locale="de" />} />
-            <Route path="/legal" element={<Navigate to="/impressum" replace />} />
-            <Route path="/de/legal" element={<Navigate to="/de/impressum" replace />} />
-            <Route path="/data" element={<Navigate to="/privacy" replace />} />
-            <Route path="/de/data" element={<Navigate to="/de/privacy" replace />} />
-            <Route path="*" element={<NotFound locale={locale} />} />
-          </Routes>
-          </Suspense>
+            <Suspense fallback={null}>
+              <Routes>
+                <Route path="/" element={<Home locale={locale} />} />
+                <Route path="/de" element={<Home locale="de" />} />
+                <Route path="/work" element={<Portfolio locale={locale} />} />
+                <Route path="/de/work" element={<Portfolio locale="de" />} />
+                <Route
+                  path="/work/:projectUrl"
+                  element={<ProjectDetailRouter locale={locale} />}
+                />
+                <Route
+                  path="/de/work/:projectUrl"
+                  element={<ProjectDetailRouter locale="de" />}
+                />
+                <Route path="/about" element={<BioPage locale={locale} />} />
+                <Route path="/de/about" element={<BioPage locale="de" />} />
+                {/* old addresses, kept so existing links and search results still work */}
+                <Route
+                  path="/portfolio"
+                  element={<Navigate to="/work" replace />}
+                />
+                <Route
+                  path="/de/portfolio"
+                  element={<Navigate to="/de/work" replace />}
+                />
+                <Route
+                  path="/portfolio/:projectUrl"
+                  element={<OldWorkRedirect />}
+                />
+                <Route
+                  path="/de/portfolio/:projectUrl"
+                  element={<OldWorkRedirect prefix="/de" />}
+                />
+                <Route path="/bio" element={<Navigate to="/about" replace />} />
+                <Route
+                  path="/de/bio"
+                  element={<Navigate to="/de/about" replace />}
+                />
+                <Route path="/styleguide" element={<StyleGuide />} />
+                <Route
+                  path="/services"
+                  element={<ServicesPage locale={locale} />}
+                />
+                <Route
+                  path="/de/services"
+                  element={<ServicesPage locale="de" />}
+                />
+                <Route
+                  path="/services/quick-ux-audit"
+                  element={
+                    <LegacyPage>
+                      <QuickAuditPage locale={locale} />
+                    </LegacyPage>
+                  }
+                />
+                <Route
+                  path="/de/services/quick-ux-audit"
+                  element={
+                    <LegacyPage>
+                      <QuickAuditPage locale="de" />
+                    </LegacyPage>
+                  }
+                />
+                <Route
+                  path="/services/amazon"
+                  element={
+                    <LegacyPage>
+                      <ServiceLandingPage locale={locale} slug="amazon" />
+                    </LegacyPage>
+                  }
+                />
+                <Route
+                  path="/de/services/amazon"
+                  element={
+                    <LegacyPage>
+                      <ServiceLandingPage locale="de" slug="amazon" />
+                    </LegacyPage>
+                  }
+                />
+                <Route
+                  path="/services/shopify-design"
+                  element={
+                    <LegacyPage>
+                      <ShopifyDesignPage locale={locale} />
+                    </LegacyPage>
+                  }
+                />
+                <Route
+                  path="/de/services/shopify-design"
+                  element={
+                    <LegacyPage>
+                      <ShopifyDesignPage locale="de" />
+                    </LegacyPage>
+                  }
+                />
+                <Route
+                  path="/services/shopify-ux-design"
+                  element={
+                    <LegacyPage>
+                      <ServiceLandingPage
+                        locale={locale}
+                        slug="shopify-ux-design"
+                      />
+                    </LegacyPage>
+                  }
+                />
+                <Route
+                  path="/de/services/shopify-ux-design"
+                  element={
+                    <LegacyPage>
+                      <ServiceLandingPage
+                        locale="de"
+                        slug="shopify-ux-design"
+                      />
+                    </LegacyPage>
+                  }
+                />
+                <Route
+                  path="/services/shopify-ux-audit"
+                  element={
+                    <LegacyPage>
+                      <ServiceLandingPage
+                        locale={locale}
+                        slug="shopify-ux-audit"
+                      />
+                    </LegacyPage>
+                  }
+                />
+                <Route
+                  path="/de/services/shopify-ux-audit"
+                  element={
+                    <LegacyPage>
+                      <ServiceLandingPage locale="de" slug="shopify-ux-audit" />
+                    </LegacyPage>
+                  }
+                />
+                <Route
+                  path="/services/accessibility-audit"
+                  element={
+                    <LegacyPage>
+                      <ServiceLandingPage
+                        locale={locale}
+                        slug="accessibility-audit"
+                      />
+                    </LegacyPage>
+                  }
+                />
+                <Route
+                  path="/de/services/accessibility-audit"
+                  element={
+                    <LegacyPage>
+                      <ServiceLandingPage
+                        locale="de"
+                        slug="accessibility-audit"
+                      />
+                    </LegacyPage>
+                  }
+                />
+                <Route
+                  path="/services/landing-page-design"
+                  element={
+                    <LegacyPage>
+                      <ServiceLandingPage
+                        locale={locale}
+                        slug="landing-page-design"
+                      />
+                    </LegacyPage>
+                  }
+                />
+                <Route
+                  path="/de/services/landing-page-design"
+                  element={
+                    <LegacyPage>
+                      <ServiceLandingPage
+                        locale="de"
+                        slug="landing-page-design"
+                      />
+                    </LegacyPage>
+                  }
+                />
+                <Route
+                  path="/contact"
+                  element={<ContactSection locale={locale} asPage />}
+                />
+                <Route
+                  path="/de/contact"
+                  element={<ContactSection locale="de" asPage />}
+                />
+                <Route path="/resume" element={<Resume locale={locale} />} />
+                <Route path="/de/resume" element={<Resume locale="de" />} />
+                <Route
+                  path="/productdesign"
+                  element={<UXPortfolio locale={locale} />}
+                />
+                <Route
+                  path="/de/productdesign"
+                  element={<UXPortfolio locale="de" />}
+                />
+                <Route
+                  path="/impressum"
+                  element={<LegalDoc kind="impressum" locale={locale} />}
+                />
+                <Route
+                  path="/de/impressum"
+                  element={<LegalDoc kind="impressum" locale="de" />}
+                />
+                <Route
+                  path="/privacy"
+                  element={<LegalDoc kind="privacy" locale={locale} />}
+                />
+                <Route
+                  path="/de/privacy"
+                  element={<LegalDoc kind="privacy" locale="de" />}
+                />
+                <Route
+                  path="/legal"
+                  element={<Navigate to="/impressum" replace />}
+                />
+                <Route
+                  path="/de/legal"
+                  element={<Navigate to="/de/impressum" replace />}
+                />
+                <Route
+                  path="/data"
+                  element={<Navigate to="/privacy" replace />}
+                />
+                <Route
+                  path="/de/data"
+                  element={<Navigate to="/de/privacy" replace />}
+                />
+                <Route path="*" element={<NotFound locale={locale} />} />
+              </Routes>
+            </Suspense>
           </ErrorBoundary>
         </main>
         <Footer locale={locale} />
@@ -256,8 +464,6 @@ export const AppRoutes = () => {
     </>
   );
 };
-
-
 
 export default function AppWrapper() {
   return (

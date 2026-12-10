@@ -8,7 +8,7 @@ import "./footer.css";
 const SOCIAL = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/avz-kitchen/" },
   { label: "GitHub", href: "https://github.com/avz-kitchen" },
-  { label: "Instagram", href: "https://www.instagram.com/artichoke.v/" },
+  { label: "Instagram", href: "https://www.instagram.com/avzkitchen/" },
 ];
 
 /* One quiet line on plum. Every redesigned page ends in a plum section,
@@ -23,14 +23,23 @@ const Footer = ({ locale = "en" }) => {
         <span>{fill(t.rights, { year })}</span>
         <nav aria-label={t.legal}>
           {SOCIAL.map((item) => (
-            <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer">
+            <a
+              key={item.label}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {item.label}
               <span className="k-sr"> (opens in a new tab)</span>
             </a>
           ))}
           <Link to={getLocalizedPath("/impressum", locale)}>{t.impressum}</Link>
           <Link to={getLocalizedPath("/privacy", locale)}>{t.privacy}</Link>
-          <button type="button" className="k-footer__cookies" onClick={openCookieSettings}>
+          <button
+            type="button"
+            className="k-footer__cookies"
+            onClick={openCookieSettings}
+          >
             {t.cookies}
           </button>
         </nav>
