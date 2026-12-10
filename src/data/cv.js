@@ -60,11 +60,11 @@ const SKILLS_BASE = [
 ];
 
 const SKILLS_FREELANCE = SKILLS_BASE.map((group, i) => {
-  if (i === 0) return { ...group, items: [...group.items, "Shopify UX", "Amazon A+ content & store design"] };
+  if (i === 0) return { ...group, items: [...group.items, "Shopify UX", "Amazon A+ content & store design", "AI image generation"] };
   if (i === 1)
     return {
       ...group,
-      items: [...group.items, "WordPress", "Shopify (Liquid, theme customisation)", "Amazon Seller Central"],
+      items: [...group.items, "Webflow", "WordPress", "Shopify (Liquid, theme customisation)", "Amazon Seller Central"],
     };
   return group;
 });
@@ -138,6 +138,31 @@ export const CV_VERSIONS = {
     experienceTitle: "Freelance projects",
     experience: [
       {
+        role: "Full-stack development for Partner Tech",
+        org: "Scriptflow GmbH",
+        place: "Remote, Germany",
+        when: "Nov 2024 – present",
+        points: [
+          "Develop the React front end and the localisation of Partner Tech's platform.",
+          "Built a web shop with React and Builder.io, including localisation.",
+          "Ran an accessibility audit to improve usability for all user groups.",
+        ],
+      },
+      {
+        role: "Webflow development",
+        org: "JP Shossystem Limited",
+        place: "Remote",
+        when: "Jan 2026 – May 2026",
+        points: ["Built the company website in Webflow, including custom components."],
+      },
+      {
+        role: "Catalogue design and AI product imagery",
+        org: "Hevea",
+        place: "Remote",
+        when: "Jan 2026 – Mar 2026",
+        points: ["Designed the product catalogue.", "Generated the product images with AI."],
+      },
+      {
         role: "Amazon listing optimisation",
         org: "Onua GmbH",
         place: "Remote, Germany",
@@ -145,16 +170,6 @@ export const CV_VERSIONS = {
         points: [
           "Optimised Amazon product listings for visibility and conversion.",
           "Created A+ content and kept the brand consistent across listings.",
-        ],
-      },
-      {
-        role: "Accessibility audit and full-stack development",
-        org: "Scriptflow GmbH",
-        place: "Remote, Germany",
-        when: "Nov 2024 – present",
-        points: [
-          "Ran an accessibility audit to improve usability for all user groups.",
-          "Built the web shop with React and Builder.io, including localisation.",
         ],
       },
       {
@@ -186,7 +201,20 @@ export const CV_VERSIONS = {
       },
     ],
     employmentTitle: "Employment",
-    employment: [APPMATICS, MOKEBO],
+    /* shorter here, so the freelance CV stays on one page */
+    employment: [
+      {
+        ...APPMATICS,
+        points: [
+          "Helped redesign the WDR and LEO apps, built design systems and ran user research and usability tests.",
+          "Supported the developers on the front end in HTML, CSS and JavaScript.",
+        ],
+      },
+      {
+        ...MOKEBO,
+        points: ["Set up and relaunched the online shops on Shopify and Amazon Seller Central, and kept optimising the shopping flows."],
+      },
+    ],
     skills: SKILLS_FREELANCE,
     certifications: CERTIFICATIONS,
     educationTitle: "Courses",
@@ -204,7 +232,7 @@ export const CV_VERSIONS = {
         place: "Germany",
         when: "Sep 2022 – present",
         points: [
-          "Design and build brand identities and e-commerce websites, on Shopify and Amazon Seller Central among others.",
+          "Design and build brand identities, websites and e-commerce, on Shopify, Webflow and Amazon Seller Central among others.",
           "Lead projects from concept to launch, including UX/UI design and payment integration.",
           "Run market and user research to shape the design and improve conversion.",
           "Strengthen clients' online presence and customer loyalty.",
