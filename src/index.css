@@ -1,160 +1,29 @@
+/*
+ * Legacy variables for pages that are not redesigned yet.
+ * New components use src/styles/base.css (k- classes) instead.
+ */
 @import "./variables.scss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 :root {
-  --font-sans: "DM Sans", sans-serif;
-  --font-serif: "IBM Plex Serif", serif;
+  --font-sans: "Inter Tight", system-ui, sans-serif;
+  --font-serif: "Inter Tight", system-ui, sans-serif;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
-  --font-weight-bold: 700;
-  --font-weight-extra-bold: 800;
-  --font-weight-black: 900;
+  --font-weight-bold: 600;
+  --font-weight-extra-bold: 600;
+  --font-weight-black: 600;
   --tracking-tight: -0.02em;
   color: var(--text-color);
-  font-weight: 400;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-html {
-  font-family: var(--font-sans);
-  line-height: 1.5;
-  color: var(--text-color);
-  overflow-y: auto;
-  overflow-x: hidden;
-  scroll-behavior: auto;
-}
-
-body,
-p,
-li,
-a,
-label,
-input,
-textarea,
-select,
-button {
-  font-family: var(--font-sans);
-  color: var(--text-color);
-  font-size: var(--font-size-body);
-}
-
-span {
-  font-size: inherit;
-  font-family: inherit;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+/* legacy pages keep a simple, light type scale */
+.legacy-page h1,
+.legacy-page h2,
+.legacy-page h3 {
   margin: 0;
-  font-family: var(--font-sans);
-  letter-spacing: var(--tracking-tight);
-  line-height: 0.9;
-  color: var(--text-color);
-}
-
-h1 {
-  font-size: clamp(var(--type-scale-32), 7vw, var(--type-scale-64));
-  font-weight: var(--font-weight-black);
-  text-transform: uppercase;
-}
-
-h2 {
-  font-size: clamp(var(--type-scale-24), 5vw, var(--type-scale-48));
-  font-weight: var(--font-weight-medium);
-  text-transform: uppercase;
-}
-
-h3 {
-  font-size: clamp(var(--type-scale-20), 3vw, var(--type-scale-32));
-  font-weight: var(--font-weight-medium);
-  text-transform: uppercase;
-}
-
-h4 {
-  font-size: clamp(var(--type-scale-16), 2vw, var(--type-scale-24));
-  font-weight: var(--font-weight-bold);
-}
-
-h5,
-h6 {
-  font-size: var(--type-scale-16);
-  font-weight: var(--font-weight-bold);
-}
-
-p {
-  font-size: var(--font-size-body);
-  line-height: 1.55;
-  margin: 0;
-}
-
-button {
-  font-family: var(--font-sans);
-  font-size: var(--type-scale-16);
-  font-weight: var(--font-weight-bold);
-}
-
-.underlined-b:hover {
-  background-color: transparent;
-  border: none;
-}
-
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-[role="button"]:focus-visible {
-  outline: 3px solid var(--primary-color);
-  outline-offset: 3px;
-  box-shadow: 0 0 0 5px rgba(48, 19, 44, 0.14);
-  border-radius: 0.5rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-@media (max-width: 480px) {
-  h1 {
-    font-size: clamp(1.2rem, 12vw, 5rem);
-  }
-
-  h2 {
-    font-size: clamp(2rem, 3vw, 3rem);
-  }
-
-  h4 {
-    font-size: clamp(0.95rem, 3vw, 1.1rem);
-  }
-
-  button {
-    font-size: clamp(0.9rem, 2vw, 1rem);
-    padding: 12px;
-  }
-}
-
-ul {
-  margin: 0 0 0rem 1.2rem;
-  padding: 0;
-  list-style-type: disc;
-}
-
-li {
-  font-size: 1.2rem;
-  line-height: 1.2;
+  font-weight: 200;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
 }

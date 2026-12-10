@@ -1,0 +1,214 @@
+.k-contact {
+  padding-bottom: clamp(40px, 5vw, 64px);
+}
+
+.k-invite {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 920px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.k-invite .k-title {
+  font-size: clamp(52px, 8.4vw, 128px);
+}
+
+.k-invite .k-lead {
+  max-width: 40ch;
+  margin: 26px auto 0;
+}
+
+.k-invite__form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-top: clamp(44px, 5vw, 64px);
+}
+
+/* slash-separated picker */
+.k-picks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.k-picks label {
+  position: relative;
+  cursor: pointer;
+}
+
+.k-picks input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.k-picks label span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--k-mute);
+  transition: color 0.25s, border-color 0.25s;
+}
+
+.k-picks label:hover span,
+.k-picks input:checked + span {
+  color: var(--k-bg);
+}
+
+.k-picks input:checked + span {
+  border-color: var(--k-ember);
+}
+
+.k-picks input:focus-visible + span {
+  outline: 2px solid var(--k-ember);
+  outline-offset: 3px;
+}
+
+.k-picks i {
+  font-style: normal;
+  color: var(--k-mute);
+}
+
+/* underline fields */
+.k-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px 56px;
+  width: 100%;
+  margin-top: clamp(40px, 5vw, 56px);
+  text-align: left;
+}
+
+.k-field--wide {
+  grid-column: 1 / -1;
+}
+
+.k-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.k-field span {
+  font-size: 14px;
+  color: var(--k-mute);
+}
+
+.k-field input,
+.k-field textarea {
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(246, 243, 234, 0.4);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: clamp(20px, 1.8vw, 24px);
+  resize: vertical;
+}
+
+.k-field input:focus,
+.k-field textarea:focus {
+  outline: none;
+  border-bottom-color: var(--k-ember);
+  box-shadow: 0 1px 0 0 var(--k-ember);
+}
+
+.k-invite__offer {
+  max-width: 52ch;
+  margin: clamp(40px, 5vw, 56px) auto 0;
+  font-size: 17px;
+}
+
+.k-invite__form .k-btn {
+  margin-top: 32px;
+}
+
+.k-invite__status {
+  min-height: 24px;
+  margin: 14px 0 0;
+  font-size: 16px;
+}
+
+.k-invite__mail,
+.k-strip__mail {
+  margin: 40px 0 0;
+  font-size: 18px;
+}
+
+.k-invite__mail a,
+.k-strip__mail a {
+  color: var(--k-bg);
+  border-bottom: 1px solid rgba(246, 243, 234, 0.35);
+}
+
+.k-invite__mail a:hover,
+.k-strip__mail a:hover {
+  border-color: currentColor;
+}
+
+/* short strip */
+.k-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(32px, 6vw, 90px);
+}
+
+.k-strip .k-lead {
+  margin-top: 28px;
+}
+
+.k-strip__mail {
+  margin-top: 20px;
+}
+
+@media (max-width: 800px) {
+  .k-strip {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+@media (max-width: 700px) {
+  .k-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .k-picks i {
+    display: none;
+  }
+}
+
+.k-invite__send {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--k-s3);
+}
+
+.k-invite__send p {
+  margin: 0;
+  font-size: var(--k-small);
+}
+
+.k-invite__privacy {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

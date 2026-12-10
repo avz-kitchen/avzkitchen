@@ -11,7 +11,11 @@
             "main": "/optimized/project/flightapp/flight-app-cover.webp",
             "cover": "/project/flightapp/flight-app-hero.gif",
             "desc": "In today’s world, travel can be planned on a whim or months in advance, yet mobile flight booking remains surprisingly clunky. Buttons are small, filters are buried, and users often feel overwhelmed by options. I started with a simple but crucial question: Why does booking a flight on mobile still feel complicated and stressful? This question became the foundation for a self-initiated redesign aimed at streamlining the process, enhancing clarity, and creating a more intuitive experience for travelers.",
-            "skills": ["UX/UI", "Research", "Prototyping"],
+            "skills": [
+                "UX/UI",
+                "Research",
+                "Prototyping"
+            ],
             "isFeatured": false,
             "isLatest": false,
             "month": "06",
@@ -33,7 +37,8 @@
                 {
                     "title": "A Modular System for a Streamlined Experience",
                     "image": "/optimized/project/flightapp/flight-app-design.webp",
-                    "text": "<p>I took an iterative, research-driven approach:</p><ul><li><strong>Wireframes:</strong> Tested initial flows and layouts quickly in Figma</li><li><strong>Adaptive Filters:</strong> Redesigned filters to appear contextually and remain relevant to the user</li><li><strong>High-Fidelity Prototypes:</strong> Polished interfaces with modular components for scalability</li><li><strong>User Feedback:</strong> Iteratively refined the experience to increase clarity and ease of use</li></ul><p>The goal was to create a streamlined, responsive system that guides users through the booking process without overwhelming them.</p>"                },
+                    "text": "<p>I took an iterative, research-driven approach:</p><ul><li><strong>Wireframes:</strong> Tested initial flows and layouts quickly in Figma</li><li><strong>Adaptive Filters:</strong> Redesigned filters to appear contextually and remain relevant to the user</li><li><strong>High-Fidelity Prototypes:</strong> Polished interfaces with modular components for scalability</li><li><strong>User Feedback:</strong> Iteratively refined the experience to increase clarity and ease of use</li></ul><p>The goal was to create a streamlined, responsive system that guides users through the booking process without overwhelming them.</p>"
+                },
                 {
                     "title": "Features That Take Off",
                     "image": "/optimized/project/flightapp/flight-app-shots.webp",
@@ -43,7 +48,9 @@
             "text": "At the heart of this design is a seamless search experience—one that adapts based on how you interact with it. The system remembers your preferences, dynamically adjusts the filters, and provides a clean, clutter-free interface that makes navigation simple and quick. By focusing on personalization, it transforms what’s often a frustrating process into something smoother and more intuitive.",
             "flow": "/optimized/project/flightapp/flight-app-feature.webp",
             "conclusion": "This project was a personal learning journey, where I had the freedom to explore every layer—from user research to prototyping. The biggest takeaway was that effective design isn’t just about delivering a clean interface. It’s about empathy: understanding how users think, and crafting an experience that helps them make decisions with ease. Through this process, I was able to design a system that feels both intuitive and intelligent, responding to the traveler’s needs in real-time.",
-            "shot": "/optimized/project/flightapp/flight-app-shot.webp"
+            "shot": "/optimized/project/flightapp/flight-app-shot.webp",
+            "card": "/optimized/project/flightapp/flight-app-cover.webp",
+            "cardAlt": "Flight booking app screens on a phone"
         },
         {
             "category": "App",
@@ -54,10 +61,13 @@
             "logo": "/optimized/project/keywi/keywi_logo.webp",
             "img": "/optimized/project/keywi/keywi-img.webp",
             "main": "/optimized/project/keywi/keywi-img.webp",
-             "cover": "/optimized/project/keywi/keywi-img.webp",
-
+            "cover": "/optimized/project/keywi/keywi-img.webp",
             "desc": "As a music lover, I've spent countless hours exploring new tracks and sharing discoveries with friends. The process can be exciting—but finding music that resonates with my tastes, and that of my friends, often feels like a guessing game. Inspired by this frustration, I set out to design a music discovery app that feels more like a conversation: *sharing, discovering, and experiencing music together.*",
-            "skills": ["UX/UI", "Prototyping", "Visual Design"],
+            "skills": [
+                "UX/UI",
+                "Prototyping",
+                "Visual Design"
+            ],
             "isFeatured": true,
             "isLatest": false,
             "month": "04",
@@ -65,7 +75,7 @@
             "tag": "Discover",
             "demo": "https://www.figma.com/proto/mXRDv1Scb8THEIzC9XNZbj/AVZ_ProjectKeywi_app?page-id=3102%3A60&type=design&node-id=3163-2472&viewport=607%2C382%2C0.18&t=bbRK2fOt9HVWTbxQ-1&scaling=scale-down&starting-point-node-id=3163%3A2472&content-scaling=fixed",
             "overview": "Overview content goes here...",
-                "dropdowns": [
+            "dropdowns": [
                 {
                     "title": "Voices of Music Lovers",
                     "image": "/optimized/project/keywi/keywi-main.webp",
@@ -86,11 +96,13 @@
                     "image": "/optimized/project/keywi/keywi-shots.webp",
                     "text": "<p>The final product incorporates features that make music discovery fun and social. Key functionalities include: real-time playlist sharing with friends, genre-based music explorations, and personalized suggestions based on listening behavior. The app also encourages collaboration by enabling users to contribute to shared playlists, making discovering new music feel like a team effort.</p>"
                 }
-                ],
+            ],
             "text": "Key features of Keywi revolve around enhancing the social experience of music discovery. The interface encourages users to explore genres, share recommendations, and collaborate on playlists—all while receiving personalized suggestions based on listening habits. The goal was to create an app that feels natural to interact with, like chatting with friends about the latest track or artist they’ve discovered.",
             "flow": "/optimized/project/keywi/keywi-feature.webp",
             "conclusion": "This project was a celebration of my love for music and the communities that form around it. It taught me the importance of building not just for the individual user, but for those moments of social interaction that make discovering new tracks exciting. I also learned how personalization can be seamlessly woven into a social experience to enhance user engagement. Through this project, I realized that great design doesn’t just meet the needs of a user—it amplifies their passions and connects them with others who share the same love for discovery.",
-            "shot": "/optimized/project/keywi/keywi-shot.webp"
+            "shot": "/optimized/project/keywi/keywi-shot.webp",
+            "card": "/optimized/project/keywi/keywi-img.webp",
+            "cardAlt": "Keywi music app on a phone"
         },
         {
             "category": "Branding",
@@ -98,14 +110,17 @@
             "title": "Madam Do",
             "subtitle": "Bánh Mì To Go",
             "type": "Branding",
-            "logo": "/optimized/project/madamdo/madamdo-logo.webp",    
+            "logo": "/optimized/project/madamdo/madamdo-logo.webp",
             "img": "/optimized/project/madamdo/madamdo-logo.webp",
             "cover": "/optimized/project/madamdo/madamdo-img.webp",
             "img2": "/optimized/project/madamdo/madamdo-img2.webp",
             "main": "/optimized/project/madamdo/madamdo-img.webp",
             "design": "/optimized/project/madamdo/madamdo-design.webp",
             "desc": "Madam Do is a modern street food brand rooted in the vibrant flavors of Vietnam. The vision was to bring the energy of Saigon's food culture to Germany—wrapped in the warmth of fresh bánh mì and a brand identity that feels both nostalgic and bold. This self-initiated branding concept explores how tradition and modernity can meet at the table.",
-            "skills": ["Branding","Illustration"],
+            "skills": [
+                "Branding",
+                "Illustration"
+            ],
             "isFeatured": true,
             "month": "02",
             "year": "2021",
@@ -115,7 +130,9 @@
             "flow": "/optimized/project/madamdo/madamdo-feature.webp",
             "conclusion": "Designing Madam Do was an exploration in cultural storytelling through visuals. I wanted every element—from color to typography—to reflect the spirit of Vietnamese cuisine: honest, flavorful, and full of life. This project taught me how branding can serve as a bridge between cultures and how design systems must adapt to evoke emotion while staying flexible for real-world applications.",
             "shot": "/optimized/project/madamdo/kmadam-do-shot.webp",
-            "demo": "www."
+            "demo": "www.",
+            "card": "/optimized/project/madamdo/madamdo-img.webp",
+            "cardAlt": "Madam Do bánh mì packaging and brand"
         },
         {
             "category": "Branding",
@@ -130,7 +147,10 @@
             "cover": "/optimized/project/pke/pke-img.webp",
             "design": "/optimized/project/pke/pke-design.webp",
             "desc": "Philip Kehela is a digital commerce consultant who wanted to strengthen his online presence with a cohesive and modern personal brand. The project focused on creating a digital identity that conveys his expertise in the field of e-commerce, while ensuring a sleek and functional design for his website.",
-            "skills": ["Web Development", "Branding"],
+            "skills": [
+                "Web Development",
+                "Branding"
+            ],
             "isFeatured": false,
             "isLatest": false,
             "month": "06",
@@ -142,7 +162,9 @@
             "flow": "/optimized/project/pke/pke-feature.webp",
             "conclusion": "In conclusion, this project successfully established a modern digital identity for Philip Kehela, enhancing his online presence as a digital commerce consultant. By designing a sleek, user-friendly website with Elementor, we translated his expertise into a visually appealing platform. The careful selection of logos, fonts, and layout effectively communicated his approach to digital commerce. This revitalized presence positions Philip for continued growth and engagement within the e-commerce landscape.",
             "shot": "/optimized/project/pke/pke-feature.webp",
-            "demo": "https://philipkehela.de/"
+            "demo": "https://philipkehela.de/",
+            "card": "/optimized/project/pke/pke-img.webp",
+            "cardAlt": "Philip Kehela brand identity"
         },
         {
             "category": "Branding",
@@ -151,13 +173,16 @@
             "subtitle": "Hay,soSpicyHotoil",
             "type": "Branding",
             "logo": "/optimized/project/hssho/hssho-logo.webp",
-             "img": "/optimized/project/hssho/hssho-logo.webp",
+            "img": "/optimized/project/hssho/hssho-logo.webp",
             "img2": "/optimized/project/hssho/hssho-img2.jpg",
             "main": "/optimized/project/hssho/hssho-img2.webp",
             "cover": "/optimized/project/hssho/hssho-cover.webp",
             "design": "/optimized/project/hssho/hssho-design.webp",
             "desc": "HsSHo is a concept brand born from the slow burn of homemade chili oil and transformed into a visual language of heat, mystique, and attitude. What started in the kitchen now lives in bold graphics and wearable design — led by a signature T-shirt collection that channels fire into form. It’s a brand that lingers — sharp, seductive, and unapologetically bold.",
-            "skills": ["Branding", "Illustration"],
+            "skills": [
+                "Branding",
+                "Illustration"
+            ],
             "isFeatured": true,
             "isLatest": false,
             "month": "05",
@@ -169,9 +194,11 @@
             "flow": "/optimized/project/hssho/hssho-label.webp",
             "conclusion": "This project allowed me to fully integrate illustration, branding, and packaging into a cohesive digital experience — blending bold visual storytelling with strategic design thinking. From concept to execution, Hay,SoSpicyHotOil reflects my ability to craft emotionally resonant, visually striking work rooted in narrative.",
             "shot": "/optimized/project/hssho/hssho-label.webp",
-            "demo": "https://www.behance.net/gallery/227050435/HaysoSpiceHotoil"
+            "demo": "https://www.behance.net/gallery/227050435/HaysoSpiceHotoil",
+            "card": "/optimized/project/hssho/hssho-cover.webp",
+            "cardAlt": "HsSHo chili oil jar and label"
         },
-                {
+        {
             "category": "Amazon",
             "id": 8,
             "title": "onua",
@@ -182,8 +209,12 @@
             "main": "/optimized/project/onua/onua-cover.webp",
             "logo": "/optimized/project/onua/onua-logo.webp",
             "cover": "/optimized/project/onua/onua-cover-2.webp",
-             "desc": "Onua is a startup that creates high-performance outdoor jackets for women, combining style, durability, and sustainability. Designed for adventurers who value both functionality and fashion, onua empowers women to explore the outdoors with confidence.",
-            "skills": ["UX/UI", "Amazon", "A+ Content"],
+            "desc": "Onua is a startup that creates high-performance outdoor jackets for women, combining style, durability, and sustainability. Designed for adventurers who value both functionality and fashion, onua empowers women to explore the outdoors with confidence.",
+            "skills": [
+                "UX/UI",
+                "Amazon",
+                "A+ Content"
+            ],
             "isFeatured": true,
             "isLatest": false,
             "month": "02",
@@ -202,29 +233,37 @@
                     "image": "/optimized/project/onua/onua-shots.webp",
                     "text": "<p>I applied the core design concept used for onua's outdoor jacket across multiple products, ensuring brand consistency and a cohesive visual identity. By reusing the same design principles—such as clear, impactful visuals and a focus on product benefits—I created a seamless user experience across the range, making sure each product stood out while maintaining the brand’s premium, outdoor-focused aesthetic.</p>"
                 },
-{
+                {
                     "title": "Turning Features Into Value",
                     "image": "/optimized/project/onua/onua-img.webp",
-            "text": "<p>Key product features—quilted warmth, removable hood, lightweight design, and versatile style—were presented prominently. Lifestyle imagery reinforces quality and usability. The goal was to create an Amazon listing that’s not only visually appealing but also drives shopper confidence and conversions.</p>"
+                    "text": "<p>Key product features—quilted warmth, removable hood, lightweight design, and versatile style—were presented prominently. Lifestyle imagery reinforces quality and usability. The goal was to create an Amazon listing that’s not only visually appealing but also drives shopper confidence and conversions.</p>"
                 }
             ],
             "text": "At the core of this project was creating a premium, intuitive shopping experience. Every design decision—from visuals to copy—was made to enhance clarity, build trust, and highlight the lifestyle appeal of the onua jacket.",
             "flow": "/optimized/project/flightapp/flight-app-feature.webp",
-             "conclusion": "This client project demonstrated the power of thoughtful e-commerce design. By understanding the shopper, crafting clear, persuasive content, and presenting products with premium visuals, we elevated onua’s Amazon presence and improved user engagement and conversion.",
-            "shot": "/optimized/project/flightapp/flight-app-shot.webp"
+            "conclusion": "This client project demonstrated the power of thoughtful e-commerce design. By understanding the shopper, crafting clear, persuasive content, and presenting products with premium visuals, we elevated onua’s Amazon presence and improved user engagement and conversion.",
+            "shot": "/optimized/project/flightapp/flight-app-shot.webp",
+            "card": "/optimized/project/onua/onua-cover.webp",
+            "cardAlt": "onua jacket Amazon product page"
         },
-                        {
+        {
             "category": "E-Commerce",
             "id": 9,
-            "title": "NaturGut",
+            "title": "NATURGUT",
             "subtitle": "Product from Nature",
-             "shortDesc": "A project focused on enhancing Naturgut's e-commerce presence by designing cohesive, story-driven product listings across Amazon and Shopify, emphasizing sustainability, premium quality, and brand consistency.",
+            "shortDesc": "How I redesigned NATURGUT's Amazon and Shopify product pages around each product's story: one brand, wherever customers shop. A UX and e-commerce case study.",
             "type": "Case Study",
             "img": "/optimized/project/naturgut/naturgut-feature.webp",
             "main": "/optimized/project/naturgut/naturgut-cover.webp",
             "cover": "/optimized/project/naturgut/naturgut-cover.webp",
-             "desc": "Naturgut is an e-commerce platform offering premium natural products sourced from the Black Forest, focusing on sustainability and eco-friendly living. Their mission is to provide customers with high-quality, organic goods that promote a healthy, environmentally conscious lifestyle.",
-            "skills": ["UX/UI", "Amazon", "A+ Content", "E-Commerce Design"  , "Shopify"],
+            "desc": "NATURGUT makes natural products from the Black Forest. The products were good, but their story got lost on the way to the shelf: Amazon and Shopify told it differently, and customers had to dig to see why these products were worth it. My job was to bring that story to the front.",
+            "skills": [
+                "UX/UI",
+                "Amazon",
+                "A+ Content",
+                "E-Commerce Design",
+                "Shopify"
+            ],
             "isFeatured": false,
             "isLatest": false,
             "month": "12",
@@ -232,139 +271,154 @@
             "tag": "e-commerce",
             "demo": "https://www.amazon.de/-/en/Citrus-Zauber-Room-Spray-Laundry-Fragrance/dp/B0036DJ1A8/ref=sr_1_9?crid=1BN1LOVRVHCPS&dib=eyJ2IjoiMSJ9.GRsQFS3hivh4L3xGJrqRviPkizOvMscUXuIubjKOxFr5mdCPKBr45ZQe-2dSuf6v2HUr-ROZKPFykCX5dTVxB5OB8Y1UvaJABol0TwsX6xJrIM6Dy_Dspelc98bFkuISONDOf3hqBBX9Ef6oLe_HeaLVY4Tmrmn6VhTfPa4fnCMHpyiHsXsnfDOn8rvjfNBt_GV38gNcUNROrHv31SzH3RETMoJkZKhpUBF4EvyD9vxb_w7MC_yqeB0dqublKzHYXx-_VsEUu487KxBjKTEaNKgZ9iNpAewjbCVgZvcqohg.PNQyMq9h4zKqcpRtRP-pYbze2lilPLwvs_YtH9nhq0E&dib_tag=se&keywords=naturgut&qid=1755623077&sprefix=naturgut%2Caps%2C156&sr=8-9",
             "overview": "Overview content goes here...",
-                "dropdowns": [
-                    {
-                        "title": "Extracting the Essence of Each Product",
-                        "image": "/optimized/project/naturgut/naturgut-product.webp",
-                        "text": "<p>Every Naturgut product carries a story—its origin, its benefits, its eco-conscious promise. I focused on distilling this essence into product visuals and copy that educate, inspire, and build trust. By highlighting organic sourcing, natural benefits, and eco-friendly packaging, I crafted an experience that communicates both quality and sustainability.</p>"
-                    },
-                    {
-                        "title": "Creating Cohesive A+ Premium Content",
-                        "image": "/optimized/project/naturgut/naturgut-feature.webp",
-                        "text": "<p>For Amazon, I designed A+ premium content that combined rich imagery, strong headlines, and detailed product information. Each layout reinforced Naturgut’s values, highlighted key benefits, and used storytelling to connect with the customer. The result: enhanced trust, engagement, and conversion potential.</p>"
-                    },
-                    {
-                        "title": "Campaign-Driven Website Adjustments",
-                        "image": "/optimized/project/naturgut/naturgut-website.webp",
-                        "text": "<p>I developed seasonal campaign-specific landing pages, such as for holiday promotions, directly within the Shopify environment. This involved coding custom sections, optimizing mobile performance, and adapting layouts to match marketing goals. Pages were created using Shopify's Liquid templating, HTML/CSS, and JavaScript, ensuring reusability and clean structure.</p>"
-                    },
-                    {
-                        "title": "A Balance of Quality and Trust",
-                        "image": "/optimized/project/naturgut/naturgut-img.webp",
-                        "text": "<p>Key product attributes—organic sourcing, natural benefits, eco-friendly packaging—were presented clearly with visually appealing graphics and concise, educational copy. Strong headlines and 'Made in Germany' messaging reinforced quality and reliability. By connecting features to real-world value, each listing inspires confidence and aligns with the customer’s commitment to sustainable living.</p>"
-                    }
-                ],
-            "text": "At the heart of this project was the desire to create Amazon listings that tell a story. By emphasizing sustainability, premium quality, and product benefits, I transformed Naturgut’s product pages into an engaging, trustworthy, and visually cohesive shopping experience. A key focus was aligning the brand’s visual identity and messaging across both Shopify and Amazon, ensuring customers encounter a consistent and recognizable Naturgut experience no matter where they shop.",
+            "dropdowns": [
+                {
+                    "title": "Peel the layers: what each product stands for",
+                    "image": "/optimized/project/naturgut/naturgut-product.webp",
+                    "text": "<p>Every NATURGUT product has a story: where it comes from, what it does, and how it's packed. I started by pulling those layers apart for each product, and asked one question: what does a customer need to know before they trust it? The answers became the base for every image and line of copy.</p>"
+                },
+                {
+                    "title": "Find the heart: A+ content that tells the story",
+                    "image": "/optimized/project/naturgut/naturgut-feature.webp",
+                    "text": "<p>On Amazon, I designed A+ premium content that tells that story in a few seconds: big images, short headlines and clear product facts. Each layout answers the questions customers have, in the order they have them, and shows the brand's values without long explanations.</p>"
+                },
+                {
+                    "title": "Build it: campaign pages in Shopify",
+                    "image": "/optimized/project/naturgut/naturgut-website.webp",
+                    "text": "<p>For seasonal campaigns, like the holidays, I built landing pages directly in Shopify. I coded custom sections in Liquid, HTML, CSS and JavaScript, made them fast on phones, and kept them reusable, so the next campaign starts from a solid base instead of a blank page.</p>"
+                },
+                {
+                    "title": "Serve it: one brand, wherever people shop",
+                    "image": "/optimized/project/naturgut/naturgut-img.webp",
+                    "text": "<p>Natural sourcing, what each product does for you, recyclable packaging and \"Made in Germany\" now show up the same way on Amazon and in the shop. Short, clear copy and simple graphics do the explaining, so customers recognise NATURGUT and understand it, wherever they find it.</p>"
+                }
+            ],
+            "text": "I redesigned NATURGUT's Amazon and Shopify product pages around each product's story, so customers meet one clear, recognisable brand wherever they shop.",
             "flow": "/optimized/project/naturgut/naturgut-feature.webp",
-            "conclusion": "Designing Naturgut’s A+ content highlighted the importance of empathy, storytelling, and clarity in e-commerce. By focusing on sustainability, premium quality, and brand alignment, I helped Naturgut communicate its values effectively, maintain visual consistency across Shopify and Amazon, and deliver a high-converting, user-friendly shopping experience that builds trust and reinforces the brand’s identity.",
-            "shot": "/optimized/project/naturgut/naturgut-shot.webp"
+            "conclusion": "Good e-commerce copy isn't about saying more. It's about saying the right thing at the right moment. Once I knew what each product really stood for, the layouts almost designed themselves, and keeping Amazon and Shopify in one voice made the brand easier to trust.",
+            "shot": "/optimized/project/naturgut/naturgut-shot.webp",
+            "card": "/optimized/project/naturgut/naturgut-cover.webp",
+            "cardAlt": "NATURGUT Amazon A+ page on a phone"
         },
-      {
+        {
             "category": "App",
             "id": 10,
             "title": "WDR Radio App",
             "subtitle": "Tune in for everyone",
-            "shortDesc": "A project focused on enhancing WDR's radio app by designing a user-friendly interface and improving accessibility features.",
+            "shortDesc": "How I helped turn WDR's separate radio apps into one accessible, mobile-first app that everyone can use. A UX/UI and accessibility case study.",
             "type": "Case Study",
             "img": "/optimized/project/wdr/wdr-feature.webp",
             "main": "/optimized/project/wdr/wdr-img.webp",
             "logo": "/optimized/project/wdr/wdr-logo.webp",
             "cover": "/optimized/project/wdr/wdr-cover.webp",
-             "desc": "The WDR Radio App underwent a comprehensive modernization over a year to ensure intuitive navigation, an exploratory design, and full accessibility. The goal was to create a contemporary, user-centric platform that optimally showcases radio and media content.",
-            "skills": ["UX/UI", "Accessibility"],
+            "desc": "WDR runs several radio stations, and each had grown its own app. For listeners, that meant different menus, different patterns and a lot to relearn. Over a year, the apps were modernised into one platform: easy to explore, built for phones, and accessible to everyone.",
+            "skills": [
+                "UX/UI",
+                "Accessibility"
+            ],
             "isFeatured": true,
             "isLatest": true,
             "month": "12",
             "year": "2024",
             "tag": "e-commerce",
             "demo": "https://apps.apple.com/us/app/1live-radio-musik-podcasts/id931875846",
-            "overview": "From research to prototyping, the project focused on understanding diverse users and creating a platform that feels intuitive, engaging, and inclusive. Design decisions prioritized clarity, accessibility, and a consistent experience across all WDR radio stations.",
-                "dropdowns": [
-                    {
-                        "title": "Listening to Users",
-                        "image": "/optimized/project/wdr/wdr-research.webp",
-                        "text": "<p>The journey began with exploring how users engage with multiple WDR apps, analyzing age demographics and mobile listening patterns. Insights inspired a design that adapts to diverse needs, ensuring everyone can discover and enjoy content effortlessly.</p>"
-                    },
-                    {
-                        "title": "Crafting a Unified Experience",
-                        "image": "/optimized/project/wdr/wdr-design.webp",
-                        "text": "<p>We reimagined WDR’s apps as a single, cohesive platform. By aligning interface patterns and navigation, listeners can move seamlessly between stations and content. The design feels familiar yet modern, guiding users intuitively through the listening journey.</p>"
-                    },
-                    {
-                        "title": "Designing for Everyone",
-                        "image": "/optimized/project/wdr/wdr-accesibility.webp",
-                        "text": "<p>Accessibility was embedded into every design decision. Features were built to comply with accessibility standards, ensuring that users of all abilities could enjoy a rich and inclusive listening experience without barriers.</p>"
-                    },
-                    {
-                        "title": "A Mobile-First Approach",
-                        "image": "/optimized/project/wdr/wdr-mobile.webp",
-                        "text": "<p>Optimizing for mobile devices was key. We designed intuitive touch interactions, exploratory navigation, and adaptive layouts, allowing users to easily discover stations, live content, and personalized recommendations wherever they are.</p>"
-                    },
-                    {
-                        "title": "A Listening Experience that Connects",
-                        "image": "/optimized/project/wdr/wdr-feature.webp",
-                        "text": "<p>The final product blends usability, engagement, and inclusivity. Listeners now enjoy a consistent, approachable, and modern interface. The redesign encourages exploration, fosters loyalty, and ensures WDR’s radio content reaches a broad audience effectively.</p>"
-                    }
-                ],
-                "text": "At the heart of the redesign was a commitment to simplicity, inclusivity, and seamless discovery. By understanding listener behavior and aligning design with accessibility and mobile best practices, the WDR Radio Apps became a unified, user-friendly platform that feels responsive, approachable, and modern.",
-                "flow": "/optimized/project/wdr/wdr-feature.webp",
-                "conclusion": "This project demonstrated the power of thoughtful design in transforming a fragmented ecosystem into a coherent experience. By crafting a unified, mobile-optimized, and accessible app, WDR listeners now enjoy intuitive navigation, engaging features, and consistent usability across all stations, fostering connection and trust.",
-                "shot": "/optimized/project/wdr/wdr-shot.webp"
-     },
-{
-  "title": "Partner Tech",
-  "subtitle": "POS & Self-Checkout Modernization",
-  "shortDesc": "A project focused on modernizing Partner Tech Europe’s digital presence using React and Builder.io to deliver a seamless, flexible B2B product showcase.",
-  "type": "Case Study",
-  "img": "/optimized/project/partner-tech/partner-tech-catalog.png",
-  "main": "/optimized/project/partner-tech/partner-tech-img.webp",
-  "logo": "/optimized/project/partner-tech/icon.png",
-  "cover": "/optimized/project/partner-tech/partner-tech-cover.webp",
-  "desc": "Partner Tech Europe underwent a frontend transformation to unify its multi-category hardware catalog, including POS systems, self-checkout kiosks, and peripherals. The goal was to build a performant, modular web application that balances developer control with marketing agility.",
-  "skills": ["Fullstack Development", "React", "E-Commerce"],
-  "isFeatured": true,
-  "isLatest": true,
-  "month": "08",
-  "year": "2026",
-  "tag": "web development",
-  "demo": "https://partner-tech.eu",
-  "overview": "From visual content modeling to custom React component development, the project focused on empowering content creators while maintaining enterprise-grade performance. Design and architectural decisions prioritized visual flexibility, fast page loads, and structured product presentation across European markets.",
-  "dropdowns": [
-    {
-      "title": "Visual Editing with Builder.io",
-      "image": "/optimized/project/partner-tech/partner-tech-cms.webp",
-      "text": "<p>We integrated Builder.io as a headless CMS, bridging the gap between design systems and content creation. Marketing teams can now build and deploy custom landing pages visually without requiring continuous developer intervention.</p>"
-    },
-    {
-      "title": "Modular React Component Library",
-      "image": "/optimized/project/partner-tech/partner-tech-components.webp",
-      "text": "<p>We engineered a suite of custom React components registered directly within Builder.io. From dynamic product cards to feature grids, these reusable building blocks maintain strict brand consistency while offering full layout flexibility.</p>"
-    },
-    {
-      "title": "Enterprise Multi-Language Localization",
-      "image": "/optimized/project/partner-tech/partner-tech-localization.webp",
-      "text": "<p>To serve Partner Tech's diverse European audience, we integrated advanced localization pipelines using Lokalise and Crowdin. This allowed seamless synchronization between design copy, developer code, and professional translation workflows across multiple languages.</p>"
-    },
-    {
-      "title": "Streamlined Hardware Catalog",
-      "image": "/optimized/project/partner-tech/partner-tech-catalog.webp",
-      "text": "<p>Enterprise buyers need clear specs and quick access to POS solutions. We structured complex product categories—ranging from self-checkout kiosks to mobile terminals—into clean, scannable layouts that simplify B2B decision-making.</p>"
-    },
-    {
-      "title": "Performance & B2B Optimization",
-      "image": "/optimized/project/partner-tech/partner-tech-scene-2.json",
-      "text": "<p>Speed and responsiveness were essential for enterprise traffic. By optimizing asset delivery, server-side rendering strategies, and component re-renders, we achieved fast page loads and smooth navigation across modern devices.</p>"
-    },
-    {
-      "title": "A Future-Ready Enterprise Platform",
-      "image": "/optimized/project/partner-tech/partner-tech-scene.json",
-      "text": "<p>The redesigned digital platform delivers a cohesive, modern web experience for Partner Tech Europe. It successfully showcases their cutting-edge hardware innovations while drastically accelerating internal content publishing workflows.</p>"
-    }
-  ],
-  "text": "At the core of the project was a balance between performance, maintainability, and visual freedom. By combining React with Builder.io, the platform provides a modern, fast, and adaptable B2B showcase that easily scales alongside Partner Tech's growing product ecosystem.",
-  "flow": "/optimized/project/partner-tech/partner-tech-feature.webp",
-  "conclusion": "This project demonstrated the power of a modern headless stack in bridging marketing agility and software performance. By decoupling content management with Builder.io while maintaining custom React engineering, Partner Tech Europe now benefits from faster publishing workflows, modular product display, and an elevated digital brand presence.",
-  "shot": "/optimized/project/partner-tech/partner-tech-catalog.png"
-}
+            "overview": "From research to prototypes, I designed for very different listeners, with clarity, accessibility and one consistent experience across every WDR station.",
+            "dropdowns": [
+                {
+                    "title": "Peel the layers: how people really listen",
+                    "image": "/optimized/project/wdr/wdr-research.webp",
+                    "text": "<p>I started with the listeners. How do they move between WDR apps? Which ages use which station? When and where do they listen on their phones? The answers showed how different their needs were, and that the design had to work for all of them.</p>"
+                },
+                {
+                    "title": "Find the heart: one app instead of many",
+                    "image": "/optimized/project/wdr/wdr-design.webp",
+                    "text": "<p>The heart of the project was simple: listeners shouldn't have to relearn the app every time they switch stations. I aligned the screens, patterns and navigation, so moving from one station to the next feels familiar, while the app still looks fresh and modern.</p>"
+                },
+                {
+                    "title": "Designed for everyone",
+                    "image": "/optimized/project/wdr/wdr-accesibility.webp",
+                    "text": "<p>Accessibility wasn't a check at the end. It shaped every decision, from contrast and text size to how screen readers move through the app. The result follows accessibility standards, so listeners of all abilities can find and enjoy their content.</p>"
+                },
+                {
+                    "title": "Built for the phone in your pocket",
+                    "image": "/optimized/project/wdr/wdr-mobile.webp",
+                    "text": "<p>Most listening happens on the go, so I designed for phones first: easy touch targets, navigation that invites exploring, and layouts that adapt to any screen. Stations, live radio and recommendations are always a tap or two away.</p>"
+                },
+                {
+                    "title": "Serve it: an app that brings listeners together",
+                    "image": "/optimized/project/wdr/wdr-feature.webp",
+                    "text": "<p>The new app feels consistent, friendly and modern across every station. It invites listeners to explore beyond their favourite station and helps WDR's content reach a wide audience.</p>"
+                }
+            ],
+            "text": "I helped turn WDR's separate radio apps into one simple, accessible, mobile-first platform, built around how people really listen.",
+            "flow": "/optimized/project/wdr/wdr-feature.webp",
+            "conclusion": "This project showed me how much calm a shared design system brings. When every station speaks the same design language, listeners stop thinking about the app and start enjoying the radio. And designing for accessibility from day one made the app better for everyone, not just for some.",
+            "shot": "/optimized/project/wdr/wdr-shot.webp",
+            "card": "/optimized/project/wdr/wdr-cover.webp",
+            "cardAlt": "WDR radio app on a phone"
+        },
+        {
+            "title": "Partner Tech",
+            "subtitle": "POS & Self-Checkout Modernization",
+            "shortDesc": "How I built Partner Tech Europe's B2B product platform in React and Builder.io: fast pages for buyers, and visual editing for the marketing team.",
+            "type": "Case Study",
+            "img": "/optimized/project/partner-tech/partner-tech-catalog.png",
+            "main": "/optimized/project/partner-tech/partner-tech-img.webp",
+            "logo": "/optimized/project/partner-tech/icon.png",
+            "cover": "/optimized/project/partner-tech/partner-tech-cover.webp",
+            "desc": "Partner Tech Europe sells POS systems, self-checkout kiosks and peripherals across Europe. Their catalogue was big and complex, and every new landing page needed a developer. The goal: a fast, modular web platform that business buyers can scan easily and the marketing team can update on its own.",
+            "skills": [
+                "Fullstack Development",
+                "React",
+                "E-Commerce"
+            ],
+            "isFeatured": true,
+            "isLatest": true,
+            "month": "08",
+            "year": "2026",
+            "tag": "web development",
+            "demo": "https://partner-tech.eu",
+            "overview": "From content models to custom React components, the project gave content creators freedom while keeping pages fast and product information structured across European markets.",
+            "dropdowns": [
+                {
+                    "title": "Peel the layers: who needs what",
+                    "image": "/optimized/project/partner-tech/partner-tech-catalog.webp",
+                    "text": "<p>Two groups use this platform. Business buyers need clear specs and a quick way to compare POS solutions. The marketing team needs to publish pages without waiting for a developer. I organised the catalogue, from self-checkout kiosks to mobile terminals, into clean layouts buyers can scan in seconds.</p>"
+                },
+                {
+                    "title": "Find the heart: visual editing with Builder.io",
+                    "image": "/optimized/project/partner-tech/partner-tech-cms.webp",
+                    "text": "<p>The heart of the solution was Builder.io as a headless CMS. It connects the design system with content creation, so the marketing team can build and publish landing pages visually, without asking a developer every time.</p>"
+                },
+                {
+                    "title": "Build it: a library of React components",
+                    "image": "/optimized/project/partner-tech/partner-tech-components.webp",
+                    "text": "<p>I built custom React components and registered them in Builder.io: product cards, feature grids and more. They're the building blocks marketing works with, flexible in layout but always on brand.</p>"
+                },
+                {
+                    "title": "Speaking every market's language",
+                    "image": "/optimized/project/partner-tech/partner-tech-localization.webp",
+                    "text": "<p>Partner Tech sells across Europe, so the platform had to speak many languages. Lokalise and Crowdin keep design copy, code and professional translations in sync, so a new page can launch in every market without copy-paste work.</p>"
+                },
+                {
+                    "title": "Fast for every buyer",
+                    "image": "/optimized/project/partner-tech/partner-tech-scene-2.json",
+                    "text": "<p>Business buyers don't wait for slow pages. Optimised assets, server-side rendering and fewer re-renders keep pages quick to load and smooth to use on any modern device.</p>"
+                },
+                {
+                    "title": "Serve it: a platform that grows with the catalogue",
+                    "image": "/optimized/project/partner-tech/partner-tech-scene.json",
+                    "text": "<p>Partner Tech Europe now has a modern, consistent platform that shows its hardware clearly, and a marketing team that publishes much faster than before.</p>"
+                }
+            ],
+            "text": "I combined React and Builder.io into a fast, flexible B2B platform that grows with Partner Tech's product range.",
+            "flow": "/optimized/project/partner-tech/partner-tech-feature.webp",
+            "conclusion": "This project taught me that the best developer tools are sometimes the ones that let others work without you. A headless CMS plus well-built React components gave marketing freedom and kept the code fast and clean, and both sides got what they needed.",
+            "shot": "/optimized/project/partner-tech/partner-tech-catalog.png",
+            "card": "/optimized/project/partner-tech/partner-tech-cover.webp",
+            "cardAlt": "Partner Tech self-checkout kiosk",
+            "category": "Web Development",
+            "id": 11
+        }
     ]
 }

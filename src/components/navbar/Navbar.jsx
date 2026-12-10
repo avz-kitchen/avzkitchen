@@ -1,279 +1,162 @@
-import { useState, useEffect, useMemo, useCallback, Suspense, lazy } from "react";
-import { motion } from "framer-motion";
-import { NavLink, useLocation, useNavigate } from "react-router-dom";
-import "./navbar.scss";
+import { useEffect, useRef, useState } from "react";
+import PropTypes from "prop-types";
+import { Link, useLocation } from "react-router-dom";
+import ArtichokeMark from "../brand/ArtichokeMark";
+import MenuIcon from "./MenuIcon";
+import { CV_PATH, EMAIL, LINKEDIN_URL } from "../../data/site";
+import { useActiveSection } from "../../hooks/useActiveSection";
+import { getLocalizedPath } from "../../i18n/content";
+import { getCopy } from "../../i18n/kitchen";
+import "./navbar.css";
 
-import { Link } from "react-router-dom";
-import data from "../../data/data.json";
-import { getUiText, getLocalizedPath } from "../../i18n/content";
-
-const CircularGallery = lazy(() => import("../others/CircularGallery"));
-
-const navTabs = [
-  { id: "/", labelKey: "home" },
-  { id: "/portfolio", labelKey: "portfolio" },
-  { id: "/bio", labelKey: "bio" },
-  { id: "/services", labelKey: "services" },
-  { id: "/contact", labelKey: "contact" },
-];
-
-const subheaderNavTabs = [
-  { id: "/portfolio", labelKey: "portfolio" },
-  { id: "/services", labelKey: "services" },
-  { id: "/bio", labelKey: "bio" },
-  { id: "/contact", labelKey: "contact" },
-];
-
+/*
+ * A simple sticky header, always the same: logo, four links, one button.
+ * No animation (AV's rule). On phones the links fold into the artichoke
+ * "Menu" button, which opens a plum panel ("after dark", AV's pick).
+ */
 const Navbar = ({ locale = "en" }) => {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
-  const location = useLocation();
-  const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState(location.pathname.replace(/^\/de/, "") || "/");
+  const t = getCopy(locale).nav;
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef(null);
 
-  const handleLanguageToggle = () => {
-    const targetLocale = locale === "de" ? "en" : "de";
-    const nextPath = getLocalizedPath(location.pathname, targetLocale);
-    navigate(nextPath);
-    setMenuOpen(false);
-    document.body.classList.remove("menu-open");
-  };
+  const home = getLocalizedPath("/", locale);
+  const plainPath = pathname.replace(/^\/de/, "") || "/";
+  const onHome = plainPath === "/";
+  const activeSection = useActiveSection(onHome ? ["how-i-cook", "work", "test-kitchen"] : []);
 
-  // Get featured projects for gallery
-  const featuredProjects = useMemo(() => {
-    return data.portfolio.filter(project => project.isFeatured).map(project => ({
-      text: project.title,
-      image: project.main || project.img,
-      link: `/portfolio/${project.title.replace(/\s+/g, "-").toLowerCase()}`
-    }));
-  }, []);
+  const links = [
+    { key: "how", label: t.how, to: `${home}#how-i-cook`, current: onHome && activeSection === "how-i-cook" },
+    {
+      key: "dishes",
+      label: t.dishes,
+      to: getLocalizedPath("/work", locale),
+      current: plainPath.startsWith("/work") || (onHome && activeSection === "work"),
+    },
+    {
+      key: "testKitchen",
+      label: t.testKitchen,
+      to: getLocalizedPath("/test-kitchen", locale),
+      current: plainPath.startsWith("/test-kitchen") || (onHome && activeSection === "test-kitchen"),
+    },
+    {
+      key: "services",
+      label: t.services,
+      to: getLocalizedPath("/services", locale),
+      current: plainPath.startsWith("/services"),
+    },
+    {
+      key: "about",
+      label: t.about,
+      to: getLocalizedPath("/about", locale),
+      current: plainPath.startsWith("/about"),
+    },
+  ];
 
-  const handleProjectClick = useCallback((link) => {
-    navigate(link);
-    setMenuOpen(false);
-    document.body.classList.remove("menu-open");
-  }, [navigate]);
+  const otherLocale = locale === "de" ? "en" : "de";
 
+  /* close the phone menu on navigation and on Escape */
+  useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
-    const normalizedPath = location.pathname.replace(/^\/de/, "") || "/";
-
-    let nextActiveTab = normalizedPath;
-
-    if (normalizedPath.startsWith("/portfolio")) {
-      nextActiveTab = "/portfolio";
-    } else if (normalizedPath.startsWith("/services")) {
-      nextActiveTab = "/services";
-    }
-
-    setActiveTab(nextActiveTab);
-  }, [location.pathname]);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
-      setIsScrolled(scrollTop > 0);
+    if (!open) return undefined;
+    const onKey = (event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
     };
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    document.addEventListener("scroll", handleScroll, { passive: true });
-
+    window.addEventListener("keydown", onKey);
+    /* the page behind the open panel doesn't scroll */
+    document.documentElement.classList.add("k-menu-open");
     return () => {
-      window.removeEventListener("scroll", handleScroll);
-      document.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("keydown", onKey);
+      document.documentElement.classList.remove("k-menu-open");
     };
-  }, []);
+  }, [open]);
 
-  const toggleMenu = () => {
-    const nextOpenState = !menuOpen;
-    setMenuOpen(nextOpenState);
-    document.body.classList.toggle("menu-open", nextOpenState);
-    document.body.style.overflow = nextOpenState ? "hidden" : "auto";
-  };
-
-  const handleLinkClick = () => {
-    setMenuOpen(false);
-    document.body.classList.remove("menu-open");
-    document.body.style.overflow = "auto";
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  };
+  const renderLinks = (onClick) =>
+    links.map((link) => (
+      <Link key={link.key} to={link.to} aria-current={link.current ? "page" : undefined} onClick={onClick}>
+        {link.label}
+      </Link>
+    ));
 
   return (
-    <>
-      <div className={`navbar ${menuOpen ? "menu-open" : ""} ${isScrolled ? "scrolled" : ""}`}>
-        <div className="wrapper">
-          <div className="brand-stack">
-            <Link to={getLocalizedPath("/", locale)}>
-              <motion.span
-                initial={{ opacity: 0, scale: 0.5 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5 }}
-                className="logo"
-              >
-                AVZKITCHEN
-              </motion.span>
-            </Link>
+    <header className={`k-header k-page${open ? " k-header--open k-dark" : ""}`}>
+      <div className="k-wrap k-header__bar">
+        <Link to={home} className="k-header__logo" aria-label={t.home}>
+          <ArtichokeMark className="k-header__mark" stem={false} />
+          <span>
+            avz
+            <br />
+            kitchen
+          </span>
+        </Link>
 
-            <div className="subheader-row">
-              <button
-                type="button"
-                onClick={handleLanguageToggle}
-                className="nav-language-toggle"
-                aria-label="Toggle language"
-              >
-                {getUiText(locale, "nav", "languageToggle")}
-              </button>
+        <nav className="k-header__nav" aria-label={t.main}>
+          {renderLinks()}
+        </nav>
 
-              <nav className="subheader-nav" aria-label="Main navigation">
-                {subheaderNavTabs.map((tab) => (
-                  <NavLink
-                    key={tab.id}
-                    to={getLocalizedPath(tab.id, locale)}
-                    onClick={handleLinkClick}
-                    className="nav-tab"
-                    style={{
-                      WebkitTapHighlightColor: "transparent",
-                    }}
-                  >
-                    {activeTab === tab.id && (
-                      <motion.span
-                        layoutId="bubble"
-                        className="active-indicator"
-                        style={{ borderRadius: 9999 }}
-                        transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                      />
-                    )}
-                    <span className="nav-tab-label">{getUiText(locale, "nav", tab.labelKey)}</span>
-                  </NavLink>
-                ))}
-              </nav>
-
-              <a href="mailto:hello@avzkitchen.com" className="nav-mail">
-                {getUiText(locale, "nav", "email")}
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Backdrop overlay */}
-      {menuOpen && (
-        <motion.div
-          className="nav-backdrop"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={toggleMenu}
-        />
-      )}
-
-      {/* Corner menu toggle */}
-      <div className={`corner-toggle ${menuOpen ? "active" : ""}`} onClick={toggleMenu}>
-        <div className={`line ${menuOpen ? "active" : ""}`}></div>
-        <div className={`line ${menuOpen ? "active" : ""}`}></div>
-        <div className={`line ${menuOpen ? "active" : ""}`}></div>
-      </div>
-
-
-      {/* Corner nav menu */}
-      <nav className={`corner-nav ${menuOpen ? "open" : ""}`} aria-label="Mobile navigation">
-        <div className="corner-nav-inner">
-          {navTabs.map((tab) => (
-            <div key={tab.id}>
-              <NavLink
-                to={getLocalizedPath(tab.id, locale)}
-                onClick={handleLinkClick}
-                className={`nav-tab ${activeTab === tab.id ? "active" : ""}`}
-                style={{
-                  WebkitTapHighlightColor: "transparent",
-                }}
-              >
-                {activeTab === tab.id && (
-                  <motion.span
-                    layoutId="mobile-bubble"
-                    className="active-indicator"
-                    style={{ borderRadius: 4 }}
-                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                  />
-                )}
-                <span className="nav-tab-label">{getUiText(locale, "nav", tab.labelKey)}</span>
-              </NavLink>
-
-              {tab.id === "/portfolio" && featuredProjects.length > 0 && (
-                <div className="corner-nav-gallery">
-                  <Suspense fallback={<div className="corner-nav-gallery-placeholder" />}>
-                    <CircularGallery
-                      items={featuredProjects}
-                      bend={1}
-                      textColor="#ffffff"
-                      borderRadius={0.05}
-                      font="bold 28px"
-                      size={160}
-                      scrollSpeed={2}
-                      scrollEase={0.05}
-                      onItemClick={handleProjectClick}
-                    />
-                  </Suspense>
-                </div>
-              )}
-            </div>
-          ))}
-
-          <button
-            type="button"
-            onClick={handleLanguageToggle}
-            style={{
-              background: "transparent",
-              border: "1px solid rgba(255,255,255,0.3)",
-              color: "#f3efe8",
-              borderRadius: "999px",
-              padding: "0.5rem 0.9rem",
-              fontSize: "0.75rem",
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              cursor: "pointer",
-              width: "3.25rem",
-              minWidth: "3.25rem",
-              display: "inline-flex",
-              justifyContent: "center",
-              alignItems: "center",
-              margin: "0 auto",
-              textAlign: "center",
-            }}
+        <div className="k-header__end">
+          <Link
+            className="k-header__lang"
+            to={getLocalizedPath(pathname, otherLocale)}
+            lang={otherLocale}
+            hrefLang={otherLocale}
+            aria-label={`${t.languageShort}, ${t.language}`}
           >
-            {getUiText(locale, "nav", "languageToggle")}
+            {t.languageShort}
+          </Link>
+          <Link to={`${home}#contact`} className="k-btn k-header__cta">
+            {t.cta} <span aria-hidden="true">→</span>
+          </Link>
+          <button
+            ref={menuButton}
+            type="button"
+            className="k-btn k-header__menu"
+            aria-expanded={open}
+            aria-controls="k-mobile-nav"
+            onClick={() => setOpen((value) => !value)}
+          >
+            <MenuIcon open={open} />
+            {open ? t.close : t.menu}
           </button>
-
-          <div className="social-links">
-            <a
-              href="https://github.com/avz-kitchen"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Github (opens in a new tab)"
-            >
-              Github <span className="external-link-hint" aria-hidden="true">↗</span>
-            </a>
-            <a
-              href="https://www.linkedin.com/in/avz-kitchen/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn (opens in a new tab)"
-            >
-              LinkedIn <span className="external-link-hint" aria-hidden="true">↗</span>
-            </a>
-            <a
-              href="https://www.instagram.com/artichoke.v/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram (opens in a new tab)"
-            >
-              Instagram <span className="external-link-hint" aria-hidden="true">↗</span>
-            </a>
-          </div>
         </div>
-      </nav>
-    </>
+      </div>
+
+      <div id="k-mobile-nav" className="k-mnav" hidden={!open}>
+        <nav className="k-wrap k-mnav__inner" aria-label={t.mobile}>
+          <div className="k-mnav__links">
+            {links.map((link) => (
+              <Link
+                key={link.key}
+                to={link.to}
+                aria-current={link.current ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {link.label.charAt(0).toLowerCase() + link.label.slice(1)}
+              </Link>
+            ))}
+          </div>
+          <Link to={`${home}#contact`} className="k-btn k-mnav__cta" onClick={() => setOpen(false)}>
+            {t.cta} <span aria-hidden="true">→</span>
+          </Link>
+          <p className="k-mnav__foot">
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+            <Link to={getLocalizedPath(CV_PATH, locale)} onClick={() => setOpen(false)}>
+              CV
+            </Link>
+          </p>
+        </nav>
+        <ArtichokeMark className="k-mnav__mark" />
+      </div>
+    </header>
   );
 };
+
+Navbar.propTypes = { locale: PropTypes.oneOf(["en", "de"]) };
 
 export default Navbar;

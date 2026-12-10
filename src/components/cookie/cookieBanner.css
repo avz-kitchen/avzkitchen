@@ -1,0 +1,53 @@
+.k-cookie {
+  position: fixed;
+  left: var(--k-gutter);
+  bottom: var(--k-s4);
+  z-index: 80;
+  width: min(420px, calc(100% - 2 * var(--k-gutter)));
+  padding: var(--k-s4);
+  border-radius: var(--k-radius);
+  box-shadow: 0 20px 60px rgba(30, 19, 32, 0.25);
+  font-size: var(--k-small);
+}
+
+.k-cookie__title {
+  margin: 0 0 var(--k-s2);
+  font-weight: var(--k-regular);
+  font-size: var(--k-h3);
+  letter-spacing: -0.02em;
+}
+
+.k-cookie__text {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.k-cookie__text a {
+  color: var(--k-bg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.k-cookie__acts {
+  display: flex;
+  gap: var(--k-s2);
+  margin-top: var(--k-s4);
+}
+
+.k-cookie__acts .k-btn {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 var(--k-s3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .k-cookie {
+    animation: k-cookie-in 0.6s var(--k-ease) both;
+  }
+  @keyframes k-cookie-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+}

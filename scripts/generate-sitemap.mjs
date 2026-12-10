@@ -1,14 +1,15 @@
 import fs from 'fs';
 import path from 'path';
+import { fileURLToPath } from 'url';
 
 const siteUrl = 'https://avzkitchen.com';
 const routes = [
   '/',
   '/de',
-  '/portfolio',
-  '/de/portfolio',
-  '/bio',
-  '/de/bio',
+  '/work',
+  '/de/work',
+  '/about',
+  '/de/about',
   '/services',
   '/de/services',
   '/services/quick-ux-audit',
@@ -25,15 +26,22 @@ const routes = [
   '/de/services/landing-page-design',
   '/contact',
   '/de/contact',
+  '/test-kitchen',
+  '/de/test-kitchen',
   '/productdesign',
   '/de/productdesign',
   '/resume',
   '/de/resume',
-  '/legal',
-  '/de/legal',
-  '/data',
-  '/de/data'
+  '/impressum',
+  '/de/impressum',
+  '/privacy',
+  '/de/privacy'
 ];
+
+/* one entry per case study */
+const dataPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/data/data.json');
+const projects = JSON.parse(fs.readFileSync(dataPath, 'utf8')).portfolio;
+routes.push(...projects.map((project) => `/work/${project.title.trim().replace(/\s+/g, '-').toLowerCase()}`));
 
 const today = new Date().toISOString().slice(0, 10);
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

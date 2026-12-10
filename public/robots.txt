@@ -1,6 +1,7 @@
 # Allow all search engines to crawl the site, except private folders
 User-agent: *
 Disallow: /admin/
+Disallow: /styleguide
 Disallow: /drafts/
 Disallow: /private/
 Disallow: /tmp/

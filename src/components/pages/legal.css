@@ -1,0 +1,84 @@
+.k-legal {
+  max-width: 860px;
+  padding-bottom: var(--k-s7);
+}
+
+.k-legal__sec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  gap: var(--k-s4);
+  padding-block: var(--k-s5);
+  border-top: 1px solid var(--k-line);
+}
+
+.k-legal__sec h2 {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.k-legal__sec p,
+.k-legal__sec ul {
+  max-width: 62ch;
+  margin: 0 0 var(--k-s3);
+}
+
+.k-legal__sec ul {
+  padding-left: 1.1em;
+}
+
+.k-legal__sec li + li {
+  margin-top: var(--k-s1);
+}
+
+.k-legal__lines {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--k-lead);
+  line-height: 1.4;
+}
+
+.k-legal__updated {
+  margin: var(--k-s5) 0 0;
+  padding-top: var(--k-s4);
+  border-top: 1px solid var(--k-line);
+  font-size: var(--k-small);
+}
+
+/* shared notice box (CV two-click) */
+.k-legal__notice {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--k-s5);
+  border-radius: var(--k-radius);
+  background: var(--k-box);
+  text-align: center;
+}
+
+.k-legal__notice p {
+  margin: 0 0 var(--k-s4);
+}
+
+.k-legal__notice a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.k-cv__frame {
+  width: 100%;
+  height: 80vh;
+  border: 0;
+  border-radius: var(--k-radius);
+  background: #fff;
+}
+
+@media (max-width: 720px) {
+  .k-legal__sec {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--k-s2);
+  }
+}
+
+.k-legal__sec h2 {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}

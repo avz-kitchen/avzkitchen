@@ -1,65 +1,170 @@
+import PropTypes from "prop-types";
 import { Helmet } from "react-helmet";
-import HeroSection from "../heroSection/HeroSection";
-import Dropdown from "../project/Dropdown";
-import TextMedia from "../others/TextMedia";
-import ShotDemo from "../others/ShotDemo";
+import { Link } from "react-router-dom";
+import ContactStrip from "../contactSection/ContactStrip";
 import ProjectJSONLD from "../structuredData/ProjectJSONLD";
+import { getLiveUrl, getNextProject } from "../../data/projects";
+import { getLocalizedPath } from "../../i18n/content";
+import { getCopy, fill } from "../../i18n/kitchen";
+import "./dish.css";
+import PageHero from "../layout/PageHero";
 
-// Utility function to transform project title to URL format
+/* Case study chapters come from data.json: "dropdowns" for UX projects,
+   or the branding fields (text, title2, design) for brand projects. */
+const getChapters = (project) => {
+  if (project.dropdowns?.length) return project.dropdowns;
+  return [
+    project.text && { title: project.title2 || project.subtitle, text: `<p>${project.text}</p>`, image: project.flow },
+    project.design && { title: "the system", text: "", image: project.design },
+  ].filter(Boolean);
+};
 
-const ProjectDetail = ({ project }) => {
-  // Safeguard: Check if dropdowns exist before mapping
-  const dropdowns = project.dropdowns || []; // Default to empty array if undefined
+/*
+ * One dish (case study): giant name, a row of facts, a big hero image,
+ * the story in numbered chapters, what was learned, then the next dish.
+ */
+const ProjectDetail = ({ project, locale = "en" }) => {
+  const t = getCopy(locale).dish;
+  const live = getLiveUrl(project);
+  const next = getNextProject(project.slug);
+  const chapters = getChapters(project);
+  const hero = project.main || project.image;
+  const canonical = `https://avzkitchen.com/portfolio/${project.slug}`;
 
   return (
-    <div className="project-detail-wrapper">
+    <>
       <Helmet>
-        <title>AVZKITCHEN Project | {project.title} – {project.subtitle}</title>
-        <meta name="description" content={project.desc} />
-        <meta name="keywords" content="Branding, Product Design, Code, Portfolio, Angelica, UX, UI, Digital Products , Freelance, Front-End Development , Illustration , Amazon , Shopify" />
-        <ProjectJSONLD project={project} />
-
+        <title>{fill(getCopy(locale).seo.dish, { title: project.title, subtitle: project.subtitle })}</title>
+        <meta name="description" content={project.shortDesc || project.desc?.slice(0, 155)} />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:image" content={`https://avzkitchen.com${project.image}`} />
       </Helmet>
-      <HeroSection
-        title={project.title}
-        img={project.cover}
-        category={project.category}
-        year={project.year}
-        skills={project.skills}
-      />
-      <TextMedia
-        title={project.subtitle}
-        image={project.main}
-        text={project.desc}
-      />
-      {/* <h2 style={{ textAlign: "left" }}>Insights</h2> */}
-      <div className="project-detail ">
-        {dropdowns.length > 0 ? (
-          dropdowns.map((item, index) => (
-            <Dropdown
-              key={index}
-              title={item.title}
-              image={item.image}
-              text={item.text}
-              index={index}
-              isFirst={index === 0}
-              isLast={index === dropdowns.length - 1}
-            />
-          ))
-        ) : (
-          <div>No dropdown content available</div>
-        )}
-      </div>
-      {/* <TextImage image={project.flow} text={project.text} /> */}
-      <ShotDemo
-        title={"Reflection"}
-        image={project.main}
-        text={project.conclusion}
-        demo={project.demo}
-        subtitle={project.subtitle}
-      />
-    </div>
+      <ProjectJSONLD project={project} />
+
+      <PageHero
+        id="dish"
+        back={{ to: getLocalizedPath("/work", locale), label: t.back }}
+        aside={t.caseStudy}
+        eyebrow={project.skills || []}
+        subject={project.title.toLowerCase()}
+        srTitle={`${project.title}: ${project.subtitle}`}
+        note={`“${project.subtitle}”`}
+      >
+
+        <div className="k-dish-facts">
+          <div>
+            <span className="k-lab k-accent">{t.role}</span>
+            <span>{project.type === "Branding" ? "Branding" : project.category}</span>
+          </div>
+          <div>
+            <span className="k-lab k-accent">{t.platforms}</span>
+            <span>{(project.skills || []).slice(0, 3).join(" · ")}</span>
+          </div>
+          <div>
+            <span className="k-lab k-accent">{t.year}</span>
+            <span>{project.year}</span>
+          </div>
+          <div>
+            <span className="k-lab k-accent">{t.live}</span>
+            {live ? (
+              <a className="k-link" href={live} target="_blank" rel="noopener noreferrer">
+                {t.visit} <span aria-hidden="true">↗</span>
+                <span className="k-sr"> (opens in a new tab)</span>
+              </a>
+            ) : project.pdfUrl ? (
+              <a className="k-link" href={project.pdfUrl} target="_blank" rel="noopener noreferrer">
+                {t.brandBook} <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              <span className="k-mute">–</span>
+            )}
+          </div>
+        </div>
+
+        <figure className="k-dish-hero">
+          <img src={hero} alt={project.imageAlt} width="1300" height="1000" fetchPriority="high" decoding="async" />
+        </figure>
+      </PageHero>
+
+      <section className="k-wrap" aria-label={project.subtitle}>
+        <p className="k-dish-big">{project.desc}</p>
+      </section>
+
+      {chapters.length > 0 && (
+        <section className="k-wrap k-dish-steps" aria-label={t.steps}>
+          {chapters.map((chapter, i) => (
+            <article className="k-dish-step" key={chapter.title + i}>
+              <span className="k-dish-step__num">{String(i + 1).padStart(2, "0")}</span>
+              <h2>{chapter.title}</h2>
+              {/* chapter text is our own HTML from data.json */}
+              <div className="k-dish-step__body k-mute" dangerouslySetInnerHTML={{ __html: chapter.text }} />
+              {chapter.image && (
+                <figure className="k-dish-step__img">
+                  <img
+                    src={chapter.image}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    onError={(event) => {
+                      /* a missing image should not leave an empty frame */
+                      event.currentTarget.parentElement.hidden = true;
+                    }}
+                  />
+                </figure>
+              )}
+            </article>
+          ))}
+        </section>
+      )}
+
+      {project.conclusion && (
+        <section className="k-wrap k-dish-result" aria-labelledby="dish-result-h">
+          <h2 className="k-lab k-accent" id="dish-result-h">
+            {t.result}
+          </h2>
+          <p>{project.conclusion}</p>
+        </section>
+      )}
+
+      <section className="k-sec k-dark k-dish-next-wrap" aria-labelledby="dish-next-h">
+        <div className="k-wrap k-dish-next">
+          <div>
+            <h2 className="k-lab k-accent" id="dish-next-h">
+              {t.next}
+            </h2>
+            <Link className="k-dish-next__name" to={getLocalizedPath(`/work/${next.slug}`, locale)}>
+              {next.title.toLowerCase()} <span aria-hidden="true">→</span>
+            </Link>
+            <p className="k-mute">{next.subtitle}</p>
+          </div>
+          <img src={next.image} alt="" width="800" height="1000" loading="lazy" decoding="async" />
+        </div>
+      </section>
+
+      <ContactStrip locale={locale} />
+    </>
   );
+};
+
+ProjectDetail.propTypes = {
+  project: PropTypes.shape({
+    slug: PropTypes.string.isRequired,
+    title: PropTypes.string.isRequired,
+    subtitle: PropTypes.string,
+    shortDesc: PropTypes.string,
+    desc: PropTypes.string,
+    conclusion: PropTypes.string,
+    category: PropTypes.string,
+    type: PropTypes.string,
+    year: PropTypes.string,
+    skills: PropTypes.arrayOf(PropTypes.string),
+    main: PropTypes.string,
+    image: PropTypes.string,
+    imageAlt: PropTypes.string,
+    pdfUrl: PropTypes.string,
+    dropdowns: PropTypes.arrayOf(PropTypes.object),
+  }).isRequired,
+  locale: PropTypes.oneOf(["en", "de"]),
 };
 
 export default ProjectDetail;

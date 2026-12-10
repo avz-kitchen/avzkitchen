@@ -1,0 +1,126 @@
+.sg-block {
+  padding-block: var(--k-s6);
+  border-top: 1px solid var(--k-line);
+}
+
+.sg-block > h2,
+.sg-dark h2 {
+  margin: 0 0 var(--k-s5);
+}
+
+.sg-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--k-s5) var(--k-s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sg-swatches li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-s1);
+  font-size: var(--k-small);
+}
+
+.sg-swatch {
+  height: 96px;
+  margin-bottom: var(--k-s2);
+  border: 1px solid var(--k-line);
+  border-radius: var(--k-radius);
+}
+
+.sg-block code,
+.sg-dark code {
+  font-family: var(--k-mono);
+  font-size: 13px;
+  color: var(--k-mute);
+}
+
+.sg-type__row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 3fr);
+  gap: var(--k-s4);
+  align-items: baseline;
+  padding-block: var(--k-s4);
+  border-bottom: 1px solid var(--k-line);
+}
+
+.sg-type__row > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-s1);
+}
+
+.sg-type__row p {
+  margin: 0;
+}
+
+.sg-type__row .k-display {
+  font-size: clamp(56px, 8vw, 120px);
+}
+
+.sg-h3 {
+  font-weight: var(--k-regular);
+  font-size: var(--k-h3);
+  letter-spacing: -0.02em;
+}
+
+.sg-body {
+  font-size: var(--k-body);
+}
+
+.sg-space {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sg-space li {
+  display: flex;
+  align-items: center;
+  gap: var(--k-s4);
+}
+
+.sg-space li span {
+  height: 16px;
+  background: var(--k-wine);
+  border-radius: 2px;
+}
+
+.sg-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--k-s4);
+}
+
+.sg-note {
+  margin: var(--k-s4) 0 0;
+  font-size: var(--k-small);
+}
+
+.sg-dark {
+  padding-block: var(--k-s7);
+}
+
+.sg-dark .k-lead {
+  margin: var(--k-s3) 0 var(--k-s5);
+}
+
+.sg-form {
+  display: grid;
+  gap: var(--k-s5);
+  max-width: 720px;
+  margin-bottom: var(--k-s5);
+}
+
+@media (max-width: 700px) {
+  .sg-type__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

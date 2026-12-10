@@ -1,20 +1,33 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { getCopy, fill } from '../src/i18n/kitchen.js';
+import { getLegal } from '../src/i18n/legal.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const SITE = 'https://avzkitchen.com';
+const esc = (value) => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const distDir = path.resolve(__dirname, '../dist');
-const routes = [
+const projects = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/data.json'), 'utf8')).portfolio;
+const toSlug = (title) => title.trim().replace(/\s+/g, '-').toLowerCase();
+
+const staticRoutes = [
   '/',
-  '/portfolio',
-  '/bio',
+  '/impressum',
+  '/privacy',
+  '/de/impressum',
+  '/de/privacy',
+  '/work',
+  '/about',
   '/services',
   '/contact',
   '/de',
-  '/de/portfolio',
-  '/de/bio',
+  '/de/work',
+  '/de/about',
   '/de/services',
   '/de/contact',
+  '/test-kitchen',
+  '/de/test-kitchen',
   '/services/quick-ux-audit',
   '/services/amazon',
   '/services/shopify-ux-design',
@@ -26,69 +39,109 @@ const routes = [
   '/de/services/shopify-ux-design',
   '/de/services/shopify-ux-audit',
   '/de/services/accessibility-audit',
-  '/de/services/landing-page-design'
+  '/de/services/landing-page-design',
+  '/resume',
+  '/de/resume',
+  '/productdesign',
+  '/de/productdesign'
 ];
 
+/* one prerendered page per case study, so each has its own title and description */
+const projectMeta = Object.fromEntries(
+  projects.map((project) => [
+    `/work/${toSlug(project.title)}`,
+    {
+      title: fill(getCopy('en').seo.dish, { title: project.title, subtitle: project.subtitle }),
+      description: (project.shortDesc || project.desc || '').slice(0, 160),
+    },
+  ])
+);
+
+const routes = [...staticRoutes, ...Object.keys(projectMeta)];
+
+const legalMeta = (locale, kind) => {
+  const { seoTitle, seoDescription } = getLegal(locale)[kind];
+  return { title: seoTitle, description: seoDescription };
+};
+
 const routeMeta = {
+  '/resume': legalMeta('en', 'cv'),
+  '/de/resume': legalMeta('de', 'cv'),
+  '/productdesign': {
+    title: 'Product design slides | Angelica Valenzuela',
+    description: 'Product design portfolio slides by Angelica Valenzuela, freelance UX designer and React developer based in Germany.',
+  },
+  '/de/productdesign': {
+    title: 'Produktdesign-Folien | Angelica Valenzuela',
+    description: 'Produktdesign-Portfolio von Angelica Valenzuela, freiberufliche UX-Designerin und React-Entwicklerin in Deutschland.',
+  },
+  '/impressum': legalMeta('en', 'impressum'),
+  '/privacy': legalMeta('en', 'privacy'),
+  '/de/impressum': legalMeta('de', 'impressum'),
+  '/de/privacy': legalMeta('de', 'privacy'),
   '/': {
-    title: 'Angelica Valenzuela (AVZ Kitchen) | Sustainable UX/UI Design & Green E-Commerce',
-    description: 'AVZ Kitchen creates sustainable UX/UI design, Shopify storefronts, and eco-conscious digital experiences for brands across Germany, DACH, and Europe.',
+    ...getCopy('en').seo.home,
     heading: 'AVZ Kitchen',
     intro: 'Sustainable UX/UI design, Shopify storefronts, and brand experiences for eco-conscious businesses.'
   },
-  '/portfolio': {
-    title: 'Portfolio | Sustainable UX/UI & E-Commerce | AVZ Kitchen',
-    description: 'Explore AVZ Kitchen portfolio work in UX/UI design, Shopify storefronts, Amazon storefront design, and digital product experiences.',
+  '/work': {
+    ...getCopy('en').seo.dishes,
     heading: 'Portfolio',
     intro: 'Selected work across sustainable UX/UI design, ecommerce experiences, and customer-focused digital product design.'
   },
-  '/bio': {
-    title: 'Bio | Angelica Valenzuela | AVZ Kitchen',
-    description: 'Learn about Angelica Valenzuela, a freelance product designer and developer creating sustainable UX/UI design and impactful digital experiences.',
+  '/about': {
+    ...getCopy('en').bio.seo,
     heading: 'About Angelica Valenzuela',
     intro: 'I combine strategy, design, and code to create digital experiences that feel clear, intuitive, and memorable.'
   },
   '/services': {
-    title: 'Services | Sustainable UX/UI & E-Commerce | AVZ Kitchen',
-    description: 'AVZ Kitchen offers sustainable UX/UI design, Shopify design, Amazon storefront design, accessibility audits, and digital presence strategy.',
+    ...getCopy('en').seo.services,
     heading: 'Services',
     intro: 'Design and development support for sustainable ecommerce growth, conversion-focused storefronts, and digital clarity.'
   },
   '/contact': {
-    title: 'Contact | AVZ Kitchen | UX/UI & Amazon Storefront Design',
-    description: 'Get in touch with Angelica Valenzuela for Shopify design, Amazon storefront design, UX/UI consulting, and digital product projects.',
+    title: 'Contact | Angelica Valenzuela, UX designer & React developer',
+    description: 'Tell me about your website, shop, app or freelance role. The first call is free and takes 30 minutes.',
     heading: 'Contact',
     intro: 'Share your goals and I’ll help shape a thoughtful, conversion-focused digital experience.'
   },
   '/de': {
-    title: 'Angelica Valenzuela (AVZ Kitchen) | Nachhaltiges UX/UI Design & Green E-Commerce',
-    description: 'AVZ Kitchen erstellt nachhaltiges UX/UI-Design, Shopify-Storefronts und ökologische digitale Erlebnisse für Marken in Deutschland, DACH und Europa.',
+    ...getCopy('de').seo.home,
     heading: 'AVZ Kitchen',
     intro: 'Nachhaltiges UX/UI-Design, Shopify-Storefronts und digitale Erlebnisse für ökologische Marken.'
   },
-  '/de/portfolio': {
-    title: 'Portfolio | Nachhaltiges UX/UI & E-Commerce | AVZ Kitchen',
-    description: 'Entdecke AVZ Kitchen Portfolio-Arbeiten in UX/UI Design, Shopify-Stores, Amazon Storefront Design und digitalen Produkt-Erlebnissen.',
+  '/de/work': {
+    ...getCopy('de').seo.dishes,
     heading: 'Portfolio',
     intro: 'Ausgewählte Arbeiten im Bereich nachhaltiges UX/UI-Design und konversionsstarkes E-Commerce.'
   },
-  '/de/bio': {
-    title: 'Bio | Angelica Valenzuela | AVZ Kitchen',
-    description: 'Erfahre mehr über Angelica Valenzuela, Produktdesignerin und Entwicklerin für nachhaltiges UX/UI Design und digitale Produkte.',
+  '/de/about': {
+    ...getCopy('de').bio.seo,
     heading: 'Über Angelica Valenzuela',
     intro: 'Ich kombiniere Strategie, Design und Code, um digitale Erlebnisse zu schaffen, die klar, intuitiv und einprägsam sind.'
   },
   '/de/services': {
-    title: 'Leistungen | Nachhaltiges UX/UI & E-Commerce | AVZ Kitchen',
-    description: 'AVZ Kitchen bietet nachhaltiges UX/UI-Design, Shopify-Design, Amazon Storefront Design, Accessibility Audits und digitale Präsenzstrategie an.',
+    ...getCopy('de').seo.services,
     heading: 'Leistungen',
     intro: 'Design- und Entwicklungsunterstützung für nachhaltiges Wachstum, konversionsstarke Storefronts und digitale Klarheit.'
   },
   '/de/contact': {
-    title: 'Kontakt | AVZ Kitchen | UX/UI & Amazon Storefront Design',
-    description: 'Nimm Kontakt mit Angelica Valenzuela auf für Shopify-Design, Amazon Storefront Design, UX/UI-Beratung und digitale Produktprojekte.',
+    title: 'Kontakt | Angelica Valenzuela, UX-Designerin & React-Entwicklerin',
+    description: 'Erzähl mir von deiner Website, deinem Shop, deiner App oder deiner Freelance-Rolle. Das erste Gespräch ist kostenlos und dauert 30 Minuten.',
     heading: 'Kontakt',
     intro: 'Teile deine Ziele und ich helfe dir, ein durchdachtes, konversionsstarkes digitales Erlebnis zu gestalten.'
+  },
+  '/test-kitchen': {
+    ...getCopy('en').seo.testKitchen,
+    image: '/test-kitchen/winter-layers-og.jpg',
+    heading: 'Test kitchen',
+    intro: 'Self-initiated AI experiments: websites designed and built with AI tools.'
+  },
+  '/de/test-kitchen': {
+    ...getCopy('de').seo.testKitchen,
+    image: '/test-kitchen/winter-layers-og.jpg',
+    heading: 'Testküche',
+    intro: 'Eigene KI-Experimente: Websites, mit KI-Tools gestaltet und gebaut.'
   },
   '/services/quick-ux-audit': {
     title: 'Quick UX Audit | AVZ Kitchen',
@@ -132,26 +185,56 @@ function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });
 }
 
+/* the untouched Vite build output, read once before any page overwrites it */
+const shell = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+
 function renderRoute(route) {
   const basePath = route === '/' ? '/' : route.replace(/\/$/, '');
   const outputPath = route === '/' ? path.join(distDir, 'index.html') : path.join(distDir, basePath, 'index.html');
   const dir = path.dirname(outputPath);
   ensureDir(dir);
 
-  const shell = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
-  const meta = routeMeta[route] || routeMeta['/'];
+  const meta = routeMeta[route] || projectMeta[route] || routeMeta['/'];
   const { title, description } = meta;
 
-  const withTitle = shell.replace(/<title>.*?<\/title>/i, `<title>${title}</title>`);
+  const withTitle = shell.replace(/<title>.*?<\/title>/i, `<title>${esc(title)}</title>`);
   const withMeta = withTitle.replace(
     /<meta name="description" content="[^"]*"\s*\/>/i,
-    `<meta name="description" content="${description}" />`
+    `<meta name="description" content="${esc(description)}" />`
   );
 
-  const withCanonical = withMeta.replace(
-    /<head>/i,
-    `<head>\n    <meta name="robots" content="index, follow" />\n    <link rel="canonical" href="https://avzkitchen.com${basePath === '/' ? '' : basePath}" />`
-  );
+  /* social previews and language alternates in the static HTML, because
+     LinkedIn, Slack and other crawlers don't run JavaScript */
+  const url = `${SITE}${basePath === '/' ? '' : basePath}`;
+  const isDe = basePath === '/de' || basePath.startsWith('/de/');
+  const enPath = isDe ? basePath.replace(/^\/de/, '') || '/' : basePath;
+  const dePath = enPath === '/' ? '/de' : `/de${enPath}`;
+  const image = `${SITE}${meta.image || '/og.jpg'}`;
+  const head = [
+    '<meta name="robots" content="index, follow" />',
+    `<link rel="canonical" href="${url}" />`,
+    ...(enPath.startsWith('/work/')
+      ? []
+      : [
+          `<link rel="alternate" hreflang="en" href="${SITE}${enPath === '/' ? '' : enPath}" />`,
+          `<link rel="alternate" hreflang="de" href="${SITE}${dePath}" />`,
+          `<link rel="alternate" hreflang="x-default" href="${SITE}${enPath === '/' ? '' : enPath}" />`,
+        ]),
+    '<meta property="og:type" content="website" />',
+    '<meta property="og:site_name" content="AVZ kitchen" />',
+    `<meta property="og:locale" content="${isDe ? 'de_DE' : 'en_GB'}" />`,
+    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:title" content="${esc(title)}" />`,
+    `<meta property="og:description" content="${esc(description)}" />`,
+    `<meta property="og:image" content="${image}" />`,
+    '<meta name="twitter:card" content="summary_large_image" />',
+    `<meta name="twitter:title" content="${esc(title)}" />`,
+    `<meta name="twitter:description" content="${esc(description)}" />`,
+    `<meta name="twitter:image" content="${image}" />`,
+  ];
+  const withCanonical = withMeta
+    .replace(/<html lang="[^"]*">/i, `<html lang="${isDe ? 'de' : 'en'}">`)
+    .replace(/<head>/i, `<head>\n    ${head.join('\n    ')}`);
 
   fs.writeFileSync(outputPath, withCanonical, 'utf8');
   console.log(`Prerendered ${route} -> ${outputPath}`);

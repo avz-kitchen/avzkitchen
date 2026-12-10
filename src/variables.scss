@@ -1,19 +1,19 @@
-$color-plum: #32102C;
-$color-plum-deep: #4C0E41;
-$color-plum-soft: #600d51;
+$color-plum: #1E1320;
+$color-plum-deep: #8A2B4A;
+$color-plum-soft: #8A2B4A;
 $color-plum-muted: rgba($color-plum, 0.12);
 
-$color-navy: #292F5D;
+$color-navy: #1E1320;
 $color-navy-soft: rgba($color-navy, 0.12);
 $color-navy-strong: rgba($color-navy, 0.96);
 
-$color-sand: #F2F2F2;
+$color-sand: #F6F3EA;
 $color-sand-soft: rgba($color-sand, 0.35);
-$color-ivory: #F7F4F2;
+$color-ivory: #F6F3EA;
 $color-ivory-soft: rgba($color-ivory, 0.8);
 
-$color-blush: #D8B3D0;
-$color-blush-strong: #CD88C1;
+$color-blush: #E9E4D8;
+$color-blush-strong: #F0A868;
 $color-mint: #B8F0C7;
 $color-rose: #FFB4C7;
 
@@ -48,8 +48,8 @@ $button-tertiary-text: $color-navy;
 $button-tertiary-hover-bg: $color-ivory;
 $button-tertiary-hover-text: $color-navy;
 
-$font-primary: 'DM Sans', sans-serif;
-$font-secondary: 'IBM Plax Serif', serif;
+$font-primary: 'Inter Tight', system-ui, sans-serif;
+$font-secondary: 'Inter Tight', system-ui, sans-serif;
 
 $type-scale-14: 0.875rem;
 $type-scale-16: 1rem;

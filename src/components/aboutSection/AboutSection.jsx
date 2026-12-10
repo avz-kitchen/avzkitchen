@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import { useRef, useState, useEffect } from "react";
 import "../../App.scss";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView } from "motion/react";
 import GridLayout from "../others/GridLayout";
 import Button from "../others/Button";
 import { Link } from "react-router-dom";
@@ -53,7 +53,7 @@ const AboutSection = ({ isAboutPage, locale = "en" }) => {
             alt="Portrait of Angelica Valenzuela (AVZ Kitchen)"
           />
           {!isAboutPage && (
-            <Button variant="secondary" to={getLocalizedPath("/bio", locale)} style={{ justifySelf: "center" }}>
+            <Button variant="secondary" to={getLocalizedPath("/about", locale)} style={{ justifySelf: "center" }}>
               {aboutButton}
             </Button>
           )}

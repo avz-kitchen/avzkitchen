@@ -1,2 +1,22 @@
-/*    /index.html   200
+# old addresses → new ones (nav: Work, About)
+/portfolio            /work            301
+/portfolio/*          /work/:splat     301
+/de/portfolio         /de/work         301
+/de/portfolio/*       /de/work/:splat  301
+/bio                  /about           301
+/de/bio               /de/about        301
+/legal                /impressum       301
+/de/legal             /de/impressum    301
+/data                 /privacy         301
+/lab                  /test-kitchen    301
+/de/lab               /de/test-kitchen 301
+/de/data              /de/privacy      301
 
+# pages that exist but aren't prerendered: serve the app with status 200
+/styleguide                /index.html   200
+/services/shopify-design   /index.html   200
+/de/services/shopify-design /index.html  200
+/de/work/*                 /index.html   200
+
+# every other unknown address: the app shows "not on the menu" with a real 404 status
+/*    /index.html   404

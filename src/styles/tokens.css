@@ -1,0 +1,54 @@
+/*
+ * AVZ kitchen design tokens.
+ * One palette, one typeface, one scale. Change values here, never in
+ * components. The full rules are in docs/DESIGN-SYSTEM.md and every
+ * token is shown on /styleguide.
+ */
+:root {
+  /* colour */
+  --k-bg: #f6f3ea;        /* cream */
+  --k-ink: #1e1320;       /* plum-charcoal */
+  --k-mute: #5f565d;      /* secondary text on cream (AA on --k-bg) */
+  --k-mute-dark: #bdb3bb; /* secondary text on plum */
+  --k-wine: #8a2b4a;      /* accent on cream */
+  --k-ember: #f0a868;     /* accent on plum */
+  --k-leaf: #5d7a4e;      /* artichoke only */
+  --k-soft: #e9e4d8;      /* image placeholders */
+  --k-box: #ede8dc;       /* boxes, FAQ rows */
+  --k-line: rgba(30, 19, 32, 0.14);
+
+  /* type: one family, five sizes, three weights */
+  --k-font: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --k-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --k-display: clamp(64px, 13vw, 200px); /* page hero only, one per page */
+  --k-title: clamp(44px, 6.4vw, 96px);   /* section titles (h2) */
+  --k-lead: clamp(20px, 1.9vw, 26px);    /* intros under a title */
+  --k-h3: 24px;                          /* card and row names */
+  --k-body: 18px;
+  --k-small: 15px;
+  --k-label: 12px;                       /* uppercase labels */
+  --k-light: 200;                        /* display and section titles */
+  --k-regular: 400;
+  --k-heavy: 600;                        /* the subject word of a hero */
+  --k-track-display: -0.07em;
+  --k-track-title: -0.05em;
+
+  /* space: a 4px base, seven steps */
+  --k-s1: 4px;
+  --k-s2: 8px;
+  --k-s3: 16px;
+  --k-s4: 24px;
+  --k-s5: clamp(32px, 4vw, 48px);
+  --k-s6: clamp(48px, 6vw, 80px);
+  --k-s7: clamp(80px, 11vw, 150px);
+
+  /* layout */
+  --k-max: 1320px;
+  --k-gutter: clamp(20px, 4vw, 56px);
+  --k-section: var(--k-s7);
+  --k-hero-top: clamp(28px, 4vw, 56px);
+  --k-header: 76px;
+  --k-radius: 20px;
+  --k-pill: 999px;
+  --k-ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+}

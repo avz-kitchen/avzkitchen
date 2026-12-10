@@ -6,7 +6,7 @@
   --line: rgba(31, 26, 42, 0.12);
   --text: #1f1a2a;
   --muted: #575369;
-  --plum-soft: #8c6f9d;
+  --plum-soft: #6f5480; /* 5.8:1 on cream (was #8c6f9d, 3.9:1) */
   --sand: #e2d0bf;
   --shadow: none;
 
@@ -189,7 +189,7 @@
       font-size: 2.2rem;
       font-weight: 700;
       letter-spacing: -0.06em;
-      color: rgba(31, 26, 42, 0.26);
+      color: rgba(31, 26, 42, 0.55); /* 3:1+ for large text (was 0.26) */
       display: flex;
       align-items: flex-start;
       justify-content: flex-start;
