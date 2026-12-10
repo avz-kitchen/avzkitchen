@@ -42,6 +42,7 @@ const ShopifyDesignPage = lazy(
 );
 const LegalDoc = lazy(() => import("./components/pages/LegalDoc"));
 const NotFound = lazy(() => import("./components/pages/NotFound"));
+const TestKitchen = lazy(() => import("./components/pages/TestKitchen"));
 
 const COOKIE_CONSENT_KEY = "avz-cookie-consent";
 
@@ -262,6 +263,10 @@ export const AppRoutes = () => {
                   path="/de/bio"
                   element={<Navigate to="/de/about" replace />}
                 />
+                <Route path="/test-kitchen" element={<TestKitchen locale={locale} />} />
+                <Route path="/de/test-kitchen" element={<TestKitchen locale="de" />} />
+                <Route path="/lab" element={<Navigate to="/test-kitchen" replace />} />
+                <Route path="/de/lab" element={<Navigate to="/de/test-kitchen" replace />} />
                 <Route path="/styleguide" element={<StyleGuide />} />
                 <Route
                   path="/services"

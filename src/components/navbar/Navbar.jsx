@@ -20,7 +20,7 @@ const Navbar = ({ locale = "en" }) => {
   const home = getLocalizedPath("/", locale);
   const plainPath = pathname.replace(/^\/de/, "") || "/";
   const onHome = plainPath === "/";
-  const activeSection = useActiveSection(onHome ? ["how-i-cook", "work"] : []);
+  const activeSection = useActiveSection(onHome ? ["how-i-cook", "work", "test-kitchen"] : []);
 
   const links = [
     { key: "how", label: t.how, to: `${home}#how-i-cook`, current: onHome && activeSection === "how-i-cook" },
@@ -29,6 +29,12 @@ const Navbar = ({ locale = "en" }) => {
       label: t.dishes,
       to: getLocalizedPath("/work", locale),
       current: plainPath.startsWith("/work") || (onHome && activeSection === "work"),
+    },
+    {
+      key: "testKitchen",
+      label: t.testKitchen,
+      to: getLocalizedPath("/test-kitchen", locale),
+      current: plainPath.startsWith("/test-kitchen") || (onHome && activeSection === "test-kitchen"),
     },
     {
       key: "services",

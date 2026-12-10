@@ -1,0 +1,186 @@
+/* Test kitchen: featured recipe (dark) + notebook rows (cream). Tokens only. */
+
+.k-tk-feat {
+  padding-block: var(--k-s7);
+}
+
+.k-tk-feat__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--k-s6);
+  align-items: start;
+}
+
+.k-tk-feat__img {
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--k-radius);
+  overflow: hidden;
+  background: #2c2030;
+}
+
+.k-tk-feat__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.9s var(--k-ease);
+}
+
+.k-tk-feat__img:hover img {
+  transform: scale(1.03);
+}
+
+.k-tk-feat__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-s4);
+}
+
+.k-tk-feat__text .k-lab {
+  margin: 0;
+}
+
+.k-tk-feat__name {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(32px, 3.4vw, 44px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.k-tk-feat__name .k-mute {
+  display: block;
+  margin-top: var(--k-s2);
+  font-size: var(--k-lead);
+  letter-spacing: -0.01em;
+}
+
+.k-tk-steps {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-s3);
+}
+
+.k-tk-steps div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--k-s3);
+  font-size: var(--k-small);
+  line-height: 1.5;
+}
+
+.k-tk-steps dt {
+  font-weight: var(--k-heavy);
+}
+
+.k-tk-steps dd {
+  margin: 0;
+}
+
+.k-tk-feat__go {
+  align-self: flex-start;
+  font-size: var(--k-body);
+  font-weight: var(--k-heavy);
+}
+
+/* the notebook */
+.k-tk-book {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--k-s6);
+  align-items: start;
+}
+
+.k-tk-book__title {
+  margin: 0 0 var(--k-s3);
+  font-weight: var(--k-light);
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.k-tk-book__title strong {
+  font-weight: var(--k-heavy);
+}
+
+.k-tk-book__side p {
+  margin: 0;
+  max-width: 34ch;
+}
+
+.k-tk-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-s2);
+}
+
+.k-tk-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1.3fr) minmax(0, 1fr) 112px;
+  gap: var(--k-s4);
+  align-items: baseline;
+  padding: var(--k-s4);
+  border-radius: var(--k-radius);
+  background: var(--k-box);
+  color: inherit;
+  transition: background 0.3s;
+}
+
+a.k-tk-row:hover {
+  background: var(--k-soft);
+}
+
+.k-tk-row__date,
+.k-tk-row__pantry {
+  font-size: var(--k-small);
+}
+
+.k-tk-row__name {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-s1);
+}
+
+.k-tk-row__name > span:first-child {
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.k-tk-row__name .k-mute {
+  font-size: var(--k-small);
+}
+
+.k-tk-row__state {
+  font-size: var(--k-small);
+  font-weight: var(--k-heavy);
+  white-space: nowrap;
+  text-align: right;
+}
+
+@media (max-width: 860px) {
+  .k-tk-feat__grid,
+  .k-tk-book {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .k-tk-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .k-tk-row__date {
+    grid-column: 1 / -1;
+  }
+  .k-tk-row__pantry {
+    grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-tk-feat__img img {
+    transition: none;
+  }
+}

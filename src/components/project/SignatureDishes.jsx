@@ -24,7 +24,8 @@ const SignatureDishes = ({ locale = "en" }) => {
   const lines = LINES[locale] || LINES.en;
 
   return (
-    <section className="k-wrap k-sec" id="work" aria-labelledby="work-h">
+    <section className="k-dark k-sec" id="work" aria-labelledby="work-h">
+      <div className="k-wrap">
       <div className="k-head">
         <h2 className="k-title" id="work-h">
           {t.title}
@@ -38,6 +39,7 @@ const SignatureDishes = ({ locale = "en" }) => {
         {getSignatureDishes().map((project) => (
           <DishCard key={project.slug} project={project} locale={locale} line={lines[project.slug]} />
         ))}
+      </div>
       </div>
     </section>
   );
