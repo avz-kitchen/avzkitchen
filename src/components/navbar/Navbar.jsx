@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { Link, useLocation } from "react-router-dom";
 import ArtichokeMark from "../brand/ArtichokeMark";
+import MenuIcon from "./MenuIcon";
+import { CV_PATH, EMAIL, LINKEDIN_URL } from "../../data/site";
 import { useActiveSection } from "../../hooks/useActiveSection";
 import { getLocalizedPath } from "../../i18n/content";
 import { getCopy } from "../../i18n/kitchen";
@@ -9,7 +11,8 @@ import "./navbar.css";
 
 /*
  * A simple sticky header, always the same: logo, four links, one button.
- * No animation (AV's rule). On phones the links fold into a plain "Menu".
+ * No animation (AV's rule). On phones the links fold into the artichoke
+ * "Menu" button, which opens a plum panel ("after dark", AV's pick).
  */
 const Navbar = ({ locale = "en" }) => {
   const t = getCopy(locale).nav;
@@ -63,7 +66,12 @@ const Navbar = ({ locale = "en" }) => {
       }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    /* the page behind the open panel doesn't scroll */
+    document.documentElement.classList.add("k-menu-open");
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.documentElement.classList.remove("k-menu-open");
+    };
   }, [open]);
 
   const renderLinks = (onClick) =>
@@ -74,7 +82,7 @@ const Navbar = ({ locale = "en" }) => {
     ));
 
   return (
-    <header className="k-header k-page">
+    <header className={`k-header k-page${open ? " k-header--open k-dark" : ""}`}>
       <div className="k-wrap k-header__bar">
         <Link to={home} className="k-header__logo" aria-label={t.home}>
           <ArtichokeMark className="k-header__mark" stem={false} />
@@ -110,17 +118,41 @@ const Navbar = ({ locale = "en" }) => {
             aria-controls="k-mobile-nav"
             onClick={() => setOpen((value) => !value)}
           >
+            <MenuIcon open={open} />
             {open ? t.close : t.menu}
           </button>
         </div>
       </div>
 
-      <nav id="k-mobile-nav" className="k-wrap k-header__mobile" aria-label={t.mobile} hidden={!open}>
-        {renderLinks(() => setOpen(false))}
-        <Link to={`${home}#contact`} onClick={() => setOpen(false)}>
-          {t.cta}
-        </Link>
-      </nav>
+      <div id="k-mobile-nav" className="k-mnav" hidden={!open}>
+        <nav className="k-wrap k-mnav__inner" aria-label={t.mobile}>
+          <div className="k-mnav__links">
+            {links.map((link) => (
+              <Link
+                key={link.key}
+                to={link.to}
+                aria-current={link.current ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {link.label.charAt(0).toLowerCase() + link.label.slice(1)}
+              </Link>
+            ))}
+          </div>
+          <Link to={`${home}#contact`} className="k-btn k-mnav__cta" onClick={() => setOpen(false)}>
+            {t.cta} <span aria-hidden="true">→</span>
+          </Link>
+          <p className="k-mnav__foot">
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+            <Link to={getLocalizedPath(CV_PATH, locale)} onClick={() => setOpen(false)}>
+              CV
+            </Link>
+          </p>
+        </nav>
+        <ArtichokeMark className="k-mnav__mark" />
+      </div>
     </header>
   );
 };
