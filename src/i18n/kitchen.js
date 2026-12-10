@@ -37,7 +37,8 @@ const en = {
       ["Experience", "5 years of design and front-end"],
       ["Work with", "Founders, businesses, product teams"],
     ],
-    toolsTitle: "tools I use",
+    toolsTitle: "the pantry",
+    toolsSr: ": tools and skills I work with",
     links: "Find me elsewhere",
   },
   seo: {
@@ -111,12 +112,12 @@ const en = {
   dishes: {
     title: "signature dishes",
     titleSr: ": selected work",
-    all: "All dishes",
-    view: "View dish",
+    all: "All work",
+    view: "View work",
     live: "Live site",
   },
   about: {
-    title: ["one kitchen,", "one pair of hands"],
+    title: ["designed and built", "by the same person"],
     text: "I'm Angelica. For five years I've designed and built shops, apps and websites, for Partner Tech, LEO and WDR among others. With me, you talk to the person doing the work, from the first question to the last line of code.",
     portraitAlt: "Portrait of Angelica Valenzuela",
     more: "Read my story",
@@ -213,7 +214,7 @@ const en = {
     },
   },
   dish: {
-    back: "All dishes",
+    back: "All work",
     caseStudy: "Case study",
     role: "Category",
     platforms: "Made with",
@@ -224,7 +225,7 @@ const en = {
     steps: "How it was made",
     screens: "Screens",
     result: "What I learned",
-    next: "next dish",
+    next: "next project",
     notFound: "I can't find this dish.",
   },
   services: {
@@ -309,7 +310,8 @@ const de = {
       ["Erfahrung", "5 Jahre Design und Frontend"],
       ["Für", "Gründer:innen, Unternehmen, Produktteams"],
     ],
-    toolsTitle: "meine Werkzeuge",
+    toolsTitle: "die Speisekammer",
+    toolsSr: ": Werkzeuge und Skills, mit denen ich arbeite",
     links: "Mehr von mir",
   },
   seo: {
@@ -368,12 +370,12 @@ const de = {
   dishes: {
     title: "signature-gerichte",
     titleSr: ": ausgewählte Projekte",
-    all: "Alle Gerichte",
-    view: "Gericht ansehen",
+    all: "Alle Arbeiten",
+    view: "Projekt ansehen",
     live: "Live-Seite",
   },
   about: {
-    title: ["eine Küche,", "ein Paar Hände"],
+    title: ["entworfen und gebaut", "von derselben Person"],
     text: "Ich bin Angelica. Seit fünf Jahren gestalte und baue ich Shops, Apps und Websites, unter anderem für Partner Tech, LEO und den WDR. Bei mir sprichst du mit der Person, die die Arbeit macht, von der ersten Frage bis zur letzten Zeile Code.",
     portraitAlt: "Porträt von Angelica Valenzuela",
     more: "Meine Geschichte lesen",
@@ -467,7 +469,7 @@ const de = {
     next: "Nächstes Gericht: {name}",
   },
   dish: {
-    back: "Alle Gerichte",
+    back: "Alle Arbeiten",
     caseStudy: "Fallstudie",
     role: "Kategorie",
     platforms: "Gemacht mit",
@@ -478,7 +480,7 @@ const de = {
     steps: "So ist es entstanden",
     screens: "Screens",
     result: "Was ich gelernt habe",
-    next: "nächstes Gericht",
+    next: "nächstes Projekt",
     notFound: "Dieses Gericht finde ich nicht.",
   },
   services: {

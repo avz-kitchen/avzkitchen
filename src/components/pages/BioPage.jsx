@@ -90,6 +90,7 @@ const BioPage = ({ locale = "en" }) => {
       <section className="k-wrap k-sec" aria-labelledby="tools-h">
         <h2 className="k-title" id="tools-h">
           {t.toolsTitle}
+          {t.toolsSr && <span className="k-sr">{t.toolsSr}</span>}
         </h2>
         <ul className="k-bio__tools">
           {copy.services.pantry.map((tool) => (
