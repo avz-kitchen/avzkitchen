@@ -122,7 +122,7 @@ const en = {
     live: "Live site",
   },
   about: {
-    title: ["designed and built", "by the same person"],
+    title: ["from first sketch", "to last line of code"],
     text: "I'm Angelica. For five years I've designed and built shops, apps and websites, for Partner Tech, LEO and WDR among others. With me, you talk to the person doing the work, from the first question to the last line of code.",
     portraitAlt: "Portrait of Angelica Valenzuela",
     more: "Read my story",
@@ -404,7 +404,7 @@ const de = {
     live: "Live-Seite",
   },
   about: {
-    title: ["entworfen und gebaut", "von derselben Person"],
+    title: ["von der ersten Skizze", "bis zur letzten Zeile Code"],
     text: "Ich bin Angelica. Seit fünf Jahren gestalte und baue ich Shops, Apps und Websites, unter anderem für Partner Tech, LEO und den WDR. Bei mir sprichst du mit der Person, die die Arbeit macht, von der ersten Frage bis zur letzten Zeile Code.",
     portraitAlt: "Porträt von Angelica Valenzuela",
     more: "Meine Geschichte lesen",
