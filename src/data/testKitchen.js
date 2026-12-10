@@ -14,7 +14,6 @@ export const experiments = [
     imageSmall: "/test-kitchen/winter-layers-640.webp",
     imageAlt: "artichoke.bite Vol. 01 cover: a baby in a striped wool body, held by a hand, beside the headline Kept close in the cold",
     status: "live",
-    featured: true,
     pantry: ["My own product photos", "AI for the build", "AI for the materials"],
     recipe: {
       craving: "A lookbook for a sustainable children's brand: a digital magazine that can be built in Shopify.",
@@ -49,6 +48,7 @@ export const experiments = [
     imageSmall: "/test-kitchen/halm-640.webp",
     imageAlt: "Halm lupin roastery page: the headline Lupin roast est. 2026 on dark brown with a round badge",
     status: "live",
+    featured: true,
     pantry: ["Vector graphics (SVG)", "AI for the build", "Shopify-ready cart"],
     recipe: {
       craving: "A shop page for a caffeine-free lupin coffee roastery, ready for Shopify.",
