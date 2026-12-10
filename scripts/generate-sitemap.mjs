@@ -26,6 +26,8 @@ const routes = [
   '/de/services/landing-page-design',
   '/contact',
   '/de/contact',
+  '/test-kitchen',
+  '/de/test-kitchen',
   '/productdesign',
   '/de/productdesign',
   '/resume',

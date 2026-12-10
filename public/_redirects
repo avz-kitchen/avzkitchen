@@ -8,6 +8,8 @@
 /legal                /impressum       301
 /de/legal             /de/impressum    301
 /data                 /privacy         301
+/lab                  /test-kitchen    301
+/de/lab               /de/test-kitchen 301
 /de/data              /de/privacy      301
 
 # pages that exist but aren't prerendered: serve the app with status 200

@@ -21,6 +21,7 @@ const LINES = {
 
 const SignatureDishes = ({ locale = "en" }) => {
   const t = getCopy(locale).dishes;
+  const tk = getCopy(locale).testKitchen;
   const lines = LINES[locale] || LINES.en;
 
   return (
@@ -39,6 +40,12 @@ const SignatureDishes = ({ locale = "en" }) => {
           <DishCard key={project.slug} project={project} locale={locale} line={lines[project.slug]} />
         ))}
       </div>
+      <p className="k-tk-teaser">
+        <Link to={getLocalizedPath("/test-kitchen", locale)} className="k-link">
+          {tk.teaser} <span aria-hidden="true">→</span>
+        </Link>
+        <span className="k-mute">{tk.teaserNote}</span>
+      </p>
     </section>
   );
 };

@@ -55,6 +55,10 @@ const en = {
       description: "A fixed-fee UX audit for your website, Shopify shop or web app, plus e-commerce design, React development and accessibility. Remote, from Germany.",
     },
     dish: "{title}: {subtitle} | Case study by Angelica Valenzuela",
+    testKitchen: {
+      title: "Test kitchen: AI lab & web experiments | AVZ kitchen",
+      description: "Self-initiated experiments by Angelica Valenzuela: websites designed and built with AI tools, with what was tried and what was learned.",
+    },
   },
   nav: {
     how: "How I cook",
@@ -283,6 +287,23 @@ const en = {
     bookLink: "Link to your website, shop or app",
     bookSend: "Book a UX audit",
   },
+  testKitchen: {
+    back: "Back to the kitchen",
+    eyebrow: ["Self-initiated", "AI experiments"],
+    title: ["test", "kitchen"],
+    srTitle: "Test kitchen: AI lab and web experiments by Angelica Valenzuela",
+    intro: "[Your intro line: what you test here, and why]",
+    featured: "Fresh from the test kitchen",
+    steps: { craving: "Craving", pantry: "Pantry", method: "Method", taste: "Taste" },
+    visit: "Visit the site",
+    notebook: ["the", "notebook"],
+    notebookIntro: "[One line: everything else on the stove]",
+    cols: { date: "Date", name: "Experiment", pantry: "Pantry", state: "Taste" },
+    live: "Live",
+    simmering: "Simmering",
+    teaser: "Fresh from the test kitchen",
+    teaserNote: "Self-initiated AI experiments",
+  },
 };
 
 const de = {
@@ -328,6 +349,10 @@ const de = {
       description: "Ein UX-Audit zum Festpreis für deine Website, deinen Shopify-Shop oder deine Web-App, dazu E-Commerce-Design, React-Entwicklung und Barrierefreiheit.",
     },
     dish: "{title}: {subtitle} | Case Study von Angelica Valenzuela",
+    testKitchen: {
+      title: "Testküche: KI-Labor & Web-Experimente | AVZ kitchen",
+      description: "Eigene Experimente von Angelica Valenzuela: Websites, mit KI-Tools gestaltet und gebaut, mit dem, was ausprobiert und gelernt wurde.",
+    },
   },
   nav: {
     how: "Wie ich koche",
@@ -536,6 +561,21 @@ const de = {
     bookIntro: "Wähle, was du brauchst, und schick einen Link. Ich antworte innerhalb von zwei Werktagen.",
     bookLink: "Link zu deiner Website, deinem Shop oder deiner App",
     bookSend: "UX-Audit buchen",
+  },
+  testKitchen: {
+    back: "Zurück in die Küche",
+    eyebrow: ["Eigene Projekte", "KI-Experimente"],
+    title: ["test", "küche"],
+    srTitle: "Testküche: KI-Labor und Web-Experimente von Angelica Valenzuela",
+    featured: "Frisch aus der Testküche",
+    steps: { craving: "Lust auf", pantry: "Vorrat", method: "Methode", taste: "Geschmack" },
+    visit: "Zur Website",
+    notebook: ["das", "notizbuch"],
+    cols: { date: "Datum", name: "Experiment", pantry: "Vorrat", state: "Stand" },
+    live: "Live",
+    simmering: "Köchelt noch",
+    teaser: "Frisch aus der Testküche",
+    teaserNote: "Eigene KI-Experimente",
   },
 };
 

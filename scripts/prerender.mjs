@@ -26,6 +26,8 @@ const staticRoutes = [
   '/de/about',
   '/de/services',
   '/de/contact',
+  '/test-kitchen',
+  '/de/test-kitchen',
   '/services/quick-ux-audit',
   '/services/amazon',
   '/services/shopify-ux-design',
@@ -128,6 +130,18 @@ const routeMeta = {
     description: 'Erzähl mir von deiner Website, deinem Shop, deiner App oder deiner Freelance-Rolle. Das erste Gespräch ist kostenlos und dauert 30 Minuten.',
     heading: 'Kontakt',
     intro: 'Teile deine Ziele und ich helfe dir, ein durchdachtes, konversionsstarkes digitales Erlebnis zu gestalten.'
+  },
+  '/test-kitchen': {
+    ...getCopy('en').seo.testKitchen,
+    image: '/test-kitchen/winter-layers-og.jpg',
+    heading: 'Test kitchen',
+    intro: 'Self-initiated AI experiments: websites designed and built with AI tools.'
+  },
+  '/de/test-kitchen': {
+    ...getCopy('de').seo.testKitchen,
+    image: '/test-kitchen/winter-layers-og.jpg',
+    heading: 'Testküche',
+    intro: 'Eigene KI-Experimente: Websites, mit KI-Tools gestaltet und gebaut.'
   },
   '/services/quick-ux-audit': {
     title: 'Quick UX Audit | AVZ Kitchen',
