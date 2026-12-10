@@ -1,0 +1,37 @@
+/* Halm Lupin Roastery — styles */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#2a1c15}
+button{font-family:inherit}
+button:disabled{opacity:.35;cursor:default}
+.nlw{grid-column:span 2}@media(max-width:620px){.nlw{grid-column:auto}}
+a{color:#f3e9dc;text-decoration:none}a:hover{color:#ff4d5e}
+.cap{font-family:Manrope,system-ui,sans-serif;letter-spacing:0;line-height:1.3}
+.disp{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.035em}
+.brace{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:300;letter-spacing:-.03em}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:28px}
+.btn{font:600 15px/1 Manrope,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;cursor:pointer;border:1px solid #f3e9dc}
+.btn:focus-visible,.pill:focus-visible,a:focus-visible{outline:2px solid #ff4d5e;outline-offset:3px}
+.pill{font:600 14px/1 Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;cursor:pointer}
+.card:hover .pouch{transform:translateY(-6px) rotate(-1.5deg)}
+.pouch{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.side{order:2}.attrs{position:static!important;margin:0 0 24px!important;display:flex;flex-wrap:wrap;gap:4px 16px;max-width:none!important}}
+.grain{position:fixed;inset:-10%;width:120%;height:120%;pointer-events:none;z-index:60;opacity:.2;mix-blend-mode:overlay;animation:grain .9s steps(5) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.ln{display:block;animation:rise 1.4s cubic-bezier(.16,.8,.2,1) both}
+@keyframes rise{from{opacity:0;filter:blur(14px);transform:translateY(32%)}to{opacity:1;filter:blur(0);transform:none}}
+.fade{animation:rise 1.2s .9s cubic-bezier(.16,.8,.2,1) both}
+.spin{transform-origin:100px 100px;animation:spin 28s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.bob{animation:bob 2.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(6px);opacity:.55}}
+.mq{display:flex;width:max-content;animation:mq 38s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+.btn,.pill{transition:background .35s,color .35s,transform .35s}.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+@supports(animation-timeline:view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 28%}@keyframes rv{from{opacity:0;filter:blur(10px);transform:translateY(48px)}}
+.lit{animation:lit linear both;animation-timeline:view();animation-range:cover 10% cover 45%}.lit2{animation-range:cover 22% cover 55%}.lit3{animation-range:cover 32% cover 62%}@keyframes lit{from{color:#4d3a2e}to{color:#f3e9dc}}
+.wm{animation:wm linear both;animation-timeline:view();animation-range:entry 0% cover 40%}@keyframes wm{from{letter-spacing:.2em;opacity:0;filter:blur(16px)}}}
+.stm path{animation:stm 2.4s ease-in-out infinite}@keyframes stm{0%{transform:translateY(12px);opacity:0}50%{opacity:1}100%{transform:translateY(-16px);opacity:0}}
+.flk path{transform-box:fill-box;transform-origin:50% 100%;animation:flk .35s ease-in-out infinite alternate}@keyframes flk{to{transform:scaleY(.7)}}
+.drp circle{animation:drp 1s ease-in infinite}@keyframes drp{from{transform:translateY(0);opacity:1}to{transform:translateY(60px);opacity:0}}
+.bub circle{animation:bub .9s ease-out infinite}@keyframes bub{from{transform:translateY(8px);opacity:0}50%{opacity:1}to{transform:translateY(-14px);opacity:0}}
+.tmr{animation:tmr 3.2s linear infinite}@keyframes tmr{from{stroke-dashoffset:189}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}

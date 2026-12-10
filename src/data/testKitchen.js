@@ -39,6 +39,22 @@ export const experiments = [
       taste: "How far AI can take 3D on a light, fast landing page.",
     },
   },
+  {
+    slug: "halm",
+    name: "Halm",
+    issue: "Lupin roastery · Testing vector graphics",
+    date: "2026-12",
+    url: "/halm/",
+    image: "/test-kitchen/halm-1280.webp",
+    imageSmall: "/test-kitchen/halm-640.webp",
+    imageAlt: "Halm lupin roastery page: the headline Lupin roast est. 2026 on dark brown with a round badge",
+    status: "live",
+    pantry: ["Vector graphics (SVG)", "AI for the build", "Shopify-ready cart"],
+    recipe: {
+      craving: "A shop page for a caffeine-free lupin coffee roastery, ready for Shopify.",
+      method: "I tested vector graphics: the coffee pouches, the brewing steps and the badge are drawn as SVG.",
+    },
+  },
 ];
 
 export const getFeaturedExperiment = () => experiments.find((item) => item.featured) || experiments[0];
