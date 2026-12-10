@@ -17,7 +17,7 @@ const CookieBanner = ({ locale = "en", onAccept, onReject }) => {
       </h2>
       <p className="k-cookie__text k-mute" id="cookie-text">
         {t.text}{" "}
-        <Link to={getLocalizedPath("/data", locale)}>{t.policy}</Link>
+        <Link to={getLocalizedPath("/privacy", locale)}>{t.policy}</Link>
       </p>
       <div className="k-cookie__acts">
         <button type="button" className="k-btn" onClick={onReject}>

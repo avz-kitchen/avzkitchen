@@ -207,3 +207,8 @@
   margin: 0;
   font-size: var(--k-small);
 }
+
+.k-invite__privacy {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

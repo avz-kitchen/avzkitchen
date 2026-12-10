@@ -28,8 +28,8 @@ const Footer = ({ locale = "en" }) => {
               <span className="k-sr"> (opens in a new tab)</span>
             </a>
           ))}
-          <Link to={getLocalizedPath("/legal", locale)}>{t.impressum}</Link>
-          <Link to={getLocalizedPath("/data", locale)}>{t.privacy}</Link>
+          <Link to={getLocalizedPath("/impressum", locale)}>{t.impressum}</Link>
+          <Link to={getLocalizedPath("/privacy", locale)}>{t.privacy}</Link>
           <button type="button" className="k-footer__cookies" onClick={openCookieSettings}>
             {t.cookies}
           </button>

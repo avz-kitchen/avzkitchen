@@ -1,5 +1,7 @@
 import PropTypes from "prop-types";
 import { Helmet } from "react-helmet";
+import { Link } from "react-router-dom";
+import { getLocalizedPath } from "../../i18n/content";
 import TopicPicker from "./TopicPicker";
 import Bloom from "../brand/Bloom";
 import { useEnquiryForm } from "./useEnquiryForm";
@@ -75,7 +77,10 @@ const ContactSection = ({ locale = "en", asPage = false }) => {
                 {t.send} <span aria-hidden="true">→</span>
               </button>
               <p className="k-mute">
-                {t.promise}
+                {t.promise} {t.privacyNote}{" "}
+                <Link className="k-invite__privacy" to={getLocalizedPath("/privacy", locale)}>
+                  {t.privacyLink}
+                </Link>
                 {BOOKING_URL && (
                   <>
                     {" "}

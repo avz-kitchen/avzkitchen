@@ -30,10 +30,10 @@ const routes = [
   '/de/productdesign',
   '/resume',
   '/de/resume',
-  '/legal',
-  '/de/legal',
-  '/data',
-  '/de/data'
+  '/impressum',
+  '/de/impressum',
+  '/privacy',
+  '/de/privacy'
 ];
 
 /* one entry per case study */

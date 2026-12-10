@@ -10,7 +10,7 @@ import Footer from "./components/footer/Footer";
 import ScrollToTop from "./components/others/ScrollToTop";
 import "./App.scss";
 import { getLocaleFromPath } from "./i18n/content";
-import { loadUmamiScript } from "./umami";
+import { loadGoogleTag, loadUmamiScript } from "./umami";
 import CookieBanner from "./components/cookie/CookieBanner";
 import { COOKIE_SETTINGS_EVENT } from "./components/cookie/cookieSettings";
 
@@ -25,8 +25,7 @@ const BioPage = lazy(() => import("./components/pages/BioPage"));
 const QuickAuditPage = lazy(() => import("./components/pages/QuickAuditPage"));
 const ServiceLandingPage = lazy(() => import("./components/pages/ServiceLandingPage"));
 const ShopifyDesignPage = lazy(() => import("./components/pages/ShopifyDesignPage"));
-const DataPrivacy = lazy(() => import("./components/pages/DataPrivacy"));
-const LegalPage = lazy(() => import("./components/pages/LegalPage"));
+const LegalDoc = lazy(() => import("./components/pages/LegalDoc"));
 
 const COOKIE_CONSENT_KEY = "avz-cookie-consent";
 
@@ -54,7 +53,9 @@ const updateGoogleAnalyticsConsent = (consent) => {
   });
 
   if (consent === "granted") {
-    window.gtag("config", "G-234CNNSFBK");
+    loadGoogleTag("G-234CNNSFBK");
+    window.gtag("js", new Date());
+    window.gtag("config", "G-234CNNSFBK", { anonymize_ip: true });
   }
 };
 
@@ -229,14 +230,18 @@ export const AppRoutes = () => {
             <Route path="/de/services/landing-page-design" element={<LegacyPage><ServiceLandingPage locale="de" slug="landing-page-design" /></LegacyPage>} />
             <Route path="/contact" element={<ContactSection locale={locale} asPage />} />
             <Route path="/de/contact" element={<ContactSection locale="de" asPage />} />
-            <Route path="/resume" element={<LegacyPage><Resume locale={locale} /></LegacyPage>} />
-            <Route path="/de/resume" element={<LegacyPage><Resume locale="de" /></LegacyPage>} />
+            <Route path="/resume" element={<Resume locale={locale} />} />
+            <Route path="/de/resume" element={<Resume locale="de" />} />
             <Route path="/productdesign" element={<LegacyPage><UXPortfolio locale={locale} /></LegacyPage>} />
             <Route path="/de/productdesign" element={<LegacyPage><UXPortfolio locale="de" /></LegacyPage>} />
-            <Route path="/data" element={<LegacyPage><DataPrivacy locale={locale} /></LegacyPage>} />
-            <Route path="/de/data" element={<LegacyPage><DataPrivacy locale="de" /></LegacyPage>} />
-            <Route path="/legal" element={<LegacyPage><LegalPage locale={locale} /></LegacyPage>} />
-            <Route path="/de/legal" element={<LegacyPage><LegalPage locale="de" /></LegacyPage>} />
+            <Route path="/impressum" element={<LegalDoc kind="impressum" locale={locale} />} />
+            <Route path="/de/impressum" element={<LegalDoc kind="impressum" locale="de" />} />
+            <Route path="/privacy" element={<LegalDoc kind="privacy" locale={locale} />} />
+            <Route path="/de/privacy" element={<LegalDoc kind="privacy" locale="de" />} />
+            <Route path="/legal" element={<Navigate to="/impressum" replace />} />
+            <Route path="/de/legal" element={<Navigate to="/de/impressum" replace />} />
+            <Route path="/data" element={<Navigate to="/privacy" replace />} />
+            <Route path="/de/data" element={<Navigate to="/de/privacy" replace />} />
           </Routes>
           </Suspense>
         </main>

@@ -21,3 +21,15 @@ export function loadUmamiScript() {
   script.setAttribute("data-website-id", UMAMI_WEBSITE_ID);
   document.head.appendChild(script);
 }
+
+/* The Google tag (GA4) is only requested after "accept" in the cookie banner. */
+export function loadGoogleTag(measurementId) {
+  if (typeof window === "undefined" || document.querySelector(`script[data-gtag="${measurementId}"]`)) {
+    return;
+  }
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+  script.setAttribute("data-gtag", measurementId);
+  document.head.appendChild(script);
+}

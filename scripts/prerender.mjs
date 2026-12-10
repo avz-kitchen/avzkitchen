@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { getCopy, fill } from '../src/i18n/kitchen.js';
+import { getLegal } from '../src/i18n/legal.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(__dirname, '../dist');
@@ -10,6 +11,10 @@ const toSlug = (title) => title.trim().replace(/\s+/g, '-').toLowerCase();
 
 const staticRoutes = [
   '/',
+  '/impressum',
+  '/privacy',
+  '/de/impressum',
+  '/de/privacy',
   '/work',
   '/about',
   '/services',
@@ -46,7 +51,16 @@ const projectMeta = Object.fromEntries(
 
 const routes = [...staticRoutes, ...Object.keys(projectMeta)];
 
+const legalMeta = (locale, kind) => {
+  const { seoTitle, seoDescription } = getLegal(locale)[kind];
+  return { title: seoTitle, description: seoDescription };
+};
+
 const routeMeta = {
+  '/impressum': legalMeta('en', 'impressum'),
+  '/privacy': legalMeta('en', 'privacy'),
+  '/de/impressum': legalMeta('de', 'impressum'),
+  '/de/privacy': legalMeta('de', 'privacy'),
   '/': {
     ...getCopy('en').seo.home,
     heading: 'AVZ Kitchen',

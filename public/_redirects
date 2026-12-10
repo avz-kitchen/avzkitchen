@@ -5,5 +5,9 @@
 /de/portfolio/*       /de/work/:splat  301
 /bio                  /about           301
 /de/bio               /de/about        301
+/legal                /impressum       301
+/de/legal             /de/impressum    301
+/data                 /privacy         301
+/de/data              /de/privacy      301
 
 /*    /index.html   200
