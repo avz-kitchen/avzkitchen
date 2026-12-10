@@ -2,6 +2,7 @@ import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import { getLocalizedPath } from "../../i18n/content";
 import { getCopy, fill } from "../../i18n/kitchen";
+import { openCookieSettings } from "../cookie/cookieSettings";
 import "./footer.css";
 
 const SOCIAL = [
@@ -29,6 +30,9 @@ const Footer = ({ locale = "en" }) => {
           ))}
           <Link to={getLocalizedPath("/legal", locale)}>{t.impressum}</Link>
           <Link to={getLocalizedPath("/data", locale)}>{t.privacy}</Link>
+          <button type="button" className="k-footer__cookies" onClick={openCookieSettings}>
+            {t.cookies}
+          </button>
         </nav>
       </div>
     </footer>

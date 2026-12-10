@@ -157,6 +157,14 @@ const en = {
     legal: "Legal and social",
     impressum: "Impressum",
     privacy: "Privacy",
+    cookies: "Cookie settings",
+  },
+  cookies: {
+    title: "A quick word on cookies",
+    text: "With your OK, I use analytics cookies to see which pages help and which don't. No cookies are set until you say yes.",
+    policy: "Privacy policy",
+    reject: "No, thanks",
+    accept: "That's fine",
   },
   dishesPage: {
     h1: "Projects: UX design, e-commerce and React development by AVZ kitchen",
@@ -404,6 +412,14 @@ const de = {
     legal: "Rechtliches und Social Media",
     impressum: "Impressum",
     privacy: "Datenschutz",
+    cookies: "Cookie-Einstellungen",
+  },
+  cookies: {
+    title: "Kurz zu Cookies",
+    text: "Mit deinem OK nutze ich Analyse-Cookies, um zu sehen, welche Seiten helfen und welche nicht. Bis du zustimmst, werden keine Cookies gesetzt.",
+    policy: "Datenschutzerklärung",
+    reject: "Nein, danke",
+    accept: "Passt",
   },
   dishesPage: {
     h1: "Projekte: UX-Design, E-Commerce und React-Entwicklung von AVZ kitchen",

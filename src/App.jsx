@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Link, Navigate, useLocation, useParams } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import { lazy, Suspense, useState, useEffect } from "react";
 import PropTypes from "prop-types";
@@ -11,6 +11,8 @@ import ScrollToTop from "./components/others/ScrollToTop";
 import "./App.scss";
 import { getLocaleFromPath } from "./i18n/content";
 import { loadUmamiScript } from "./umami";
+import CookieBanner from "./components/cookie/CookieBanner";
+import { COOKIE_SETTINGS_EVENT } from "./components/cookie/cookieSettings";
 
 /* Home is eager (first paint); every other page loads on demand. */
 const Portfolio = lazy(() => import("./components/pages/Portfolio"));
@@ -77,35 +79,6 @@ function OldWorkRedirect({ prefix = "" }) {
 
 OldWorkRedirect.propTypes = { prefix: PropTypes.string };
 
-function CookieBanner({ onAccept, onReject }) {
-  return (
-    <div className="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookie consent banner">
-      <div className="cookie-banner__content">
-        <div>
-          <p className="cookie-banner__title">We use cookies</p>
-          <p className="cookie-banner__text">
-            We use analytics cookies to understand how visitors use the website and improve the experience.
-            You can review our <Link to="/data">data privacy policy</Link> at any time.
-          </p>
-        </div>
-        <div className="cookie-banner__actions">
-          <button type="button" className="cookie-banner__button cookie-banner__button--secondary" onClick={onReject}>
-            Reject
-          </button>
-          <button type="button" className="cookie-banner__button cookie-banner__button--primary" onClick={onAccept}>
-            Accept all
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-CookieBanner.propTypes = {
-  onAccept: PropTypes.func.isRequired,
-  onReject: PropTypes.func.isRequired,
-};
-
 export const AppRoutes = () => {
   const location = useLocation();
   const locale = getLocaleFromPath(location.pathname);
@@ -128,9 +101,16 @@ export const AppRoutes = () => {
     setCookieConsent("denied");
   };
 
+  /* the footer's "Cookie settings" link opens the banner again */
+  useEffect(() => {
+    const reopen = () => setCookieConsent(null);
+    window.addEventListener(COOKIE_SETTINGS_EVENT, reopen);
+    return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, reopen);
+  }, []);
+
   return (
     <>
-    {!cookieConsent && <CookieBanner onAccept={handleCookieAccept} onReject={handleCookieReject} />}
+    {!cookieConsent && <CookieBanner locale={locale} onAccept={handleCookieAccept} onReject={handleCookieReject} />}
         <Helmet htmlAttributes={{ lang: currentLang }}>
           <title>AVZ kitchen | UX design and React development for founders and businesses</title>
           <meta name="robots" content="index, follow" />

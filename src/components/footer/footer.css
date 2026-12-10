@@ -24,3 +24,12 @@
 .k-footer a:hover {
   color: var(--k-bg);
 }
+
+.k-footer__cookies {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
