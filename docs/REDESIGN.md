@@ -81,3 +81,9 @@ src/
 - `npm run build` now ends with `scripts/snapshot.mjs`, which saves each page's rendered HTML into `dist`, so crawlers without JavaScript see the content. It needs Chromium once per computer: `npx playwright install chromium`. Without it the build still finishes, with a warning.
 - `public/_headers` sets security headers and a Content-Security-Policy. If you add a new outside service (a booking widget, a video embed), add its host to the CSP, or the browser will block it.
 - `public/_redirects` sends unknown addresses to the app with a real 404 status. A new page that isn't prerendered needs its own `200` line above the last rule.
+
+## CV (Dec 10)
+
+- The CV lives in `src/data/cv.js` (two versions: freelance projects, full career). `/resume` shows it with a version switch and two download buttons.
+- `scripts/cv-pdf.mjs` prints the page to `public/cv/angelica-valenzuela-cv-freelance.pdf` and `-career.pdf` on every build, so the PDFs match the page. Edit `cv.js`, run `npm run build`, commit the new PDFs.
+- No date of birth, phone number or street address on the public CV.
