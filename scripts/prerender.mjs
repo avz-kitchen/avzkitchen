@@ -5,6 +5,8 @@ import { getCopy, fill } from '../src/i18n/kitchen.js';
 import { getLegal } from '../src/i18n/legal.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const SITE = 'https://avzkitchen.com';
+const esc = (value) => String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const distDir = path.resolve(__dirname, '../dist');
 const projects = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../src/data/data.json'), 'utf8')).portfolio;
 const toSlug = (title) => title.trim().replace(/\s+/g, '-').toLowerCase();
@@ -44,7 +46,7 @@ const projectMeta = Object.fromEntries(
     `/work/${toSlug(project.title)}`,
     {
       title: fill(getCopy('en').seo.dish, { title: project.title, subtitle: project.subtitle }),
-      description: (project.shortDesc || project.desc || '').replace(/"/g, '&quot;').slice(0, 155),
+      description: (project.shortDesc || project.desc || '').slice(0, 160),
     },
   ])
 );
@@ -155,26 +157,56 @@ function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });
 }
 
+/* the untouched Vite build output, read once before any page overwrites it */
+const shell = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+
 function renderRoute(route) {
   const basePath = route === '/' ? '/' : route.replace(/\/$/, '');
   const outputPath = route === '/' ? path.join(distDir, 'index.html') : path.join(distDir, basePath, 'index.html');
   const dir = path.dirname(outputPath);
   ensureDir(dir);
 
-  const shell = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
   const meta = routeMeta[route] || projectMeta[route] || routeMeta['/'];
   const { title, description } = meta;
 
-  const withTitle = shell.replace(/<title>.*?<\/title>/i, `<title>${title}</title>`);
+  const withTitle = shell.replace(/<title>.*?<\/title>/i, `<title>${esc(title)}</title>`);
   const withMeta = withTitle.replace(
     /<meta name="description" content="[^"]*"\s*\/>/i,
-    `<meta name="description" content="${description}" />`
+    `<meta name="description" content="${esc(description)}" />`
   );
 
-  const withCanonical = withMeta.replace(
-    /<head>/i,
-    `<head>\n    <meta name="robots" content="index, follow" />\n    <link rel="canonical" href="https://avzkitchen.com${basePath === '/' ? '' : basePath}" />`
-  );
+  /* social previews and language alternates in the static HTML, because
+     LinkedIn, Slack and other crawlers don't run JavaScript */
+  const url = `${SITE}${basePath === '/' ? '' : basePath}`;
+  const isDe = basePath === '/de' || basePath.startsWith('/de/');
+  const enPath = isDe ? basePath.replace(/^\/de/, '') || '/' : basePath;
+  const dePath = enPath === '/' ? '/de' : `/de${enPath}`;
+  const image = `${SITE}${meta.image || '/og.jpg'}`;
+  const head = [
+    '<meta name="robots" content="index, follow" />',
+    `<link rel="canonical" href="${url}" />`,
+    ...(enPath.startsWith('/work/')
+      ? []
+      : [
+          `<link rel="alternate" hreflang="en" href="${SITE}${enPath === '/' ? '' : enPath}" />`,
+          `<link rel="alternate" hreflang="de" href="${SITE}${dePath}" />`,
+          `<link rel="alternate" hreflang="x-default" href="${SITE}${enPath === '/' ? '' : enPath}" />`,
+        ]),
+    '<meta property="og:type" content="website" />',
+    '<meta property="og:site_name" content="AVZ kitchen" />',
+    `<meta property="og:locale" content="${isDe ? 'de_DE' : 'en_GB'}" />`,
+    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:title" content="${esc(title)}" />`,
+    `<meta property="og:description" content="${esc(description)}" />`,
+    `<meta property="og:image" content="${image}" />`,
+    '<meta name="twitter:card" content="summary_large_image" />',
+    `<meta name="twitter:title" content="${esc(title)}" />`,
+    `<meta name="twitter:description" content="${esc(description)}" />`,
+    `<meta name="twitter:image" content="${image}" />`,
+  ];
+  const withCanonical = withMeta
+    .replace(/<html lang="[^"]*">/i, `<html lang="${isDe ? 'de' : 'en'}">`)
+    .replace(/<head>/i, `<head>\n    ${head.join('\n    ')}`);
 
   fs.writeFileSync(outputPath, withCanonical, 'utf8');
   console.log(`Prerendered ${route} -> ${outputPath}`);
