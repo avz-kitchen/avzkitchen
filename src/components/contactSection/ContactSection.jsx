@@ -11,11 +11,12 @@ import { BOOKING_URL } from "../../data/site";
 
 /*
  * "let's cook": the invitation. Centred title, slash topic picker,
- * underline fields, one button. Used at the end of the homepage and,
- * with asPage, as the /contact page.
+ * underline fields, one button. Used at the end of the homepage and the
+ * service landing pages and, with asPage, as the /contact page.
  */
-const ContactSection = ({ locale = "en", asPage = false }) => {
-  const t = getCopy(locale).contact;
+const ContactSection = ({ locale = "en", asPage = false, overrides = null }) => {
+  /* a page can swap the topics or wording, e.g. the niche pages ("Sie" on local ones) */
+  const t = { ...getCopy(locale).contact, ...(overrides || {}) };
   const { bind, topics, setTopics, status, submit } = useEnquiryForm([t.topics[0].value]);
   const message = { invalid: t.invalid, sending: t.sending, sent: t.success, error: t.error }[status] || "";
 
@@ -109,6 +110,7 @@ const ContactSection = ({ locale = "en", asPage = false }) => {
 ContactSection.propTypes = {
   locale: PropTypes.oneOf(["en", "de"]),
   asPage: PropTypes.bool,
+  overrides: PropTypes.object,
 };
 
 export default ContactSection;

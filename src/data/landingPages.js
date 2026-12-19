@@ -1,5 +1,5 @@
 /*
- * Niche landing pages ("poster wall", option G on the canvas).
+ * Niche landing pages (light poster page, canvas "Service page · full page").
  * One entry per niche, each with en and de copy. The page template is
  * components/pages/NichePage.jsx; add a niche here and a route in App.jsx.
  *
@@ -27,6 +27,7 @@ export const LANDING_PAGES = {
       eyebrow: "Shopify for organic brands",
       flank: ["for organic and sustainable brands", "designed and built by one person"],
       word: "shop",
+      heroMeta: ["Shopify for organic brands · Germany, remote", "designed and built by one person"],
       headline: ["Your organic product is great.", "Your shop should be too."],
       cta: "Book a free intro call",
       problem: {
@@ -34,7 +35,7 @@ export const LANDING_PAGES = {
         answer: ["your products are good.", "your shop should say so."],
         text: "Many organic brands start with a template. It works, but it looks like every other shop, and visitors leave before they find out why your product is different. I design and build Shopify shops for organic brands, from first sketch to launch.",
       },
-      cardsTitle: "here's what i cook.",
+      cardsTitle: "what's on the menu?",
       cards: [
         { name: ["design", ""], label: "01", text: "One person from first sketch to the finished shop. Nothing gets lost between designer and developer." },
         { name: ["product", " pages"], label: "02", text: "Pages that tell where your product comes from and answer customers' questions before they ask." },
@@ -105,6 +106,7 @@ export const LANDING_PAGES = {
       eyebrow: "Shopify für Bio-Marken",
       flank: ["für Bio- und nachhaltige Marken", "gestaltet und gebaut von einer Person"],
       word: "shop",
+      heroMeta: ["Shopify für Bio-Marken · Deutschland, remote", "gestaltet und gebaut von einer Person"],
       headline: ["Dein Bio-Produkt ist gut.", "Dein Shop sollte es auch sein."],
       cta: "Kostenloses Erstgespräch buchen",
       problem: {
@@ -112,7 +114,7 @@ export const LANDING_PAGES = {
         answer: ["deine Produkte sind gut.", "dein Shop sollte das zeigen."],
         text: "Viele Bio-Marken starten mit einem Template. Das funktioniert, sieht aber aus wie jeder andere Shop, und Besucher:innen gehen, bevor sie erfahren, was dein Produkt besonders macht. Ich gestalte und baue Shopify-Shops für Bio-Marken, vom ersten Entwurf bis zum Launch.",
       },
-      cardsTitle: "das koche ich.",
+      cardsTitle: "was steht auf der karte?",
       cards: [
         { name: ["design", ""], label: "01", text: "Eine Person vom ersten Entwurf bis zum fertigen Shop. Nichts geht zwischen Design und Entwicklung verloren." },
         { name: ["produkt", "seiten"], label: "02", text: "Seiten, die erzählen, woher dein Produkt kommt, und Fragen beantworten, bevor sie gestellt werden." },
@@ -177,7 +179,7 @@ export const LANDING_PAGES = {
   },
 
   "whatsapp-pre-orders": {
-    wordScale: 0.64,
+    wordScale: 0.59,
     de: {
       youLabel: "Sie",
       seo: {
@@ -188,6 +190,7 @@ export const LANDING_PAGES = {
       eyebrow: "WhatsApp-Vorbestellung",
       flank: ["für Metzgereien, Hofläden und Bäckereien", "aus dem Südschwarzwald, für die Region"],
       word: "bestellt",
+      heroMeta: ["WhatsApp-Vorbestellung für Metzgereien und Hofläden", "aus dem Südschwarzwald, für die Region"],
       headline: ["Vorbestellungen per WhatsApp,", "ohne Zettelwirtschaft."],
       cta: "Unverbindlich anfragen",
       problem: {
@@ -257,6 +260,12 @@ export const LANDING_PAGES = {
           invalid: "Bitte geben Sie Ihren Namen und eine gültige E-Mail an.",
           error: "Da ist etwas schiefgelaufen. Schreiben Sie mir bitte an hello@avzkitchen.com.",
           mail: "Oder schreiben Sie an",
+          intro:
+            "Erzählen Sie mir, was auf Ihrem Tisch liegt: eine neue Idee, eine Website, die nicht verkauft, ein Shop, der Pflege braucht, oder ein Team, das ein extra Paar Hände braucht. Das erste Gespräch ist kostenlos und dauert 30 Minuten.",
+          offer:
+            "Unsicher, wo Sie anfangen sollen? Das Kitchen Table UX Audit ist ein Festpreis-Review Ihrer Website, Ihres Shops oder Ihrer App, mit einer Liste, was Sie zuerst angehen sollten.",
+          book: "Oder buchen Sie ein 30-Minuten-Gespräch",
+          success: "Danke. Ich antworte innerhalb von zwei Werktagen.",
         },
       },
     },
@@ -269,6 +278,7 @@ export const LANDING_PAGES = {
       eyebrow: "WhatsApp pre-orders",
       flank: ["for butchers, farm shops and bakeries", "from the Black Forest, for the region"],
       word: "ordered",
+      heroMeta: ["WhatsApp pre-orders for butchers and farm shops", "from the Black Forest, for the region"],
       headline: ["WhatsApp pre-orders", "without the paper chaos."],
       cta: "Ask for a quick chat",
       problem: {
