@@ -17,6 +17,7 @@ import Footer from "./components/footer/Footer";
 import ScrollToTop from "./components/others/ScrollToTop";
 import ErrorBoundary from "./components/layout/ErrorBoundary";
 import { LINKEDIN_URL } from "./data/site";
+import { LANDING_SLUGS } from "./data/landingPages";
 import "./App.scss";
 import { getLocaleFromPath } from "./i18n/content";
 import { loadGoogleTag, loadUmamiScript } from "./umami";
@@ -43,6 +44,7 @@ const ShopifyDesignPage = lazy(
 const LegalDoc = lazy(() => import("./components/pages/LegalDoc"));
 const NotFound = lazy(() => import("./components/pages/NotFound"));
 const TestKitchen = lazy(() => import("./components/pages/TestKitchen"));
+const NichePage = lazy(() => import("./components/pages/NichePage"));
 
 const COOKIE_CONSENT_KEY = "avz-cookie-consent";
 
@@ -276,6 +278,18 @@ export const AppRoutes = () => {
                   path="/de/services"
                   element={<ServicesPage locale="de" />}
                 />
+                {LANDING_SLUGS.flatMap((slug) => [
+                  <Route
+                    key={slug}
+                    path={`/services/${slug}`}
+                    element={<NichePage slug={slug} locale={locale} />}
+                  />,
+                  <Route
+                    key={`de-${slug}`}
+                    path={`/de/services/${slug}`}
+                    element={<NichePage slug={slug} locale="de" />}
+                  />,
+                ])}
                 <Route
                   path="/services/quick-ux-audit"
                   element={
