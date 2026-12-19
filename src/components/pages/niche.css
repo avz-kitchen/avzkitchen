@@ -106,7 +106,8 @@
 .k-nh__tag {
   position: absolute;
   left: 2.5cqw;
-  bottom: -2.5cqw;
+  right: 2.5cqw;
+  bottom: 2.2cqw;
   z-index: 5;
   margin: 0;
   font-size: 10.42cqw;
@@ -400,87 +401,6 @@
 .k-np-faq details p {
   max-width: 62ch;
   margin: 16px 0 0;
-}
-
-/* contact form + giant wordmark */
-.k-np-talk {
-  padding-top: var(--k-section);
-  overflow: hidden;
-  background: var(--k-box);
-}
-
-.k-np-form {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 920px;
-}
-
-.k-np-form > .k-lab {
-  margin: 0 0 12px;
-}
-
-.k-np-form .k-picks {
-  justify-content: flex-start;
-  font-size: clamp(24px, 3vw, 44px);
-  font-weight: var(--k-light);
-  letter-spacing: -0.04em;
-}
-
-.k-np-form .k-picks label span {
-  padding: 0 14px;
-}
-
-.k-np-form .k-btn {
-  margin-top: 40px;
-}
-
-/* the shared form is drawn for plum; on this light page it uses ink and wine */
-.k-np-talk .k-picks label:hover span,
-.k-np-talk .k-picks input:checked + span {
-  color: var(--k-ink);
-}
-
-.k-np-talk .k-picks input:checked + span {
-  border-color: var(--k-wine);
-}
-
-.k-np-talk .k-picks input:focus-visible + span,
-.k-np-talk .k-btn:focus-visible {
-  outline-color: var(--k-wine);
-}
-
-.k-np-talk .k-field input,
-.k-np-talk .k-field textarea {
-  border-bottom-color: var(--k-ink);
-}
-
-.k-np-talk .k-field input:focus,
-.k-np-talk .k-field textarea:focus {
-  border-bottom-color: var(--k-wine);
-  box-shadow: 0 1px 0 0 var(--k-wine);
-}
-
-.k-np-form .k-btn {
-  border-color: var(--k-wine);
-  background: var(--k-wine);
-  color: var(--k-bg);
-}
-
-.k-np-form__note {
-  margin: 16px 0 0;
-  font-size: 15px;
-}
-
-.k-np-wordmark {
-  margin: clamp(64px, 8vw, 120px) 0 0;
-  padding-left: 1vw;
-  font-size: 25vw;
-  font-weight: var(--k-regular);
-  line-height: 0.78;
-  letter-spacing: -0.07em;
-  white-space: nowrap;
-  color: #5b5560;
 }
 
 @media (prefers-reduced-motion: reduce) {

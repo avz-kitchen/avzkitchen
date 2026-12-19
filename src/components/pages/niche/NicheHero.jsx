@@ -32,6 +32,32 @@ const cq = (px) => `${(px / 14.4).toFixed(3)}cqw`;
 
 const NicheHero = ({ word, scale = 1, meta, headline }) => {
   const ref = useRef(null);
+  const tagRef = useRef(null);
+
+  /* the headline fills one line edge to edge, whatever its length;
+     on phones it wraps instead (CSS) */
+  useEffect(() => {
+    const hero = ref.current;
+    const tag = tagRef.current;
+    if (!hero || !tag) return undefined;
+    const phone = window.matchMedia("(max-width: 760px)");
+    const fit = () => {
+      tag.style.fontSize = "";
+      tag.style.width = "";
+      if (phone.matches) return;
+      const room = hero.clientWidth * 0.95;
+      tag.style.fontSize = "100px";
+      tag.style.width = "max-content";
+      const width = tag.getBoundingClientRect().width;
+      tag.style.width = "";
+      tag.style.fontSize = `${Math.min(hero.clientWidth * 0.1042, (100 * room) / width)}px`;
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(hero);
+    document.fonts?.ready.then(fit);
+    return () => observer.disconnect();
+  }, [headline]);
 
   useEffect(() => {
     const hero = ref.current;
@@ -102,7 +128,7 @@ const NicheHero = ({ word, scale = 1, meta, headline }) => {
         <p>{meta[0]}</p>
         <p>{meta[1]}</p>
       </div>
-      <h1 className="k-nh__tag" id="np-h1">
+      <h1 className="k-nh__tag" id="np-h1" ref={tagRef}>
         {headline[0]}
         <span className="k-sr"> {headline[1]}</span>
       </h1>

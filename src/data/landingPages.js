@@ -260,6 +260,12 @@ export const LANDING_PAGES = {
           invalid: "Bitte geben Sie Ihren Namen und eine gültige E-Mail an.",
           error: "Da ist etwas schiefgelaufen. Schreiben Sie mir bitte an hello@avzkitchen.com.",
           mail: "Oder schreiben Sie an",
+          intro:
+            "Erzählen Sie mir, was auf Ihrem Tisch liegt: eine neue Idee, eine Website, die nicht verkauft, ein Shop, der Pflege braucht, oder ein Team, das ein extra Paar Hände braucht. Das erste Gespräch ist kostenlos und dauert 30 Minuten.",
+          offer:
+            "Unsicher, wo Sie anfangen sollen? Das Kitchen Table UX Audit ist ein Festpreis-Review Ihrer Website, Ihres Shops oder Ihrer App, mit einer Liste, was Sie zuerst angehen sollten.",
+          book: "Oder buchen Sie ein 30-Minuten-Gespräch",
+          success: "Danke. Ich antworte innerhalb von zwei Werktagen.",
         },
       },
     },

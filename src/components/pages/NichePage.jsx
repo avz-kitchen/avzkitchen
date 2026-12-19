@@ -1,21 +1,18 @@
 import PropTypes from "prop-types";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
-import TopicPicker from "../contactSection/TopicPicker";
-import { useEnquiryForm } from "../contactSection/useEnquiryForm";
+import ContactSection from "../contactSection/ContactSection";
 import { getLandingPage } from "../../data/landingPages";
 import { getLocalizedPath } from "../../i18n/content";
-import { getCopy } from "../../i18n/kitchen";
 import NotFound from "./NotFound";
 import NicheHero from "./niche/NicheHero";
-import "../contactSection/contact.css";
 import "./niche.css";
 
 /*
  * Niche landing page (canvas "Service page · full page (light)"):
  * eFood-style poster hero → "you" asks, I answer → four tilted cards →
  * proof → after launch (one line) → how we start → who's cooking →
- * questions → contact form → giant "let's cook!". All light.
+ * questions → the site's shared contact section. All light.
  * Copy lives in data/landingPages.js.
  */
 const Split = ({ parts }) => (
@@ -43,16 +40,11 @@ You.propTypes = { label: PropTypes.string.isRequired, children: PropTypes.node }
 
 const NichePage = ({ slug, locale = "en" }) => {
   const page = getLandingPage(slug, locale);
-  /* the page can override the shared form wording, e.g. "Sie" on local pages */
-  const c = { ...getCopy(locale).contact, ...(page?.contact.form || {}) };
-  const { bind, topics, setTopics, status, submit } = useEnquiryForm(page ? [page.contact.topics[0].value] : []);
   if (!page) return <NotFound locale={locale} />;
 
   const de = locale === "de";
   const you = page.youLabel || (de ? "du" : "you");
-  const me = de ? "ich" : "me";
   const path = `/services/${slug}`;
-  const message = { invalid: c.invalid, sending: c.sending, sent: c.success, error: c.error }[status] || "";
   const proof = page.case || page.story;
 
   return (
@@ -204,55 +196,10 @@ const NichePage = ({ slug, locale = "en" }) => {
         </div>
       </section>
 
-      <section className="k-np-talk" id="talk" aria-labelledby="np-talk">
-        <div className="k-wrap">
-          <You label={me}>
-            <span id="np-talk">{page.contact.me}</span>
-          </You>
-          <form className="k-np-form" onSubmit={submit} noValidate>
-            <p className="k-lab k-mute">{page.contact.legend}</p>
-            <TopicPicker
-              legend={page.contact.legend}
-              name="topic"
-              options={page.contact.topics}
-              value={topics}
-              onChange={setTopics}
-            />
-            <div className="k-fields">
-              <label className="k-field">
-                <span>{c.name}</span>
-                <input name="name" autoComplete="name" required {...bind("name")} />
-              </label>
-              <label className="k-field">
-                <span>{c.email}</span>
-                <input name="email" type="email" autoComplete="email" required {...bind("email")} />
-              </label>
-              <label className="k-field k-field--wide">
-                <span>{c.message}</span>
-                <textarea name="message" rows="2" {...bind("message")} />
-              </label>
-            </div>
-            <button className="k-btn k-btn--big" type="submit" disabled={status === "sending"}>
-              {page.contact.send} <span aria-hidden="true">→</span>
-            </button>
-            <p className="k-mute k-np-form__note">
-              {c.promise} {c.privacyNote}{" "}
-              <Link className="k-invite__privacy" to={getLocalizedPath("/privacy", locale)}>
-                {c.privacyLink}
-              </Link>
-            </p>
-            <p className="k-invite__status" role="status">
-              {message}
-            </p>
-            <p className="k-mute k-np-form__note">
-              {c.mail} <a href="mailto:hello@avzkitchen.com">hello@avzkitchen.com</a>
-            </p>
-          </form>
-        </div>
-        <p className="k-np-wordmark" aria-hidden="true">
-          let&apos;s cook!
-        </p>
-      </section>
+      <ContactSection
+        locale={locale}
+        overrides={{ topics: page.contact.topics, legend: page.contact.legend, ...(page.contact.form || {}) }}
+      />
     </div>
   );
 };
