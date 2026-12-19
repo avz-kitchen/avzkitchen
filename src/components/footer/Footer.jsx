@@ -5,6 +5,7 @@ import { getLocalizedPath } from "../../i18n/content";
 import { getCopy, fill } from "../../i18n/kitchen";
 import { openCookieSettings } from "../cookie/cookieSettings";
 import { EMAIL, LINKEDIN_URL, GITHUB_URL, CV_PATH } from "../../data/site";
+import { CV_FILES } from "../../data/cv";
 import ArtichokeMark from "../brand/ArtichokeMark";
 import "./footer.css";
 
@@ -14,12 +15,9 @@ const SOCIAL = [
   { label: "Instagram", href: "https://www.instagram.com/avzkitchen/" },
 ];
 
-/* Five artichokes tumble through the giant wordmark: some behind the
-   letters, some in front. Position and size live in footer.css
-   (k-footer__chok--1 … --5); motion is transform-only and stops for
-   prefers-reduced-motion. */
-const CHOKES = [1, 2, 3, 4, 5];
-
+/* "After dark": plum footer with a big light "Let's cook!", mono labels,
+   sitemap and social columns, and a giant light wordmark with the
+   artichoke standing between "avz" and "kitchen". */
 const Footer = ({ locale = "en" }) => {
   const t = getCopy(locale).footer;
   const nav = getCopy(locale).nav;
@@ -50,55 +48,77 @@ const Footer = ({ locale = "en" }) => {
   ];
 
   return (
-    <footer className="k-footer">
-      <nav className="k-footer__nav" aria-label={t.navLabel}>
-        {sitemap.map((item) => (
-          <Link key={item.to} to={path(item.to)}>
-            {item.label}
+    <footer className="k-footer k-dark">
+      <div className="k-footer__top">
+        <div className="k-footer__call">
+          <h2 className="k-footer__title">{t.title}</h2>
+          <Link className="k-footer__cta" to={path("/contact")}>
+            {t.cta} <span aria-hidden="true">→</span>
           </Link>
-        ))}
-        {SOCIAL.map((item) => (
-          <a
-            key={item.label}
-            href={item.href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {item.label}
-            <span aria-hidden="true"> ↗</span>
-            <span className="k-sr"> {t.newTab}</span>
-          </a>
-        ))}
-      </nav>
-
-      <p className="k-footer__wordmark" aria-hidden="true">
-        avz kitchen
-      </p>
-
-      {CHOKES.map((n) => (
-        <div key={n} className={`k-footer__chok k-footer__chok--${n}`}>
-          <ArtichokeMark />
         </div>
-      ))}
 
-      <div className="k-footer__call">
-        <h2 className="k-footer__title">
-          <Link to={path("/contact")}>{t.title}</Link>
-        </h2>
-        <p className="k-footer__email">
-          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          <button type="button" onClick={copyEmail}>
-            {copied ? t.copied : t.copy}
-          </button>
-          <span className="k-sr" role="status">
-            {copied ? t.copiedStatus : ""}
-          </span>
-        </p>
-        <p className="k-footer__where">{t.where}</p>
+        <div className="k-footer__cols">
+          <nav aria-label={t.sitemap}>
+            <span className="k-footer__label">{t.sitemap}</span>
+            {sitemap.map((item) => (
+              <Link key={item.to} to={path(item.to)}>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+          <nav aria-label={t.elsewhere}>
+            <span className="k-footer__label">{t.elsewhere}</span>
+            {SOCIAL.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {item.label}
+                <span aria-hidden="true"> ↗</span>
+                <span className="k-sr"> {t.newTab}</span>
+              </a>
+            ))}
+          </nav>
+        </div>
       </div>
 
-      <p className="k-footer__role" aria-hidden="true">
-        {t.role}
+      <div className="k-footer__info">
+        <div>
+          <span className="k-footer__label">{t.newProject}</span>
+          <p>
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <button
+              type="button"
+              className="k-footer__copy"
+              onClick={copyEmail}
+            >
+              {copied ? t.copied : t.copy}
+            </button>
+            <span className="k-sr" role="status">
+              {copied ? t.copiedStatus : ""}
+            </span>
+          </p>
+        </div>
+        <div>
+          <span className="k-footer__label">{t.hiring}</span>
+          <p>
+            <a href={CV_FILES.career} download>
+              {t.cvDownload} <span aria-hidden="true">↓</span>
+            </a>
+          </p>
+        </div>
+        <div>
+          <span className="k-footer__label">{t.basedIn}</span>
+          <p>{t.where}</p>
+        </div>
+      </div>
+
+      <p className="k-footer__wordmark" aria-hidden="true">
+        avz
+        <ArtichokeMark className="k-footer__chok" />
+        kitchen
       </p>
 
       <div className="k-footer__legal">
