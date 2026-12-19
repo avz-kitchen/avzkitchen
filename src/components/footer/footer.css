@@ -1,35 +1,166 @@
-.k-footer__bar {
+/*
+ * Footer "After dark": plum, mono labels, contact details, sitemap
+ * and social columns, and a giant light "avz kitchen" wordmark
+ * with the artichoke between the words. The wordmark scales with the
+ * footer's own width (cqi), so it always spans edge to edge.
+ */
+.k-footer {
+  container-type: inline-size;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px 24px;
-  padding-block: 22px 26px;
-  border-top: 1px solid rgba(246, 243, 234, 0.2);
-  font-size: 15px;
-  color: var(--k-mute);
-}
-
-.k-footer nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
+  flex-direction: column;
+  overflow: hidden;
+  /* same left and right edges as .k-wrap, so it lines up with the
+     contact section above and the header */
+  padding: var(--k-s5)
+    max(var(--k-gutter), calc((100% - var(--k-max)) / 2 + var(--k-gutter))) 0;
 }
 
 .k-footer a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
 }
 
-.k-footer a:hover {
-  color: var(--k-bg);
+.k-footer a:hover,
+.k-footer button:hover {
+  color: var(--k-ember);
 }
 
-.k-footer__cookies {
+.k-footer button {
   padding: 0;
   border: 0;
   background: none;
   color: inherit;
   font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
   cursor: pointer;
+}
+
+.k-footer__label {
+  color: var(--k-mute-dark);
+  font-family: var(--k-mono);
+  font-size: var(--k-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* top: call to action + columns */
+.k-footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--k-s5);
+}
+
+.k-footer__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--k-s5);
+  width: min(100%, 520px);
+  font-family: var(--k-mono);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.k-footer__cols nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.k-footer__cols .k-footer__label {
+  margin-bottom: 10px;
+}
+
+.k-footer__cols a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
+
+/* contact row */
+.k-footer__info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--k-s4);
+  font-family: var(--k-mono);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.k-footer__info p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 6px 0 0;
+}
+
+.k-footer__info a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.k-footer .k-footer__copy {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid rgba(246, 243, 234, 0.35);
+  border-radius: var(--k-pill);
+  color: var(--k-mute-dark);
+  font-size: var(--k-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.k-footer .k-footer__copy:hover {
+  border-color: var(--k-ember);
+  background: var(--k-ember);
+  color: var(--k-ink);
+}
+
+/* the giant light wordmark */
+.k-footer__wordmark {
+  margin: var(--k-s7) 0 0;
+  font-size: 21.6cqi;
+  font-weight: var(--k-light);
+  letter-spacing: -0.06em;
+  line-height: 0.74;
+  white-space: nowrap;
+}
+
+.k-footer__chok {
+  width: 0.4em;
+  height: 0.55em;
+  margin: 0 -0.02em 0 0.02em;
+  vertical-align: -0.02em;
+}
+
+/* legal row */
+.k-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 24px;
+  padding: var(--k-s4) 0 var(--k-s3);
+  color: var(--k-mute-dark);
+  font-family: var(--k-mono);
+  font-size: var(--k-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.k-footer__legal nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.k-footer__legal a,
+.k-footer__legal button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
