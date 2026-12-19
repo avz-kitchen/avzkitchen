@@ -266,6 +266,13 @@ const en = {
   services: {
     back: "Back to the kitchen",
     tags: "UX audit · conversion · accessibility",
+    /* poster wall: structural labels, AV to replace */
+    posters: {
+      title: "what's cooking",
+      label: "Services",
+      open: "Open",
+      audit: "See the audit",
+    },
     title: ["kitchen table", "UX audit"],
     note: "Fixed fee. No surprises.",
     intro: "Visitors leave somewhere between looking and buying, and you don't know where. I go through your website, shop or app the way your customers do, and you get a clear list of what to fix first.",
@@ -588,6 +595,12 @@ const de = {
   services: {
     back: "Zurück in die Küche",
     tags: "UX-Audit · Conversion · Barrierefreiheit",
+    posters: {
+      title: "was gerade kocht",
+      label: "Leistungen",
+      open: "Öffnen",
+      audit: "Zum Audit",
+    },
     title: ["Küchentisch-", "UX-Audit"],
     note: "Festpreis. Keine Überraschungen.",
     intro: "Besucher:innen springen irgendwo zwischen Anschauen und Kaufen ab, und du weißt nicht, wo. Ich gehe durch deine Website, deinen Shop oder deine App, so wie deine Kund:innen, und du bekommst eine klare Liste, was du zuerst angehen solltest.",
