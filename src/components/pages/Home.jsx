@@ -1,23 +1,22 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { Helmet } from "react-helmet";
 import HomeHero from "../heroSection/HomeHero";
 import HowICook from "../howICook/HowICook";
 import ArtichokeJourney from "../howICook/ArtichokeJourney";
-import SignatureDishes from "../project/SignatureDishes";
+import WorkWall from "../work/WorkWall";
 import AboutTeaser from "../aboutSection/AboutTeaser";
 import TestKitchenTeaser from "../testKitchen/TestKitchenTeaser";
 import ContactSection from "../contactSection/ContactSection";
 import { getCopy } from "../../i18n/kitchen";
 
-/* Lean homepage: hero → how I cook → signature dishes → about → test kitchen → contact */
+/* Homepage: hero → work → how I cook → about → test kitchen → contact */
 const Home = ({ locale = "en" }) => {
-  /* the hero artichoke travels into the story: both ends share refs */
-  const heroMarkRef = useRef(null);
   const seo = getCopy(locale).seo.home;
-  const storyRef = useRef(null);
-  const storySvgRef = useRef(null);
-  const storyPlantRef = useRef(null);
+  /* the hero artichoke flies past the work into "how I cook" */
+  const heroMarkRef = useRef(null);
+  const howArtRef = useRef(null);
+  const [arrived, setArrived] = useState(false);
 
   return (
     <>
@@ -32,14 +31,9 @@ const Home = ({ locale = "en" }) => {
         <link rel="alternate" hrefLang="de" href="https://avzkitchen.com/de" />
       </Helmet>
       <HomeHero locale={locale} markRef={heroMarkRef} />
-      <HowICook locale={locale} sectionRef={storyRef} svgRef={storySvgRef} plantRef={storyPlantRef} />
-      <ArtichokeJourney
-        heroMarkRef={heroMarkRef}
-        storyRef={storyRef}
-        storySvgRef={storySvgRef}
-        storyPlantRef={storyPlantRef}
-      />
-      <SignatureDishes locale={locale} />
+      <WorkWall locale={locale} />
+      <HowICook locale={locale} artRef={howArtRef} arrived={arrived} />
+      <ArtichokeJourney heroRef={heroMarkRef} targetRef={howArtRef} onLand={setArrived} />
       <AboutTeaser locale={locale} />
       <TestKitchenTeaser locale={locale} />
       <ContactSection locale={locale} />

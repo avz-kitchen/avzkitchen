@@ -1,115 +1,89 @@
 import { useEffect, useRef } from "react";
 import PropTypes from "prop-types";
-import PlantMark from "../brand/PlantMark";
-import { PLANT_BOX, STORY_VIEW } from "../brand/artichoke";
+import Artichoke from "../brand/Artichoke";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 
-const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
-const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-const lerp = (a, b, t) => a + (b - a) * t;
-
-/* where the plant sits on screen inside the story svg (viewBox "meet") */
-const plantRectIn = (svg) => {
-  const box = svg.getBoundingClientRect();
-  const scale = Math.min(box.width / STORY_VIEW.w, box.height / STORY_VIEW.h);
-  const offX = (box.width - STORY_VIEW.w * scale) / 2;
-  const offY = (box.height - STORY_VIEW.h * scale) / 2;
-  return {
-    left: box.left + offX + (PLANT_BOX.x - STORY_VIEW.x) * scale,
-    top: box.top + offY + (PLANT_BOX.y - STORY_VIEW.y) * scale,
-    width: PLANT_BOX.w * scale,
-    height: PLANT_BOX.h * scale,
-  };
+const SIZE = 100; /* the flyer's own width; it is scaled from there */
+const clamp = (v) => Math.min(1, Math.max(0, v));
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+const mix = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, w: a.w + (b.w - a.w) * t });
+const box = (node) => {
+  const r = node.getBoundingClientRect();
+  return { x: r.left, y: r.top, w: r.width, h: r.height };
 };
 
 /*
- * The hero artichoke travels down into "how I cook" as the hero scrolls
- * away, then hands over to the story artichoke, which gets peeled.
- * Only this one trip: it does not wander through other sections.
- * With reduced motion nothing moves; both artichokes simply stay put.
+ * The hero artichoke travels down the page: it parks small at the right
+ * edge while the work posters pass, then lands whole in "how I cook",
+ * where it gets peeled. One drawing, moved with transform only.
+ * With reduced motion nothing flies; both artichokes stay in place.
  */
-const ArtichokeJourney = ({ heroMarkRef, storySvgRef, storyPlantRef, storyRef }) => {
-  const travelerRef = useRef(null);
+const ArtichokeJourney = ({ heroRef, targetRef, onLand }) => {
+  const flyerRef = useRef(null);
   const reduced = usePrefersReducedMotion();
 
   useEffect(() => {
-    const hero = heroMarkRef.current;
-    const svg = storySvgRef.current;
-    const plant = storyPlantRef.current;
-    const story = storyRef.current;
-    const traveler = travelerRef.current;
-    if (!hero || !svg || !plant || !story || !traveler) return undefined;
-
-    const show = (node, visible) => {
-      node.style.visibility = visible ? "visible" : "hidden";
-    };
-
-    if (reduced) {
-      show(hero, true);
-      show(plant, true);
-      show(traveler, false);
+    const hero = heroRef.current;
+    const target = targetRef.current;
+    const flyer = flyerRef.current;
+    const work = document.getElementById("work");
+    if (reduced || !hero || !target || !flyer || !work) {
+      onLand(true);
       return undefined;
     }
 
-    let ticking = false;
-    const frame = () => {
-      ticking = false;
-      const header = parseFloat(getComputedStyle(story.firstElementChild).top) || 0;
-      const end = Math.max(1, story.getBoundingClientRect().top + window.scrollY - header);
-      const t = clamp(window.scrollY / end);
+    let landed = null;
+    let frame = 0;
+    hero.style.visibility = "hidden";
 
-      if (t <= 0 || t >= 1) {
-        show(traveler, false);
-        show(hero, t <= 0);
-        show(plant, t >= 1);
-        return;
+    const update = () => {
+      frame = 0;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const small = vw < 760;
+      const from = box(hero);
+      const to = box(target);
+      const w = small ? 64 : 110;
+      const park = { x: vw - w - (small ? 12 : 28), y: vh * 0.5 - w * 0.55, w };
+      const toWork = clamp(window.scrollY / Math.max(1, work.offsetTop - 80));
+      const toHow = clamp(1 - (to.y - (vh - to.h) / 2) / (vh * 0.85));
+      const r = toHow > 0 ? mix(park, to, ease(toHow)) : mix(from, park, ease(toWork));
+      const done = toHow >= 1;
+
+      flyer.style.transform = `translate(${r.x}px, ${r.y}px) scale(${r.w / SIZE})`;
+      flyer.style.opacity = done ? 0 : 1;
+      target.style.opacity = done ? 1 : 0;
+      if (done !== landed) {
+        landed = done;
+        onLand(done);
       }
-
-      const from = hero.getBoundingClientRect();
-      const to = plantRectIn(svg);
-      const k = ease(t);
-      const width = lerp(from.width, to.width, k);
-      const height = lerp(from.height, to.height, k);
-      const x = lerp(from.left, to.left, k);
-      const y = lerp(from.top, to.top, k);
-      const tilt = Math.sin(t * Math.PI) * -12;
-
-      traveler.style.width = `${to.width}px`;
-      traveler.style.height = `${to.height}px`;
-      traveler.style.transform = `translate(${x}px, ${y}px) scale(${width / to.width}, ${height / to.height}) translate(${to.width / 2}px, ${to.height / 2}px) rotate(${tilt}deg) translate(${-to.width / 2}px, ${-to.height / 2}px)`;
-      show(traveler, true);
-      show(hero, false);
-      show(plant, false);
     };
-
     const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(frame);
-      }
+      if (!frame) frame = requestAnimationFrame(update);
     };
 
-    frame();
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
-      show(hero, true);
-      show(plant, true);
+      hero.style.visibility = "";
+      target.style.opacity = "";
     };
-  }, [heroMarkRef, storySvgRef, storyPlantRef, storyRef, reduced]);
+  }, [heroRef, targetRef, onLand, reduced]);
 
-  return <PlantMark ref={travelerRef} className="k-journey" style={{ visibility: "hidden" }} />;
+  return reduced ? null : <Artichoke ref={flyerRef} className="k-flyer" style={{ width: SIZE, opacity: 0 }} />;
 };
 
 const refShape = PropTypes.shape({ current: PropTypes.any });
 
 ArtichokeJourney.propTypes = {
-  heroMarkRef: refShape.isRequired,
-  storySvgRef: refShape.isRequired,
-  storyPlantRef: refShape.isRequired,
-  storyRef: refShape.isRequired,
+  heroRef: refShape.isRequired,
+  targetRef: refShape.isRequired,
+  /* told true when the artichoke has landed in "how I cook", false when it flies again */
+  onLand: PropTypes.func.isRequired,
 };
 
 export default ArtichokeJourney;

@@ -1,58 +1,82 @@
+import { useState } from "react";
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
-import { getFeaturedExperiment } from "../../data/testKitchen";
+import { experiments } from "../../data/testKitchen";
 import { getLocalizedPath } from "../../i18n/content";
 import { getCopy } from "../../i18n/kitchen";
 import "./testKitchenTeaser.css";
 
-/* Homepage: a short look into the test kitchen, the featured experiment only. */
+/* the featured experiment first, then the rest */
+const LIST = [...experiments].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+
+/* Homepage test kitchen: an index of big names, the chosen one shown as a poster. */
 const TestKitchenTeaser = ({ locale = "en" }) => {
   const t = getCopy(locale).testKitchen;
-  const dish = getFeaturedExperiment();
+  const [cur, setCur] = useState(0);
+  const dish = LIST[cur];
   const page = getLocalizedPath("/test-kitchen", locale);
 
   return (
-    <section className="k-wrap k-sec k-tkt" id="test-kitchen" aria-labelledby="tkt-h">
-      <div className="k-head">
-        <h2 className="k-title" id="tkt-h">
-          {t.title[0]} <strong>{t.title[1]}</strong>
-        </h2>
-        <Link to={page} className="k-link">
-          {t.all} <span aria-hidden="true">→</span>
-        </Link>
-      </div>
-      <article className="k-tkt__card">
-        <a className="k-tkt__img" href={dish.url} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
-          <img
-            src={dish.imageSmall}
-            srcSet={`${dish.imageSmall} 640w, ${dish.image} 1280w`}
-            sizes="(max-width: 860px) 100vw, 50vw"
-            width="1280"
-            height="800"
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-        </a>
-        <div className="k-tkt__text">
-          <p className="k-lab k-accent">{t.featured}</p>
-          <h3>
-            {dish.name}
-            <span className="k-mute"> {dish.issue}</span>
-          </h3>
-          <p className="k-mute">{t.teaserNote}</p>
-          <div className="k-tkt__acts">
-            <Link to={page} className="k-link">
-              {t.readRecipe} <span aria-hidden="true">→</span>
-            </Link>
+    <section className="k-tkt" id="test-kitchen" aria-labelledby="tkt-h">
+      <div className="k-wrap k-sec">
+        <div className="k-head">
+          <div>
+            <h2 className="k-title" id="tkt-h">
+              {t.title.join(" ")}
+            </h2>
+            <p className="k-mute">{t.teaserNote}</p>
+          </div>
+          <Link to={page} className="k-link">
+            {t.all} <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+
+        <div className="k-tkt__grid">
+          <ul className="k-tkt__index">
+            {LIST.map((item, i) => (
+              <li key={item.slug}>
+                <button
+                  type="button"
+                  aria-current={i === cur}
+                  onClick={() => setCur(i)}
+                  onMouseEnter={() => setCur(i)}
+                  onFocus={() => setCur(i)}
+                >
+                  <b>{item.name}</b>
+                  <span>{item.issue}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <article className="k-tkt__poster" aria-live="polite">
+            <img
+              key={dish.slug}
+              src={dish.imageSmall}
+              srcSet={`${dish.imageSmall} 640w, ${dish.image} 1280w`}
+              sizes="(max-width: 860px) 100vw, 45vw"
+              width="1280"
+              height="800"
+              alt={dish.imageAlt}
+              loading="lazy"
+              decoding="async"
+            />
+            <h3>{dish.name}</h3>
+            <p>{dish.recipe.craving}</p>
+            <p className="k-mute">{dish.recipe.method}</p>
+            <ul className="k-tkt__tags" aria-label={t.steps.pantry}>
+              {dish.pantry.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
             {dish.url && (
               <a className="k-link" href={dish.url} target="_blank" rel="noopener noreferrer">
-                {t.visit} <span aria-hidden="true">↗</span>
+                {t.open} <span aria-hidden="true">↗</span>
               </a>
             )}
-          </div>
+          </article>
         </div>
-      </article>
+      </div>
     </section>
   );
 };
