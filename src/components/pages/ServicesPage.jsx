@@ -9,6 +9,7 @@ import { getCopy } from "../../i18n/kitchen";
 import "../contactSection/contact.css";
 import "./services.css";
 import PageHero from "../layout/PageHero";
+import ServicePosters from "../serviceSection/ServicePosters";
 
 /*
  * Services, led by the entry offer: the Kitchen Table UX Audit.
@@ -66,7 +67,9 @@ const ServicesPage = ({ locale = "en" }) => {
         note={t.note}
       />
 
-      <section className="k-wrap" aria-label={t.title.join(" ")}>
+      <ServicePosters locale={locale} auditId="svc-audit" />
+
+      <section className="k-wrap" id="svc-audit" aria-label={t.title.join(" ")}>
         <p className="k-svc-intro">{t.intro}</p>
         <dl className="k-svc-facts">
           {t.facts.map(([term, value]) => (

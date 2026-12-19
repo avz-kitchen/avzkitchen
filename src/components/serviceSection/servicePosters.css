@@ -1,0 +1,193 @@
+/* Posters on the wall: three tall posters, the open one takes the room */
+.k-sp__wall {
+  display: flex;
+  gap: 12px;
+  height: clamp(460px, 44vw, 600px);
+  margin: var(--k-s5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.k-sp__poster {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--k-box);
+}
+
+.k-sp__poster.is-open {
+  flex-grow: 4.2;
+}
+
+.k-sp__poster--2 {
+  background: #dce0c8;
+}
+
+.k-sp__poster--3 {
+  background: var(--k-ink);
+  color: var(--k-bg);
+}
+
+/* closed poster: number on top, the name runs up the side */
+.k-sp__tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+  padding: 18px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.k-sp__poster.is-open .k-sp__tab {
+  display: none;
+}
+
+.k-sp__n {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.k-sp__label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: clamp(24px, 2.6vw, 38px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  transition: transform 0.3s var(--k-ease);
+}
+
+.k-sp__tab:hover .k-sp__label {
+  transform: rotate(180deg) translateY(4px);
+}
+
+/* open poster */
+.k-sp__body {
+  flex: 1;
+  display: grid;
+  grid-template-rows: 1fr auto auto auto;
+  gap: var(--k-s2);
+  padding: clamp(20px, 2.6vw, 32px);
+  animation: k-sp-in 0.45s var(--k-ease);
+}
+
+.k-sp__body[hidden] {
+  display: none;
+}
+
+.k-sp__word {
+  margin: 0;
+  font-size: clamp(64px, 11vw, 170px);
+  font-weight: var(--k-light);
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  text-transform: lowercase;
+  overflow-wrap: anywhere;
+}
+
+.k-sp__head {
+  max-width: 24ch;
+  margin: 0;
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.k-sp__head span {
+  display: block;
+}
+
+.k-sp__line {
+  margin: 0;
+  font-size: var(--k-small);
+  color: var(--k-mute);
+}
+
+.k-sp__poster--3 .k-sp__line {
+  color: var(--k-mute-dark);
+}
+
+.k-sp__go {
+  justify-self: start;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  margin-top: var(--k-s2);
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+}
+
+.k-sp__go:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@keyframes k-sp-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* phones: a stack, closed posters become slim rows */
+@media (max-width: 760px) {
+  .k-sp__wall {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .k-sp__poster,
+  .k-sp__poster.is-open {
+    flex: none;
+  }
+
+  .k-sp__tab {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 16px;
+    min-height: 72px;
+  }
+
+  .k-sp__label {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 22px;
+    white-space: normal;
+  }
+
+  .k-sp__tab:hover .k-sp__label {
+    transform: none;
+  }
+
+  .k-sp__body {
+    min-height: 380px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-sp__body {
+    animation: none;
+  }
+
+  .k-sp__label {
+    transition: none;
+  }
+}
