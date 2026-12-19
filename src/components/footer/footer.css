@@ -1,6 +1,6 @@
 /*
- * Footer "After dark": plum, a big light "Let's cook!", mono labels,
- * sitemap and social columns, and a giant light "avz kitchen" wordmark
+ * Footer "After dark": plum, mono labels, contact details, sitemap
+ * and social columns, and a giant light "avz kitchen" wordmark
  * with the artichoke between the words. The wordmark scales with the
  * footer's own width (cqi), so it always spans edge to edge.
  */
@@ -50,39 +50,6 @@
   gap: var(--k-s5);
 }
 
-.k-footer__call {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--k-s5);
-}
-
-.k-footer__title {
-  margin: 0;
-  font-size: clamp(64px, 10cqi, 150px);
-  font-weight: var(--k-light);
-  letter-spacing: -0.06em;
-  line-height: 0.88;
-}
-
-.k-footer a.k-footer__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 52px;
-  padding: 0 28px;
-  border-radius: var(--k-pill);
-  background: var(--k-ember);
-  color: var(--k-ink);
-  font-size: 18px;
-  font-weight: var(--k-regular);
-}
-
-.k-footer a.k-footer__cta:hover {
-  background: var(--k-bg);
-  color: var(--k-ink);
-}
-
 .k-footer__cols {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -112,9 +79,8 @@
 /* contact row */
 .k-footer__info {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--k-s4) var(--k-s5);
-  margin-top: var(--k-s6);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--k-s4);
   font-family: var(--k-mono);
   font-size: 14px;
   letter-spacing: 0.02em;
@@ -194,10 +160,4 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-}
-
-@media (max-width: 760px) {
-  .k-footer__info {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }

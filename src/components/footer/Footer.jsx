@@ -15,8 +15,8 @@ const SOCIAL = [
   { label: "Instagram", href: "https://www.instagram.com/avzkitchen/" },
 ];
 
-/* "After dark": plum footer with a big light "Let's cook!", mono labels,
-   sitemap and social columns, and a giant light wordmark with the
+/* "After dark": plum footer with mono labels, contact details, sitemap
+   and social columns, and a giant light wordmark with the
    artichoke standing between "avz" and "kitchen". */
 const Footer = ({ locale = "en" }) => {
   const t = getCopy(locale).footer;
@@ -50,11 +50,35 @@ const Footer = ({ locale = "en" }) => {
   return (
     <footer className="k-footer k-dark">
       <div className="k-footer__top">
-        <div className="k-footer__call">
-          <h2 className="k-footer__title">{t.title}</h2>
-          <Link className="k-footer__cta" to={path("/contact")}>
-            {t.cta} <span aria-hidden="true">→</span>
-          </Link>
+        <div className="k-footer__info">
+          <div>
+            <span className="k-footer__label">{t.newProject}</span>
+            <p>
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <button
+                type="button"
+                className="k-footer__copy"
+                onClick={copyEmail}
+              >
+                {copied ? t.copied : t.copy}
+              </button>
+              <span className="k-sr" role="status">
+                {copied ? t.copiedStatus : ""}
+              </span>
+            </p>
+          </div>
+          <div>
+            <span className="k-footer__label">{t.hiring}</span>
+            <p>
+              <a href={CV_FILES.career} download>
+                {t.cvDownload} <span aria-hidden="true">↓</span>
+              </a>
+            </p>
+          </div>
+          <div>
+            <span className="k-footer__label">{t.basedIn}</span>
+            <p>{t.where}</p>
+          </div>
         </div>
 
         <div className="k-footer__cols">
@@ -81,37 +105,6 @@ const Footer = ({ locale = "en" }) => {
               </a>
             ))}
           </nav>
-        </div>
-      </div>
-
-      <div className="k-footer__info">
-        <div>
-          <span className="k-footer__label">{t.newProject}</span>
-          <p>
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            <button
-              type="button"
-              className="k-footer__copy"
-              onClick={copyEmail}
-            >
-              {copied ? t.copied : t.copy}
-            </button>
-            <span className="k-sr" role="status">
-              {copied ? t.copiedStatus : ""}
-            </span>
-          </p>
-        </div>
-        <div>
-          <span className="k-footer__label">{t.hiring}</span>
-          <p>
-            <a href={CV_FILES.career} download>
-              {t.cvDownload} <span aria-hidden="true">↓</span>
-            </a>
-          </p>
-        </div>
-        <div>
-          <span className="k-footer__label">{t.basedIn}</span>
-          <p>{t.where}</p>
         </div>
       </div>
 
