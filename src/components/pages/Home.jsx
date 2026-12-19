@@ -1,23 +1,16 @@
-import { useRef } from "react";
 import PropTypes from "prop-types";
 import { Helmet } from "react-helmet";
-import HomeHero from "../heroSection/HomeHero";
+import HomePoster from "../heroSection/HomePoster";
 import HowICook from "../howICook/HowICook";
-import ArtichokeJourney from "../howICook/ArtichokeJourney";
 import SignatureDishes from "../project/SignatureDishes";
 import AboutTeaser from "../aboutSection/AboutTeaser";
 import TestKitchenTeaser from "../testKitchen/TestKitchenTeaser";
 import ContactSection from "../contactSection/ContactSection";
 import { getCopy } from "../../i18n/kitchen";
 
-/* Lean homepage: hero → how I cook → signature dishes → about → test kitchen → contact */
+/* Homepage: living-poster hero → work → how I cook → contact → about → test kitchen (AV, Dec 19) */
 const Home = ({ locale = "en" }) => {
-  /* the hero artichoke travels into the story: both ends share refs */
-  const heroMarkRef = useRef(null);
   const seo = getCopy(locale).seo.home;
-  const storyRef = useRef(null);
-  const storySvgRef = useRef(null);
-  const storyPlantRef = useRef(null);
 
   return (
     <>
@@ -31,18 +24,12 @@ const Home = ({ locale = "en" }) => {
         <link rel="alternate" hrefLang="en" href="https://avzkitchen.com" />
         <link rel="alternate" hrefLang="de" href="https://avzkitchen.com/de" />
       </Helmet>
-      <HomeHero locale={locale} markRef={heroMarkRef} />
-      <HowICook locale={locale} sectionRef={storyRef} svgRef={storySvgRef} plantRef={storyPlantRef} />
-      <ArtichokeJourney
-        heroMarkRef={heroMarkRef}
-        storyRef={storyRef}
-        storySvgRef={storySvgRef}
-        storyPlantRef={storyPlantRef}
-      />
+      <HomePoster locale={locale} />
       <SignatureDishes locale={locale} />
+      <HowICook locale={locale} />
+      <ContactSection locale={locale} />
       <AboutTeaser locale={locale} />
       <TestKitchenTeaser locale={locale} />
-      <ContactSection locale={locale} />
     </>
   );
 };
