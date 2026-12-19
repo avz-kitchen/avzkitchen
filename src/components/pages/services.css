@@ -204,3 +204,32 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* review fixes (Dec 19): the overview sits in the hero, the audit gets
+   its own heading so the page title can match the nav */
+.k-svc-wid {
+  width: min(640px, 100%);
+  margin: var(--k-s5, 40px) auto 0;
+  text-align: left;
+}
+
+.k-svc-audit {
+  text-align: center;
+  scroll-margin-top: calc(var(--k-header) + 16px);
+}
+
+.k-svc-audit__tags {
+  margin: 0 0 var(--k-s3, 16px);
+  color: var(--k-mute);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.k-svc-audit__note {
+  margin: var(--k-s2, 8px) 0 var(--k-s5, 40px);
+}
+
+#svc-more {
+  scroll-margin-top: calc(var(--k-header) + 16px);
+}

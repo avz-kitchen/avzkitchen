@@ -26,7 +26,8 @@ export const getSignatureDishes = () =>
 
 /*
  * The homepage poster wall: featured three first, then the rest.
- * kind sets the filter and the small vertical label; logo is a
+ * kind sets the small vertical label (filters use the same chapters as
+ * the work page, see getChapterProjects); logo is a
  * one-colour plum version (no logo file yet: the name stands in).
  */
 const WALL = [
@@ -39,8 +40,6 @@ const WALL = [
   ["hssho", "HsSHo", "brand", "m-hssho"],
   ["madam-do", "Madam Do", "brand", "m-madamdo"],
 ];
-
-export const WALL_FILTERS = { shops: ["shop"], apps: ["app", "webapp"], brands: ["brand"] };
 
 export const getWall = () =>
   WALL.map(([slug, name, kind, logo]) => {

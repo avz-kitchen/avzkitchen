@@ -4,8 +4,9 @@
  * German lines are first drafts: please review before launch.
  * Values in [brackets] are placeholders for real content.
  *
- * Voice (see the wording guide): one person talking across a kitchen
- * table. "I", never "we". The reader is "you", their people "your
+ * Voice (see the wording guide): a conversation across a kitchen table.
+ * "I" for Angelica, "we" for the work done together with the client, their
+ * team or trusted freelancers. Never frame Angelica as working alone. The reader is "you", their people "your
  * customers" or "your users". Short sentences, concrete things, no
  * buzzwords, no numbers until they are real. At most one kitchen phrase
  * per section, in a title or a button. The main action is always
@@ -15,27 +16,29 @@
 const en = {
   bio: {
     seo: {
-      title: "About Angelica Valenzuela | Freelance UX designer & React developer",
-      description: "Angelica Valenzuela is a freelance UX designer and React developer in Freiburg, Germany. Five years of designing and building websites, shops and web apps.",
+      title: "About Angelica Valenzuela | Design Engineer, UX design & React",
+      description: "Angelica Valenzuela is a freelance Design Engineer in Freiburg, Germany. Five years of UX design and React development for websites, shops and web apps.",
     },
-    h1: "About Angelica Valenzuela, freelance UX designer and React developer",
+    h1: "About Angelica Valenzuela, freelance Design Engineer (UX design and React development)",
     eyebrow: ["About", "Freiburg, Germany", "Remote"],
     lead: "hi, I'm",
     subject: "angelica",
-    note: "UX designer & React developer",
+    note: "Design Engineer · UX design & React development",
     portraitAlt: "Portrait of Angelica Valenzuela",
     text: [
-      "I'm a UX designer and front-end developer based in Freiburg, Germany. I work remotely with founders, businesses and product teams across Europe.",
+      "I'm a Design Engineer based in Freiburg, Germany: I design interfaces and build them in React. I work remotely with companies, founders and product teams across Europe, in English and German.",
       "For five years I've designed and built websites, online shops and web apps, for Partner Tech, LEO and WDR among others. I like the whole journey: talking to users, sketching flows, designing screens, and writing the React code that ships them.",
-      "Because I do both, nothing gets lost between design and development. You work with one person who understands why something matters and knows how to build it.",
+      "Because I work on both sides, design and code speak the same language. I join your team, work hand in hand with your developers, or bring in freelancers I trust when a project needs more hands.",
       "Accessibility is part of the work from the first sketch, not a check at the end. I design and build to WCAG, so everyone can use what we make.",
     ],
     factsLabel: "At a glance",
     facts: [
-      ["Role", "UX designer & React developer"],
+      ["Role", "Design Engineer (UX design & React)"],
       ["Based in", "Freiburg, Germany · remote"],
       ["Experience", "5 years of design and front-end"],
-      ["Work with", "Founders, businesses, product teams"],
+      ["Work with", "Companies, founders, product teams"],
+      ["How", "Freelance or contract, in your team or with my network"],
+      ["Languages", "English, German"],
     ],
     toolsTitle: "the pantry",
     toolsSr: ": tools and skills I work with",
@@ -43,8 +46,8 @@ const en = {
   },
   seo: {
     home: {
-      title: "Freelance UX designer & React developer | Angelica Valenzuela",
-      description: "Freelance UX designer and React developer based in Germany. I design and build websites, Shopify shops and web apps for founders and businesses.",
+      title: "Angelica Valenzuela | Design Engineer, UX design & React | Germany",
+      description: "Freelance Design Engineer in Germany: UX design and React development. I design and build websites, Shopify shops and web apps for founders, businesses and product teams.",
     },
     dishes: {
       title: "Projects: UX design, Shopify and React case studies | AVZ kitchen",
@@ -76,19 +79,31 @@ const en = {
     languageShort: "DE",
   },
   hero: {
-    h1: "Angelica Valenzuela, UX designer and React developer: websites, shops and web apps for founders and businesses, designed and built from scratch",
+    h1: "Angelica Valenzuela, Design Engineer in Germany: UX design and React development for websites, Shopify shops and web apps, for companies, founders and product teams",
     name: "Angelica Valenzuela",
-    role: "UX designer & React developer",
-    meta: ["Freelance", "Based in Germany", "Remote"],
+    role: "Design Engineer",
+    roleSub: "UX design & React development",
+    meta: ["Freelance or contract", "Based in Germany", "Remote", "English & German"],
     metaLabel: "Work details",
     linkedin: "LinkedIn",
     cv: "CV",
     newTab: "(opens in a new tab)",
-    intro: "I design and build digital products: websites, online shops and web apps.",
-    introMute: "UX research, UI design and React development, from first sketch to launch.",
+    intro: "I design and build websites, online shops and web apps, together with your team or with freelancers I trust.",
+    introMute: "UX research, UI design and React front ends, from first sketch to launch.",
     lede: "Peel the layers, find the heart, build it in React.",
     cta: "Let's cook",
     seeWork: "See work",
+  },
+  /* What I do: the four service blocks from the brief, copy from the
+     Design Engineer copy pass. Used in the hero and on /services. */
+  whatIDo: {
+    label: "What I do",
+    items: [
+      { name: "Shops", line: "Shopify builds and redesigns, Amazon A+ content", page: "/services/shopify-for-organic-brands" },
+      { name: "Design", line: "UX audits, UI design for apps and websites, design systems in Figma", anchor: "svc-audit" },
+      { name: "Build", line: "React front ends, multilingual websites", anchor: "svc-more" },
+      { name: "Grow", line: "Newsletters and social, WhatsApp order automation", page: "/services/whatsapp-pre-orders" },
+    ],
   },
   how: {
     title: "how I cook",
@@ -115,7 +130,7 @@ const en = {
         word: "build",
         rest: "it in React",
         title: "build it in React",
-        text: "Then I write the code myself, so nothing gets lost in a handover. What you approve is what goes live: fast, accessible and ready to grow.",
+        text: "Then we build it in React, on my own or next to your developers, so nothing gets lost between design and code. What you approve is what goes live: fast, accessible and ready to grow.",
         bring: "content, a launch date",
         get: "a live site that is fast and accessible",
       },
@@ -140,7 +155,7 @@ const en = {
   },
   about: {
     title: ["from first sketch", "to last line of code"],
-    text: "I'm Angelica. For five years I've designed and built shops, apps and websites, for Partner Tech, LEO and WDR among others. With me, you talk to the person doing the work, from the first question to the last line of code.",
+    text: "I'm Angelica, a Design Engineer. For five years I've designed and built shops, apps and websites for Partner Tech, LEO and WDR, among others. I like working close to everyone involved: your team, your developers and your customers.",
     portraitAlt: "Portrait of Angelica Valenzuela",
     more: "Read my story",
   },
@@ -148,7 +163,7 @@ const en = {
     title: "let's cook",
     titleSr: ": get in touch",
     pageTitle: ["let's", "cook"],
-    intro: "Tell me what's on your table: a new idea, a website that doesn't sell, a shop that needs care, or a team that needs an extra pair of hands. The first call is free and takes 30 minutes.",
+    intro: "Tell me what's on your table: a new product, a website that doesn't sell, a shop that needs care, or a team that needs a Design Engineer. The first call is free and takes 30 minutes.",
     legend: "What are we cooking? Pick any that fit.",
     topics: [
       { value: "UX audit", label: "UX audit" },
@@ -175,7 +190,7 @@ const en = {
     success: "Thank you. I'll reply within two working days.",
     error: "Something went wrong. Please write to hello@avzkitchen.com instead.",
     mail: "Or write to",
-    strip: "Need someone who can design it and build it? Tell me what's on your table. The first call is free.",
+    strip: "Looking for a Design Engineer for your project or your team? Tell me what's on your table. The first call is free.",
   },
   footer: {
     rights: "© {year} AVZ kitchen · Designed and built by Angelica Valenzuela",
@@ -207,16 +222,16 @@ const en = {
   dishesPage: {
     h1: "Projects: UX design, e-commerce and React development by AVZ kitchen",
     word1: "all ",
-    word2: "dishes",
-    intro: "Every project here started as someone's full basket. These are the dishes that came out of it.",
+    word2: "work",
+    intro: "Every project here started as someone's full basket. This is the work that came out of it.",
     introMute: "Pick a chapter, or scroll through everything I've made.",
-    filter: "Dish categories",
+    filter: "Project categories",
     all: "All",
     chapter: "Chapter",
-    count: "{n} dishes",
-    countOne: "1 dish",
-    prev: "Previous {name} dish",
-    next: "Next {name} dish",
+    count: "{n} projects",
+    countOne: "1 project",
+    prev: "Previous {name} project",
+    next: "Next {name} project",
     chapters: {
       "e-commerce": {
         name: "E-commerce",
@@ -230,7 +245,7 @@ const en = {
         word: "react",
         left: ["built"],
         right: ["to last"],
-        statement: "Web apps and websites in React, designed and coded by the same person, so nothing gets lost on the way.",
+        statement: "Web apps and websites in React, with design and code made in close step, so nothing gets lost on the way.",
       },
       "ux-ui": {
         name: "UX/UI",
@@ -261,11 +276,16 @@ const en = {
     screens: "Screens",
     result: "What I learned",
     next: "next project",
-    notFound: "I can't find this dish.",
+    notFound: "I can't find this project.",
   },
   services: {
     back: "Back to the kitchen",
     tags: "UX audit · conversion · accessibility",
+    /* page title matches the nav label; the audit keeps its own heading */
+    pageTitle: ["my", "services"],
+    pageSr: "Services: UX audit, Shopify shops, React development and accessibility",
+    pageTags: "Shops · Design · Build · Grow",
+    pageNote: "Start with a fixed-fee UX audit, or pick what you need.",
     /* poster wall: structural labels, AV to replace */
     posters: {
       title: "what's cooking",
@@ -350,27 +370,29 @@ const en = {
 const de = {
   bio: {
     seo: {
-      title: "Über Angelica Valenzuela | Freelance UX-Designerin & React-Entwicklerin",
-      description: "Angelica Valenzuela ist Freelance UX-Designerin und React-Entwicklerin in Freiburg. Seit fünf Jahren gestaltet und baut sie Websites, Shops und Web-Apps.",
+      title: "Über Angelica Valenzuela | Design Engineer, UX-Design & React",
+      description: "Angelica Valenzuela ist freiberufliche Design Engineer in Freiburg. Seit fünf Jahren UX-Design und React-Entwicklung für Websites, Shops und Web-Apps.",
     },
-    h1: "Über Angelica Valenzuela, Freelance UX-Designerin und React-Entwicklerin",
+    h1: "Über Angelica Valenzuela, freiberufliche Design Engineer (UX-Design und React-Entwicklung)",
     eyebrow: ["Über mich", "Freiburg", "Remote"],
     lead: "hallo, ich bin",
     subject: "angelica",
-    note: "UX-Designerin & React-Entwicklerin",
+    note: "Design Engineer · UX-Design & React-Entwicklung",
     portraitAlt: "Porträt von Angelica Valenzuela",
     text: [
-      "Ich bin UX-Designerin und Frontend-Entwicklerin in Freiburg. Ich arbeite remote mit Gründer:innen, Unternehmen und Produktteams in ganz Europa.",
+      "Ich bin Design Engineer in Freiburg: Ich gestalte Oberflächen und baue sie in React. Ich arbeite remote mit Unternehmen, Gründer:innen und Produktteams in ganz Europa, auf Deutsch und Englisch.",
       "Seit fünf Jahren gestalte und baue ich Websites, Onlineshops und Web-Apps, unter anderem für Partner Tech, LEO und den WDR. Ich mag den ganzen Weg: mit Nutzer:innen sprechen, Abläufe skizzieren, Screens gestalten und den React-Code schreiben, der sie live bringt.",
-      "Weil ich beides mache, geht zwischen Design und Entwicklung nichts verloren. Du arbeitest mit einer Person, die versteht, warum etwas wichtig ist, und weiß, wie man es baut.",
+      "Weil ich auf beiden Seiten arbeite, sprechen Design und Code dieselbe Sprache. Ich steige in dein Team ein, arbeite Hand in Hand mit deinen Entwickler:innen oder hole Freelancer dazu, denen ich vertraue, wenn ein Projekt mehr Hände braucht.",
       "Barrierefreiheit gehört ab der ersten Skizze dazu, nicht erst am Ende. Ich gestalte und entwickle nach WCAG, damit alle nutzen können, was wir bauen.",
     ],
     factsLabel: "Auf einen Blick",
     facts: [
-      ["Rolle", "UX-Designerin & React-Entwicklerin"],
+      ["Rolle", "Design Engineer (UX-Design & React)"],
       ["Standort", "Freiburg · remote"],
       ["Erfahrung", "5 Jahre Design und Frontend"],
-      ["Für", "Gründer:innen, Unternehmen, Produktteams"],
+      ["Für", "Unternehmen, Gründer:innen, Produktteams"],
+      ["Wie", "Freelance oder Vertrag, in deinem Team oder mit meinem Netzwerk"],
+      ["Sprachen", "Deutsch, Englisch"],
     ],
     toolsTitle: "die Speisekammer",
     toolsSr: ": Werkzeuge und Skills, mit denen ich arbeite",
@@ -378,8 +400,8 @@ const de = {
   },
   seo: {
     home: {
-      title: "Freelance UX-Designerin & React-Entwicklerin | Angelica Valenzuela",
-      description: "Freelance UX-Designerin und React-Entwicklerin in Deutschland. Ich gestalte und baue Websites, Shopify-Shops und Web-Apps für Gründer:innen und Unternehmen.",
+      title: "Angelica Valenzuela | Design Engineer, UX-Design & React | Deutschland",
+      description: "Freiberufliche Design Engineer in Deutschland: UX-Design und React-Entwicklung. Ich gestalte und baue Websites, Shopify-Shops und Web-Apps für Gründer:innen, Unternehmen und Produktteams.",
     },
     dishes: {
       title: "Projekte: UX-Design, Shopify und React Case Studies | AVZ kitchen",
@@ -411,16 +433,26 @@ const de = {
     languageShort: "EN",
   },
   hero: {
-    h1: "Angelica Valenzuela, UX-Designerin und React-Entwicklerin: Websites, Shops und Web-Apps für Gründer:innen und Unternehmen, von Grund auf gestaltet und entwickelt",
-    role: "UX-Designerin & React-Entwicklerin",
-    meta: ["Freelance", "In Deutschland", "Remote"],
+    h1: "Angelica Valenzuela, Design Engineer in Deutschland: UX-Design und React-Entwicklung für Websites, Shopify-Shops und Web-Apps, für Unternehmen, Gründer:innen und Produktteams",
+    role: "Design Engineer",
+    roleSub: "UX-Design & React-Entwicklung",
+    meta: ["Freelance oder Vertrag", "In Deutschland", "Remote", "Deutsch & Englisch"],
     metaLabel: "Eckdaten",
     newTab: "(öffnet in neuem Tab)",
-    intro: "Ich gestalte und entwickle digitale Produkte: Websites, Onlineshops und Web-Apps.",
-    introMute: "UX-Research, UI-Design und React-Entwicklung, von der ersten Skizze bis zum Launch.",
+    intro: "Ich gestalte und baue Websites, Onlineshops und Web-Apps, zusammen mit deinem Team oder mit Freelancern, denen ich vertraue.",
+    introMute: "UX-Research, UI-Design und React-Frontends, von der ersten Skizze bis zum Launch.",
     lede: "Schichten schälen, das Herz finden, in React bauen.",
     cta: "Lass uns kochen",
     seeWork: "Arbeiten ansehen",
+  },
+  whatIDo: {
+    label: "Was ich mache",
+    items: [
+      { name: "Shops", line: "Shopify-Builds und Redesigns, Amazon A+ Content", page: "/services/shopify-for-organic-brands" },
+      { name: "Design", line: "UX-Audits, UI-Design für Apps und Websites, Designsysteme in Figma", anchor: "svc-audit" },
+      { name: "Bauen", line: "React-Frontends, mehrsprachige Websites", anchor: "svc-more" },
+      { name: "Wachsen", line: "Newsletter und Social Media, WhatsApp-Bestellungen automatisieren", page: "/services/whatsapp-pre-orders" },
+    ],
   },
   how: {
     title: "wie ich koche",
@@ -447,7 +479,7 @@ const de = {
         word: "bauen",
         rest: "in React",
         title: "in React bauen",
-        text: "Dann schreibe ich den Code selbst, damit bei keiner Übergabe etwas verloren geht. Was du freigibst, geht so live: schnell, barrierefrei und bereit zu wachsen.",
+        text: "Dann bauen wir es in React, allein oder neben deinen Entwickler:innen, damit zwischen Design und Code nichts verloren geht. Was du freigibst, geht so live: schnell, barrierefrei und bereit zu wachsen.",
         bring: "Inhalte, ein Launch-Datum",
         get: "eine Seite, die live, schnell und barrierefrei ist",
       },
@@ -472,7 +504,7 @@ const de = {
   },
   about: {
     title: ["von der ersten Skizze", "bis zur letzten Zeile Code"],
-    text: "Ich bin Angelica. Seit fünf Jahren gestalte und baue ich Shops, Apps und Websites, unter anderem für Partner Tech, LEO und den WDR. Bei mir sprichst du mit der Person, die die Arbeit macht, von der ersten Frage bis zur letzten Zeile Code.",
+    text: "Ich bin Angelica, Design Engineer. Seit fünf Jahren gestalte und baue ich Shops, Apps und Websites, unter anderem für Partner Tech, LEO und den WDR. Ich arbeite gern nah an allen Beteiligten: deinem Team, deinen Entwickler:innen und deinen Kund:innen.",
     portraitAlt: "Porträt von Angelica Valenzuela",
     more: "Meine Geschichte lesen",
   },
@@ -480,7 +512,7 @@ const de = {
     title: "lass uns kochen",
     titleSr: ": Kontakt",
     pageTitle: ["lass uns", "kochen"],
-    intro: "Erzähl mir, was auf deinem Tisch liegt: eine neue Idee, eine Website, die nicht verkauft, ein Shop, der Pflege braucht, oder ein Team, das ein extra Paar Hände braucht. Das erste Gespräch ist kostenlos und dauert 30 Minuten.",
+    intro: "Erzähl mir, was auf deinem Tisch liegt: eine neue Idee, eine Website, die nicht verkauft, ein Shop, der Pflege braucht, oder ein Team, das eine Design Engineer braucht. Das erste Gespräch ist kostenlos und dauert 30 Minuten.",
     legend: "Was kochen wir? Wähle alles, was passt.",
     topics: [
       { value: "UX audit", label: "UX-Audit" },
@@ -507,7 +539,7 @@ const de = {
     success: "Danke. Ich antworte innerhalb von zwei Werktagen.",
     error: "Da ist etwas schiefgelaufen. Schreib mir bitte an hello@avzkitchen.com.",
     mail: "Oder schreib an",
-    strip: "Du brauchst jemanden, der gestaltet und baut? Erzähl mir, was auf deinem Tisch liegt. Das erste Gespräch ist kostenlos.",
+    strip: "Du suchst eine Design Engineer für dein Projekt oder dein Team? Erzähl mir, was auf deinem Tisch liegt. Das erste Gespräch ist kostenlos.",
   },
   footer: {
     rights: "© {year} AVZ kitchen · Gestaltet und gebaut von Angelica Valenzuela",
@@ -539,14 +571,14 @@ const de = {
   dishesPage: {
     h1: "Projekte: UX-Design, E-Commerce und React-Entwicklung von AVZ kitchen",
     word1: "alle ",
-    word2: "gerichte",
-    intro: "Jedes Projekt hier begann als voller Korb. Das sind die Gerichte, die daraus wurden.",
+    word2: "arbeiten",
+    intro: "Jedes Projekt hier begann als voller Korb. Das ist die Arbeit, die daraus wurde.",
     introMute: "Wähle ein Kapitel oder scrolle durch alles, was ich gemacht habe.",
     filter: "Kategorien",
     all: "Alle",
     chapter: "Kapitel",
-    count: "{n} Gerichte",
-    countOne: "1 Gericht",
+    count: "{n} Projekte",
+    countOne: "1 Projekt",
     chapters: {
       "e-commerce": {
         name: "E-Commerce",
@@ -558,7 +590,7 @@ const de = {
         name: "Webentwicklung",
         left: ["gebaut"],
         right: ["für lange"],
-        statement: "Web-Apps und Websites in React, gestaltet und programmiert von derselben Person, damit unterwegs nichts verloren geht.",
+        statement: "Web-Apps und Websites in React, Design und Code eng verzahnt, damit unterwegs nichts verloren geht.",
       },
       "ux-ui": {
         name: "UX/UI",
@@ -574,8 +606,8 @@ const de = {
         statement: "Logos, Verpackungen und Illustrationen für kleine Marken.",
       },
     },
-    prev: "Vorheriges Gericht: {name}",
-    next: "Nächstes Gericht: {name}",
+    prev: "Vorheriges Projekt: {name}",
+    next: "Nächstes Projekt: {name}",
   },
   dish: {
     back: "Alle Arbeiten",
@@ -590,11 +622,15 @@ const de = {
     screens: "Screens",
     result: "Was ich gelernt habe",
     next: "nächstes Projekt",
-    notFound: "Dieses Gericht finde ich nicht.",
+    notFound: "Dieses Projekt finde ich nicht.",
   },
   services: {
     back: "Zurück in die Küche",
     tags: "UX-Audit · Conversion · Barrierefreiheit",
+    pageTitle: ["meine", "leistungen"],
+    pageSr: "Leistungen: UX-Audit, Shopify-Shops, React-Entwicklung und Barrierefreiheit",
+    pageTags: "Shops · Design · Bauen · Wachsen",
+    pageNote: "Starte mit einem UX-Audit zum Festpreis, oder wähle, was du brauchst.",
     posters: {
       title: "was gerade kocht",
       label: "Leistungen",

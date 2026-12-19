@@ -133,8 +133,8 @@ const en = {
     ],
   },
   cv: {
-    seoTitle: "CV | Angelica Valenzuela, UX designer & React developer",
-    seoDescription: "Download the CV of Angelica Valenzuela, freelance UX designer and React developer in Germany, as a one-page PDF: freelance projects or full career.",
+    seoTitle: "CV | Angelica Valenzuela, Design Engineer (UX design & React)",
+    seoDescription: "Download the CV of Angelica Valenzuela, freelance Design Engineer (UX design and React) in Germany, as a one-page PDF: freelance projects or full career.",
     back: "About",
     lead: "my",
     subject: "cv",
@@ -273,8 +273,8 @@ const de = {
     ],
   },
   cv: {
-    seoTitle: "Lebenslauf | Angelica Valenzuela, UX-Designerin & React-Entwicklerin",
-    seoDescription: "Lebenslauf von Angelica Valenzuela, freiberufliche UX-Designerin und React-Entwicklerin in Deutschland, als einseitiges PDF: Freelance-Projekte oder ganzer Werdegang.",
+    seoTitle: "Lebenslauf | Angelica Valenzuela, Design Engineer (UX-Design & React)",
+    seoDescription: "Lebenslauf von Angelica Valenzuela, freiberufliche Design Engineer (UX-Design und React) in Deutschland, als einseitiges PDF: Freelance-Projekte oder ganzer Werdegang.",
     back: "Über mich",
     lead: "mein",
     subject: "lebenslauf",

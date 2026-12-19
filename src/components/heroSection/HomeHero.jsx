@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import Artichoke from "../brand/Artichoke";
+import WhatIDo from "../whatIDo/WhatIDo";
 import { getLocalizedPath } from "../../i18n/content";
 import { getCopy } from "../../i18n/kitchen";
 import { CV_PATH, LINKEDIN_URL } from "../../data/site";
@@ -25,7 +26,10 @@ const HomeHero = ({ locale = "en", markRef }) => {
         <div className="k-cover__side">
           <p className="k-cover__who">
             <span className="k-cover__name">{t.name}</span>
-            <span className="k-cover__role">{t.role}</span>
+            <span className="k-cover__role">
+              {t.role}
+              {t.roleSub && <span className="k-cover__sub"> · {t.roleSub}</span>}
+            </span>
           </p>
           <p className="k-cover__intro">
             {t.intro} <span className="k-mute">{t.introMute}</span>
@@ -47,6 +51,7 @@ const HomeHero = ({ locale = "en", markRef }) => {
             </p>
           </div>
         </div>
+        <WhatIDo locale={locale} className="k-cover__wid" />
         <div className="k-cover__lede">
           <p className="k-mute">{t.lede}</p>
           <div className="k-cover__acts">

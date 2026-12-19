@@ -1,53 +1,86 @@
+/* a slim bar along the bottom edge (review fix, Dec 19): it no longer
+   covers the hero or the first project; one row on wide screens */
 .k-cookie {
   position: fixed;
-  left: var(--k-gutter);
-  bottom: var(--k-s4);
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 80;
-  width: min(420px, calc(100% - 2 * var(--k-gutter)));
-  padding: var(--k-s4);
-  border-radius: var(--k-radius);
-  box-shadow: 0 20px 60px rgba(30, 19, 32, 0.25);
-  font-size: var(--k-small);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px var(--k-s4);
+  padding: 12px var(--k-gutter) calc(12px + env(safe-area-inset-bottom));
+  box-shadow: 0 -8px 30px rgba(30, 19, 32, 0.18);
+  font-size: 14px;
 }
 
 .k-cookie__title {
-  margin: 0 0 var(--k-s2);
-  font-weight: var(--k-regular);
-  font-size: var(--k-h3);
-  letter-spacing: -0.02em;
+  grid-column: 1;
+  margin: 0;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0;
 }
 
 .k-cookie__text {
+  grid-column: 1;
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .k-cookie__text a {
+  display: inline-block;
+  padding-block: 2px;
   color: var(--k-bg);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .k-cookie__acts {
+  grid-column: 2;
+  grid-row: 1 / span 2;
   display: flex;
   gap: var(--k-s2);
-  margin-top: var(--k-s4);
 }
 
 .k-cookie__acts .k-btn {
-  flex: 1;
   min-height: 44px;
   padding: 0 var(--k-s3);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .k-cookie {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 10px;
+    font-size: 13px;
+  }
+
+  .k-cookie__title {
+    display: none;
+  }
+
+  .k-cookie__acts {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .k-cookie__acts .k-btn {
+    flex: 1;
+    min-height: 44px;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .k-cookie {
-    animation: k-cookie-in 0.6s var(--k-ease) both;
+    animation: k-cookie-in 0.5s var(--k-ease) both;
   }
   @keyframes k-cookie-in {
     from {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(100%);
     }
   }
 }

@@ -39,7 +39,7 @@
   font-weight: var(--k-light);
   font-size: clamp(64px, 10vw, 150px);
   letter-spacing: -0.045em;
-  color: rgba(30, 19, 32, 0.16);
+  color: rgba(30, 19, 32, 0.5);
   transition: color 0.3s;
 }
 

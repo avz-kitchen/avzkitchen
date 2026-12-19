@@ -32,7 +32,7 @@ const BioPage = ({ locale = "en" }) => {
             mainEntity: {
               "@type": "Person",
               name: "Angelica Valenzuela",
-              jobTitle: "UX designer and React developer",
+              jobTitle: "Design Engineer",
               image: "https://avzkitchen.com/optimized/about/avz-profile.webp",
               address: { "@type": "PostalAddress", addressLocality: "Freiburg im Breisgau", addressCountry: "DE" },
               sameAs: [LINKEDIN_URL, GITHUB_URL],
