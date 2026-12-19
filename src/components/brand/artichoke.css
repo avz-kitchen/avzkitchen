@@ -1,0 +1,73 @@
+/* the engraved artichoke: one class per stage, GPU-only transitions */
+.k-ak {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.k-ak__lf,
+.k-ak__heart,
+.k-ak__pan {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  transition: transform 0.7s var(--k-ease), opacity 0.5s;
+}
+
+.k-ak__stem,
+.k-ak__core {
+  transition: opacity 0.5s;
+}
+
+.k-ak__heart,
+.k-ak__pan {
+  opacity: 0;
+}
+
+.k-ak__pan {
+  transform: translateY(40px);
+}
+
+/* 1: the outer leaves fall away, the inner ones sink to show the cut */
+.is-s1 .k-ak__lf.is-outer,
+.is-s2 .k-ak__lf,
+.is-s3 .k-ak__lf {
+  transform: translate(var(--dx), var(--dy)) rotate(var(--rt));
+  opacity: 0;
+}
+
+.is-s1 .k-ak__lf:not(.is-outer) {
+  transform: translateY(168px);
+}
+
+/* 2: the heart */
+.is-s2 .k-ak__heart {
+  opacity: 1;
+}
+
+/* 3: the heart in the pan */
+.is-s3 .k-ak__heart {
+  opacity: 1;
+  transform: translate(-20px, 112px) scale(0.8);
+}
+
+.is-s3 .k-ak__pan {
+  opacity: 1;
+  transform: none;
+}
+
+.is-s1 .k-ak__core,
+.is-s2 .k-ak__core,
+.is-s3 .k-ak__core,
+.is-s2 .k-ak__stem,
+.is-s3 .k-ak__stem {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-ak__lf,
+  .k-ak__heart,
+  .k-ak__pan {
+    transition: none;
+  }
+}

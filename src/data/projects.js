@@ -24,6 +24,30 @@ const SIGNATURE = ["naturgut", "partner-tech", "wdr-radio-app"];
 export const getSignatureDishes = () =>
   SIGNATURE.map(getProjectBySlug).filter(Boolean);
 
+/*
+ * The homepage poster wall: featured three first, then the rest.
+ * kind sets the filter and the small vertical label; logo is a
+ * one-colour plum version (no logo file yet: the name stands in).
+ */
+const WALL = [
+  ["naturgut", "NATURGUT", "shop"],
+  ["partner-tech", "Partner Tech", "webapp", "m-partner-tech"],
+  ["wdr-radio-app", "WDR Radio App", "app", "m-wdr"],
+  ["onua", "onua", "shop", "m-onua"],
+  ["booking-app", "Booking App", "app"],
+  ["keywi-music-app", "Keywi", "app", "m-keywi"],
+  ["hssho", "HsSHo", "brand", "m-hssho"],
+  ["madam-do", "Madam Do", "brand", "m-madamdo"],
+];
+
+export const WALL_FILTERS = { shops: ["shop"], apps: ["app", "webapp"], brands: ["brand"] };
+
+export const getWall = () =>
+  WALL.map(([slug, name, kind, logo]) => {
+    const project = getProjectBySlug(slug);
+    return project && { ...project, name, kind, logo: logo && `/optimized/project/logos/${logo}.webp` };
+  }).filter(Boolean);
+
 /* the next dish after this one, wrapping around */
 export const getNextProject = (slug) => {
   const index = all.findIndex((project) => project.slug === slug);

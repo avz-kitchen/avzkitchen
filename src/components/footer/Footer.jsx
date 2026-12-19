@@ -6,7 +6,7 @@ import { getCopy, fill } from "../../i18n/kitchen";
 import { openCookieSettings } from "../cookie/cookieSettings";
 import { EMAIL, LINKEDIN_URL, GITHUB_URL, CV_PATH } from "../../data/site";
 import { CV_FILES } from "../../data/cv";
-import ArtichokeMark from "../brand/ArtichokeMark";
+import Bloom from "../brand/Bloom";
 import "./footer.css";
 
 const SOCIAL = [
@@ -110,7 +110,7 @@ const Footer = ({ locale = "en" }) => {
 
       <p className="k-footer__wordmark" aria-hidden="true">
         avz
-        <ArtichokeMark className="k-footer__chok" />
+        <Bloom className="k-footer__chok" />
         kitchen
       </p>
 

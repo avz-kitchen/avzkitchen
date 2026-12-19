@@ -1,32 +1,17 @@
+/* --open goes 0 → 1 with the scroll (set in Bloom.jsx) */
 .k-bloom {
-  display: flex;
-  justify-content: center;
-  margin-top: clamp(70px, 9vw, 120px);
-}
-
-.k-bloom__svg {
-  width: clamp(170px, 18vw, 250px);
-  height: auto;
   overflow: visible;
 }
 
 .k-bloom__tuft {
   transform-origin: 0 -60px;
-  transform: scaleY(0.1);
-  opacity: 0;
-  transition: transform 1.4s var(--k-ease), opacity 0.8s;
+  transform: scaleY(calc(0.1 + 0.9 * var(--open, 1)));
+  opacity: calc(var(--open, 1) * 1.6);
 }
 
 .k-bloom__bracts {
-  transform-origin: 0 10px;
-  transform: scale(0.7);
-  transition: transform 1.2s var(--k-ease);
-}
-
-.k-bloom__svg.is-open .k-bloom__tuft,
-.k-bloom__svg.is-open .k-bloom__bracts {
-  transform: none;
-  opacity: 1;
+  transform-origin: 0 40px;
+  transform: scale(calc(0.72 + 0.28 * var(--open, 1)));
 }
 
 @media (prefers-reduced-motion: reduce) {

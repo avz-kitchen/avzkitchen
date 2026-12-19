@@ -1,13 +1,13 @@
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
-import PlantMark from "../brand/PlantMark";
+import Artichoke from "../brand/Artichoke";
 import { getLocalizedPath } from "../../i18n/content";
 import { getCopy } from "../../i18n/kitchen";
 import { CV_PATH, LINKEDIN_URL } from "../../data/site";
 import "./homeHero.css";
 
 /* Homepage hero: a magazine cover. Huge light "avz", the artichoke,
-   heavy "kitchen", one intro line and a table of contents. */
+   light "kitchen", one intro line and a table of contents. */
 const HomeHero = ({ locale = "en", markRef }) => {
   const t = getCopy(locale).hero;
   const home = getLocalizedPath("/", locale);
@@ -21,7 +21,7 @@ const HomeHero = ({ locale = "en", markRef }) => {
         <p className="k-cover__w1 k-rise" aria-hidden="true">
           avz
         </p>
-        <PlantMark ref={markRef} className="k-cover__mark k-rise" />
+        <Artichoke ref={markRef} className="k-cover__mark k-rise" />
         <div className="k-cover__side">
           <p className="k-cover__who">
             <span className="k-cover__name">{t.name}</span>

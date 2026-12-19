@@ -123,7 +123,7 @@
 /* the giant light wordmark */
 .k-footer__wordmark {
   margin: var(--k-s7) 0 0;
-  font-size: 21.6cqi;
+  font-size: 20.4cqi;
   font-weight: var(--k-light);
   letter-spacing: -0.06em;
   line-height: 0.74;
@@ -131,9 +131,9 @@
 }
 
 .k-footer__chok {
-  width: 0.4em;
+  width: 0.6em;
   height: 0.55em;
-  margin: 0 -0.02em 0 0.02em;
+  margin: 0 -0.05em 0 -0.02em;
   vertical-align: -0.02em;
 }
 

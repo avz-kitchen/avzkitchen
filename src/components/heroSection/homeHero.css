@@ -42,7 +42,7 @@
   grid-area: w2;
   justify-self: end;
   margin-top: clamp(-110px, -6vw, -20px);
-  font-weight: 600;
+  font-weight: 200;
   font-size: clamp(84px, min(16.4vw, 20vh), 236px);
   line-height: 0.8;
   animation-delay: 0.1s;
