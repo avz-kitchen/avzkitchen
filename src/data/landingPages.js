@@ -35,7 +35,7 @@ export const LANDING_PAGES = {
         answer: ["your products are good.", "your shop should say so."],
         text: "Many organic brands start with a template. It works, but it looks like every other shop, and visitors leave before they find out why your product is different. I design and build Shopify shops for organic brands, from first sketch to launch.",
       },
-      cardsTitle: "here's what i cook.",
+      cardsTitle: "what's on the menu?",
       cards: [
         { name: ["design", ""], label: "01", text: "One person from first sketch to the finished shop. Nothing gets lost between designer and developer." },
         { name: ["product", " pages"], label: "02", text: "Pages that tell where your product comes from and answer customers' questions before they ask." },
@@ -114,7 +114,7 @@ export const LANDING_PAGES = {
         answer: ["deine Produkte sind gut.", "dein Shop sollte das zeigen."],
         text: "Viele Bio-Marken starten mit einem Template. Das funktioniert, sieht aber aus wie jeder andere Shop, und Besucher:innen gehen, bevor sie erfahren, was dein Produkt besonders macht. Ich gestalte und baue Shopify-Shops für Bio-Marken, vom ersten Entwurf bis zum Launch.",
       },
-      cardsTitle: "das koche ich.",
+      cardsTitle: "was steht auf der karte?",
       cards: [
         { name: ["design", ""], label: "01", text: "Eine Person vom ersten Entwurf bis zum fertigen Shop. Nichts geht zwischen Design und Entwicklung verloren." },
         { name: ["produkt", "seiten"], label: "02", text: "Seiten, die erzählen, woher dein Produkt kommt, und Fragen beantworten, bevor sie gestellt werden." },
