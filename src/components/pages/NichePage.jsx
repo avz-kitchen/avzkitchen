@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
 import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
+import Faq from "../faq/Faq";
 import ContactSection from "../contactSection/ContactSection";
 import { getLandingPage } from "../../data/landingPages";
 import { getLocalizedPath } from "../../i18n/content";
@@ -182,17 +183,7 @@ const NichePage = ({ slug, locale = "en" }) => {
 
       <section className="k-np-faq" aria-labelledby="np-faq">
         <div className="k-wrap">
-          <h2 className="k-title" id="np-faq">
-            {page.faq.title}
-          </h2>
-          <div className="k-np-faq__list">
-            {page.faq.items.map(([q, a]) => (
-              <details key={q}>
-                <summary>{q}</summary>
-                <p className="k-mute">{a}</p>
-              </details>
-            ))}
-          </div>
+          <Faq id="np-faq" title={page.faq.title} items={page.faq.items} />
         </div>
       </section>
 

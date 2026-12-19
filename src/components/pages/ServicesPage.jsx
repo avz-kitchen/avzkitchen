@@ -6,6 +6,7 @@ import { useEnquiryForm } from "../contactSection/useEnquiryForm";
 import { getProjectBySlug } from "../../data/projects";
 import { getLocalizedPath } from "../../i18n/content";
 import { getCopy } from "../../i18n/kitchen";
+import Faq from "../faq/Faq";
 import "../contactSection/contact.css";
 import "./services.css";
 import PageHero from "../layout/PageHero";
@@ -162,17 +163,7 @@ const ServicesPage = ({ locale = "en" }) => {
       </section>
 
       <section className="k-wrap k-svc-block k-svc-block--last" aria-labelledby="svc-faq">
-        <h2 className="k-title" id="svc-faq">
-          {t.faqTitle}
-        </h2>
-        <div className="k-svc-faq">
-          {t.faq.map(([question, answer]) => (
-            <details key={question}>
-              <summary>{question}</summary>
-              <p>{answer}</p>
-            </details>
-          ))}
-        </div>
+        <Faq id="svc-faq" title={t.faqTitle} items={t.faq} />
       </section>
 
       <section className="k-sec k-dark k-contact" id="book" aria-labelledby="book-h">

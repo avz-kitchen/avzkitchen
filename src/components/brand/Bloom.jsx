@@ -1,12 +1,12 @@
 import { useEffect, useRef } from "react";
 import PropTypes from "prop-types";
-import { HeatFilter } from "./Artichoke";
-import { BLOOM_TUFT, BLOOM_BRACTS, MARK_STEM, COLORS, leafPath } from "./artichoke";
+import { Leaf, PlantDefs } from "./Artichoke";
+import { BLOOM_TUFT, BLOOM_BRACTS, MARK_STEM, COLORS } from "./artichoke";
 import { useSvgId } from "./useSvgId";
 import "./Bloom.css";
 
 /* The end of the artichoke's journey: left on the stalk, it opens into a
-   purple flower as it scrolls into view. Same engraved look as the hero. */
+   purple flower as it scrolls into view. Same engraved leaves and texture as the hero. */
 const Bloom = ({ className = "" }) => {
   const id = useSvgId("bl");
   const ref = useRef(null);
@@ -32,31 +32,10 @@ const Bloom = ({ className = "" }) => {
     };
   }, []);
 
-  /* filled once under the heat-map filter, then once as ink outlines */
-  const bracts = (outline) =>
-    BLOOM_BRACTS.map(([w, h, rotate, dark], i) => (
-      <path
-        key={i}
-        d={leafPath(w, h)}
-        fill={outline ? "none" : `url(#${id}-${dark ? "d" : "l"})`}
-        transform={`translate(0 10) rotate(${rotate})`}
-      />
-    ));
-
   return (
     <svg ref={ref} className={`k-bloom ${className}`} viewBox="-240 -280 480 440" aria-hidden="true" focusable="false">
       <defs>
-        <HeatFilter id={`${id}-hm`} />
-        <linearGradient id={`${id}-l`} x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="#3a3a3a" />
-          <stop offset=".5" stopColor="#7a7a7a" />
-          <stop offset="1" stopColor="#c8c8c8" />
-        </linearGradient>
-        <linearGradient id={`${id}-d`} x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="#2a2a2a" />
-          <stop offset=".55" stopColor="#5e5e5e" />
-          <stop offset="1" stopColor="#a8a8a8" />
-        </linearGradient>
+        <PlantDefs id={id} />
       </defs>
       <g className="k-bloom__tuft">
         {BLOOM_TUFT.map(([curve, dark], i) => (
@@ -64,14 +43,12 @@ const Bloom = ({ className = "" }) => {
         ))}
       </g>
       <ellipse cx="0" cy="-58" rx="70" ry="16" fill="#6E3F66" />
-      <g className="k-bloom__bracts">
-        <g filter={`url(#${id}-hm)`}>
-          <path d={MARK_STEM} fill="#6a6a6a" />
-          {bracts(false)}
-        </g>
-        <g stroke="#141414" strokeOpacity=".55" strokeWidth="1.6">
-          {bracts(true)}
-        </g>
+      {/* the same engraved leaves, greys and texture as the hero artichoke */}
+      <g className="k-bloom__bracts" filter={`url(#${id}-hm)`}>
+        <path d={MARK_STEM} fill="#5a5a5a" stroke="#141414" strokeOpacity=".55" />
+        {BLOOM_BRACTS.map(([w, h, a, dark], i) => (
+          <Leaf key={i} leaf={{ w, h, a, x: 0, y: 10, u: 0, r: 0 }} fill={`url(#${id}-${dark ? "lfd" : "lf"})`} />
+        ))}
       </g>
     </svg>
   );

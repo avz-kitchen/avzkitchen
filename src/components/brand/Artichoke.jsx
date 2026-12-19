@@ -37,7 +37,26 @@ export const HeatFilter = ({ id }) => (
 
 HeatFilter.propTypes = { id: PropTypes.string.isRequired };
 
-const Leaf = ({ leaf, fill }) => {
+/* the filter and the two leaf greys every engraved drawing shares */
+export const PlantDefs = ({ id }) => (
+  <>
+    <HeatFilter id={`${id}-hm`} />
+    <linearGradient id={`${id}-lf`} x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stopColor="#3a3a3a" />
+      <stop offset=".55" stopColor="#8a8a8a" />
+      <stop offset="1" stopColor="#c4c4c4" />
+    </linearGradient>
+    <linearGradient id={`${id}-lfd`} x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stopColor="#262626" />
+      <stop offset=".55" stopColor="#666" />
+      <stop offset="1" stopColor="#9c9c9c" />
+    </linearGradient>
+  </>
+);
+
+PlantDefs.propTypes = { id: PropTypes.string.isRequired };
+
+export const Leaf = ({ leaf, fill }) => {
   const { w, h } = leaf;
   const dir = leaf.u === 0 ? (leaf.r % 2 ? 1 : -1) : Math.sign(leaf.u);
   const vars = { "--dx": `${Math.round(dir * (140 + Math.abs(leaf.u) * 240))}px`, "--dy": `${240 + leaf.r * 10}px`, "--rt": `${dir * 70}deg` };
@@ -66,17 +85,7 @@ const Artichoke = forwardRef(function Artichoke({ stage = 0, className = "", lab
   return (
     <svg ref={ref} className={`k-ak is-s${stage} ${className}`} style={style} viewBox="-300 -440 600 640" {...a11y}>
       <defs>
-        <HeatFilter id={`${id}-hm`} />
-        <linearGradient id={`${id}-lf`} x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="#3a3a3a" />
-          <stop offset=".55" stopColor="#8a8a8a" />
-          <stop offset="1" stopColor="#c4c4c4" />
-        </linearGradient>
-        <linearGradient id={`${id}-lfd`} x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" stopColor="#262626" />
-          <stop offset=".55" stopColor="#666" />
-          <stop offset="1" stopColor="#9c9c9c" />
-        </linearGradient>
+        <PlantDefs id={id} />
         <radialGradient id={`${id}-ht`} cx=".5" cy=".38" r=".7">
           <stop offset="0" stopColor="#fff" />
           <stop offset=".55" stopColor="#cfcfcf" />
