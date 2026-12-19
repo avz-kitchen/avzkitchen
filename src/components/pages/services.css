@@ -192,51 +192,6 @@
   font-weight: 400;
 }
 
-.k-svc-faq {
-  max-width: 860px;
-  margin: 0 auto;
-}
-
-.k-svc-faq details {
-  margin-bottom: 12px;
-  border-radius: 16px;
-  background: var(--k-box);
-}
-
-.k-svc-faq summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  min-height: 64px;
-  padding: 16px 24px;
-  font-weight: 400;
-  font-size: clamp(18px, 1.6vw, 22px);
-  list-style: none;
-  cursor: pointer;
-}
-
-.k-svc-faq summary::-webkit-details-marker {
-  display: none;
-}
-
-.k-svc-faq summary::after {
-  content: "+";
-  font-weight: 200;
-  font-size: 28px;
-  color: var(--k-wine);
-}
-
-.k-svc-faq details[open] summary::after {
-  content: "–";
-}
-
-.k-svc-faq details p {
-  margin: 0;
-  padding: 0 24px 22px;
-  color: var(--k-mute);
-}
-
 @media (max-width: 800px) {
   .k-svc-facts,
   .k-svc-steps {

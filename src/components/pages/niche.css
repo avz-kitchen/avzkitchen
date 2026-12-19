@@ -362,46 +362,6 @@
 }
 
 /* questions */
-.k-np-faq {
-  padding-bottom: var(--k-section);
-}
-
-.k-np-faq__list {
-  margin-top: clamp(32px, 4vw, 48px);
-  border-bottom: 1px solid rgba(30, 19, 32, 0.14);
-}
-
-.k-np-faq details {
-  padding: 26px 0;
-  border-top: 1px solid rgba(30, 19, 32, 0.14);
-}
-
-.k-np-faq summary {
-  cursor: pointer;
-  min-height: 28px;
-  font-size: clamp(20px, 2.1vw, 30px);
-  font-weight: var(--k-light);
-  letter-spacing: -0.02em;
-  list-style: none;
-}
-
-.k-np-faq summary::-webkit-details-marker {
-  display: none;
-}
-
-.k-np-faq summary::after {
-  content: " +";
-  color: var(--k-wine);
-}
-
-.k-np-faq details[open] summary::after {
-  content: " −";
-}
-
-.k-np-faq details p {
-  max-width: 62ch;
-  margin: 16px 0 0;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .k-nh__bob {
@@ -469,4 +429,8 @@
   .k-np-proof__grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.k-np-faq {
+  padding-bottom: var(--k-section);
 }
