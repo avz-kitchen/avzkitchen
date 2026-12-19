@@ -20,11 +20,9 @@ const leafPlum = <Leaf fill="#B48AD8" vein="#8E5CB8" />;
    d = pointer depth, r = tilt, t = float seconds, f = [x, y, turn] when it falls */
 const PIECES = [
   { art: choke, x: 840, y: 150, w: 250, h: 390, z: 1, d: -16, r: -6, t: 7, f: [0, 260, 0] },
-  { art: choke, x: 1030, y: 470, w: 270, h: 420, z: 3, d: 30, r: 20, t: 9, f: [380, 560, 90] },
+  { art: choke, x: 1060, y: 390, w: 250, h: 390, z: 3, d: 30, r: 20, t: 9, f: [380, 560, 90] },
   { art: lemon, x: 1225, y: 175, w: 120, h: 120, z: 1, d: -12, r: 0, t: 6, f: [300, 700, 200], alt: true },
   { art: leafGreen, x: 95, y: 120, w: 110, h: 170, z: 3, d: 20, r: -30, t: 7, f: [-300, 640, -200] },
-  { art: choke, x: 640, y: 690, w: 150, h: 235, z: 1, d: -10, r: -14, t: 10, f: [-120, 600, -60], alt: true, small: true },
-  { art: leafGreen, x: 330, y: 700, w: 80, h: 120, z: 3, d: 34, r: 40, t: 6, f: [-200, 560, 180], small: true },
   { art: leafPlum, x: 1150, y: 330, w: 80, h: 120, z: 3, d: 28, r: 30, t: 6, f: [260, 700, 220] },
 ];
 
@@ -102,7 +100,7 @@ const NicheHero = ({ word, scale = 1, meta, headline }) => {
         {PIECES.map((piece, i) => (
           <div
             key={i}
-            className={`k-nh__piece${piece.small ? " k-nh__piece--small" : ""}`}
+            className="k-nh__piece"
             style={{
               left: cq(piece.x),
               top: cq(piece.y),
