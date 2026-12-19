@@ -9,7 +9,10 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding: var(--k-s5) var(--k-gutter) 0;
+  /* same left and right edges as .k-wrap, so it lines up with the
+     contact section above and the header */
+  padding: var(--k-s5)
+    max(var(--k-gutter), calc((100% - var(--k-max)) / 2 + var(--k-gutter))) 0;
 }
 
 .k-footer a {

@@ -3,7 +3,6 @@ import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import { getLocalizedPath } from "../../i18n/content";
 import TopicPicker from "./TopicPicker";
-import Bloom from "../brand/Bloom";
 import { useEnquiryForm } from "./useEnquiryForm";
 import { getCopy } from "../../i18n/kitchen";
 import "./contact.css";
@@ -95,12 +94,7 @@ const ContactSection = ({ locale = "en", asPage = false }) => {
               {message}
             </p>
           </form>
-
-          <p className="k-invite__mail k-mute">
-            {t.mail} <a href="mailto:hello@avzkitchen.com">hello@avzkitchen.com</a>
-          </p>
         </div>
-        {!asPage && <Bloom />}
       </div>
     </section>
   );
