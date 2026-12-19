@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { getCopy, fill } from '../src/i18n/kitchen.js';
 import { getLegal } from '../src/i18n/legal.js';
+import { LANDING_SLUGS, getLandingPage } from '../src/data/landingPages.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE = 'https://avzkitchen.com';
@@ -57,7 +58,17 @@ const projectMeta = Object.fromEntries(
   ])
 );
 
-const routes = [...staticRoutes, ...Object.keys(projectMeta)];
+/* niche landing pages (data/landingPages.js), English and German */
+const landingMeta = Object.fromEntries(
+  LANDING_SLUGS.flatMap((slug) =>
+    ['en', 'de'].map((locale) => [
+      `${locale === 'de' ? '/de' : ''}/services/${slug}`,
+      getLandingPage(slug, locale).seo,
+    ])
+  )
+);
+
+const routes = [...staticRoutes, ...Object.keys(projectMeta), ...Object.keys(landingMeta)];
 
 const legalMeta = (locale, kind) => {
   const { seoTitle, seoDescription } = getLegal(locale)[kind];
@@ -194,7 +205,7 @@ function renderRoute(route) {
   const dir = path.dirname(outputPath);
   ensureDir(dir);
 
-  const meta = routeMeta[route] || projectMeta[route] || routeMeta['/'];
+  const meta = routeMeta[route] || projectMeta[route] || landingMeta[route] || routeMeta['/'];
   const { title, description } = meta;
 
   const withTitle = shell.replace(/<title>.*?<\/title>/i, `<title>${esc(title)}</title>`);

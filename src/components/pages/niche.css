@@ -1,0 +1,450 @@
+/*
+ * Niche landing pages: the "poster wall" (option G).
+ * One giant line per screen, plain cream / plum alternation,
+ * four tilted cards. Tilts flatten on phones and for reduced motion
+ * users nothing moves anyway: there is no animation here.
+ */
+.k-np {
+  overflow-x: clip;
+}
+
+.k-np strong {
+  font-weight: var(--k-heavy);
+}
+
+.k-np-center {
+  text-align: center;
+}
+
+/* hero: giant word flanked by two small lines */
+.k-np-hero {
+  padding-top: clamp(48px, 7vw, 96px);
+  padding-bottom: var(--k-s7);
+  text-align: center;
+}
+
+.k-np-hero__word {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 3vw, 48px);
+}
+
+.k-np-hero__flank {
+  flex: 0 1 16ch;
+  margin: 0;
+  text-align: right;
+}
+
+.k-np-hero__flank--right {
+  text-align: left;
+}
+
+.k-np-hero__giant {
+  margin: 0;
+  font-size: calc(clamp(96px, 24vw, 380px) * var(--np-scale, 1));
+  font-weight: var(--k-light);
+  line-height: 0.8;
+  letter-spacing: -0.08em;
+  white-space: nowrap;
+}
+
+.k-np-dot {
+  color: var(--k-wine);
+}
+
+.k-np-hero__line {
+  max-width: 22ch;
+  margin: clamp(40px, 5vw, 72px) auto clamp(32px, 4vw, 40px);
+  font-size: clamp(28px, 3.6vw, 52px);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+/* "you" asks, I answer */
+.k-np-poster {
+  padding-block: var(--k-section);
+}
+
+.k-np-after {
+  background: var(--k-box);
+}
+
+.k-np-you {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 clamp(24px, 3vw, 40px);
+  font-size: clamp(20px, 2vw, 28px);
+  color: var(--k-mute);
+}
+
+.k-np-you .k-lab {
+  flex: none;
+  color: var(--k-wine);
+}
+
+.k-dark .k-np-you .k-lab {
+  color: var(--k-ember);
+}
+
+.k-np-giant {
+  margin: 0;
+  font-size: clamp(56px, 10vw, 160px);
+  font-weight: var(--k-light);
+  line-height: 0.92;
+  letter-spacing: -0.065em;
+}
+
+.k-np-aside {
+  max-width: 44ch;
+  margin: clamp(32px, 4vw, 48px) 0 0 auto;
+}
+
+/* four tilted cards */
+.k-np-cards {
+  padding-bottom: calc(var(--k-section) + 24px);
+}
+
+.k-np-cards__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin: clamp(40px, 5vw, 64px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.k-np-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 360px;
+  padding: 32px 28px;
+  border-radius: 28px;
+  box-sizing: border-box;
+}
+
+.k-np-card .k-lab {
+  margin: 0;
+}
+
+.k-np-card:nth-child(1) {
+  background: var(--k-wine);
+  color: var(--k-bg);
+  transform: rotate(-3deg);
+}
+
+.k-np-card:nth-child(2) {
+  background: var(--k-box);
+  transform: rotate(2deg) translateY(24px);
+}
+
+.k-np-card:nth-child(3) {
+  background: var(--k-ink);
+  color: var(--k-bg);
+  transform: rotate(-1.5deg);
+}
+
+.k-np-card:nth-child(4) {
+  background: var(--k-ember);
+  color: var(--k-ink);
+  transform: rotate(3deg) translateY(16px);
+}
+
+.k-np-card__name {
+  margin: 0 0 16px;
+  font-size: clamp(36px, 3.2vw, 46px);
+  font-weight: var(--k-light);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  hyphens: manual;
+}
+
+.k-np-card__text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* proof: Naturgut, or the "neighbour" story */
+.k-np-proof {
+  padding-block: var(--k-section);
+  text-align: center;
+}
+
+.k-np-proof .k-lead {
+  margin: 0 0 24px;
+}
+
+.k-np-proof__name {
+  margin: 0;
+  font-size: clamp(96px, 21vw, 320px);
+  font-weight: var(--k-light);
+  line-height: 0.8;
+  letter-spacing: -0.08em;
+}
+
+.k-np-proof__img {
+  display: block;
+  width: min(820px, 100%);
+  height: auto;
+  margin: -32px auto 0;
+  border-radius: 28px;
+  transform: rotate(-2deg);
+  position: relative;
+}
+
+.k-np-proof__text {
+  max-width: 36ch;
+  margin: clamp(40px, 5vw, 56px) auto 24px !important;
+}
+
+.k-np-proof__link {
+  display: inline-block;
+  margin-top: 24px;
+}
+
+/* after launch: the four-step flow */
+.k-np-flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin: clamp(48px, 6vw, 72px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.k-np-flow li {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 28px;
+  border-radius: 24px;
+  background: var(--k-bg);
+}
+
+.k-np-flow li.is-hot {
+  background: var(--k-ember);
+}
+
+.k-np-flow__label {
+  font-family: var(--k-mono);
+  font-size: 13px;
+  color: var(--k-wine);
+}
+
+.k-np-flow li.is-hot .k-np-flow__label {
+  color: var(--k-ink);
+}
+
+.k-np-flow__text {
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: var(--k-light);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+/* how we start: four giant words */
+.k-np-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 40px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.k-np-steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.k-np-steps__num {
+  font-family: var(--k-mono);
+  font-size: 13px;
+  color: var(--k-wine);
+}
+
+.k-np-steps__word {
+  font-size: clamp(40px, 3.8vw, 60px);
+  font-weight: var(--k-light);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.k-np-steps li:last-child .k-np-steps__word {
+  font-weight: var(--k-heavy);
+}
+
+.k-np-steps__text {
+  max-width: 30ch;
+  font-size: 16px;
+}
+
+/* who's cooking */
+.k-np-about {
+  padding-block: var(--k-section);
+}
+
+.k-np-about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: center;
+}
+
+.k-np-about__img {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.k-np-about .k-lead {
+  margin: 0 0 16px;
+}
+
+.k-np-about__line {
+  margin: 0;
+  font-size: clamp(32px, 4.4vw, 64px);
+  font-weight: var(--k-light);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+.k-np-about__text {
+  max-width: 56ch;
+  margin: 24px 0 0;
+}
+
+/* questions */
+.k-np-faq {
+  padding-bottom: var(--k-section);
+}
+
+.k-np-faq__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+.k-np-faq details {
+  padding: 22px 28px;
+  border-radius: 16px;
+  background: var(--k-box);
+}
+
+.k-np-faq summary {
+  cursor: pointer;
+  min-height: 28px;
+  font-size: 20px;
+  font-weight: var(--k-regular);
+}
+
+.k-np-faq details p {
+  max-width: 64ch;
+  margin: 12px 0 0;
+}
+
+/* contact form + giant wordmark */
+.k-np-talk {
+  padding-top: var(--k-section);
+  overflow: hidden;
+}
+
+.k-np-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 920px;
+}
+
+.k-np-form > .k-lab {
+  margin: 0 0 12px;
+}
+
+.k-np-form .k-picks {
+  justify-content: flex-start;
+  font-size: clamp(24px, 3vw, 44px);
+  font-weight: var(--k-light);
+  letter-spacing: -0.04em;
+}
+
+.k-np-form .k-picks label span {
+  padding: 0 14px;
+}
+
+.k-np-form .k-btn {
+  margin-top: 40px;
+}
+
+.k-np-form__note {
+  margin: 16px 0 0;
+  font-size: 15px;
+}
+
+.k-np-wordmark {
+  margin: clamp(64px, 8vw, 120px) 0 0;
+  font-size: clamp(76px, 19vw, 300px);
+  font-weight: var(--k-heavy);
+  line-height: 0.78;
+  letter-spacing: -0.08em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .k-np-hero__word {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .k-np-hero__flank,
+  .k-np-hero__flank--right {
+    flex: none;
+    text-align: center;
+  }
+
+  .k-np-hero__flank {
+    order: 2;
+  }
+
+  .k-np-hero__giant {
+    font-size: calc(26vw * var(--np-scale, 1));
+  }
+
+  .k-np-card {
+    min-height: 0;
+  }
+
+  .k-np-card:nth-child(n) {
+    transform: rotate(0deg);
+  }
+
+  .k-np-card:nth-child(odd) {
+    transform: rotate(-1deg);
+  }
+
+  .k-np-card:nth-child(even) {
+    transform: rotate(1deg);
+  }
+
+  .k-np-about__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .k-np-about__img {
+    max-width: 200px;
+  }
+
+  .k-np-proof__img {
+    margin-top: 16px;
+  }
+}

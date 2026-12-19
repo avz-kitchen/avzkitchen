@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { LANDING_SLUGS } from '../src/data/landingPages.js';
 
 const siteUrl = 'https://avzkitchen.com';
 const routes = [
@@ -12,6 +13,7 @@ const routes = [
   '/de/about',
   '/services',
   '/de/services',
+  ...LANDING_SLUGS.flatMap((slug) => [`/services/${slug}`, `/de/services/${slug}`]),
   '/services/quick-ux-audit',
   '/de/services/quick-ux-audit',
   '/services/amazon',
