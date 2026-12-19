@@ -1,8 +1,7 @@
 /*
- * Niche landing pages: the "poster wall" (option G).
- * One giant line per screen, plain cream / plum alternation,
- * four tilted cards. Tilts flatten on phones and for reduced motion
- * users nothing moves anyway: there is no animation here.
+ * Niche landing pages: light poster page (canvas "Service page ·
+ * full page"). eFood-style hero, one giant line per section, four
+ * tilted cards. Only the hero moves, and not for reduced motion.
  */
 .k-np {
   overflow-x: clip;
@@ -16,50 +15,105 @@
   text-align: center;
 }
 
-/* hero: giant word flanked by two small lines */
-.k-np-hero {
-  padding-top: clamp(48px, 7vw, 96px);
-  padding-bottom: var(--k-s7);
+/* hero: eFood-style poster. All sizes in cqw of a 1440 × 824 poster,
+   so the composition holds at any width; see niche/NicheHero.jsx */
+.k-nh {
+  --mx: 0;
+  --my: 0;
+  --p: 0;
+  position: relative;
+  container-type: inline-size;
+  height: calc(100cqw * 824 / 1440);
+  overflow: hidden;
+}
+
+.k-nh__stage {
+  position: absolute;
+  inset: 0;
+}
+
+.k-nh__word {
+  position: absolute;
+  inset: -2.5cqw 0 auto;
+  z-index: 2;
+  margin: 0;
+  font-size: calc(39.93cqw * var(--nh-scale, 1));
+  font-weight: var(--k-regular);
+  line-height: 1;
+  letter-spacing: -0.06em;
   text-align: center;
-}
-
-.k-np-hero__word {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(16px, 3vw, 48px);
-}
-
-.k-np-hero__flank {
-  flex: 0 1 16ch;
-  margin: 0;
-  text-align: right;
-}
-
-.k-np-hero__flank--right {
-  text-align: left;
-}
-
-.k-np-hero__giant {
-  margin: 0;
-  font-size: calc(clamp(96px, 24vw, 380px) * var(--np-scale, 1));
-  font-weight: var(--k-light);
-  line-height: 0.8;
-  letter-spacing: -0.08em;
+  text-transform: uppercase;
   white-space: nowrap;
+  color: var(--k-slate, #5b5560);
+  transform: translateY(calc(var(--p) * -90px));
 }
 
-.k-np-dot {
-  color: var(--k-wine);
+.k-nh__piece {
+  position: absolute;
+  transform:
+    translate(
+      calc(var(--mx) * var(--d) * 1px + var(--fx) * var(--p) * 1px),
+      calc(var(--my) * var(--d) * 1px + var(--fy) * var(--p) * 1px)
+    )
+    rotate(calc(var(--fr) * var(--p) * 1deg));
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.1, 1);
+  will-change: transform;
 }
 
-.k-np-hero__line {
-  max-width: 22ch;
-  margin: clamp(40px, 5vw, 72px) auto clamp(32px, 4vw, 40px);
-  font-size: clamp(28px, 3.6vw, 52px);
-  font-weight: 300;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
+.k-nh__bob {
+  width: 100%;
+  height: 100%;
+  transform: rotate(var(--r));
+  animation: k-nh-bob 7s ease-in-out infinite;
+}
+
+.k-nh__bob--alt {
+  animation-name: k-nh-bob-alt;
+}
+
+.k-nh__bob svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes k-nh-bob {
+  0%, 100% { transform: translateY(0) rotate(var(--r)); }
+  50% { transform: translateY(-18px) rotate(calc(var(--r) + 4deg)); }
+}
+
+@keyframes k-nh-bob-alt {
+  0%, 100% { transform: translateY(-10px) rotate(var(--r)); }
+  50% { transform: translateY(12px) rotate(calc(var(--r) - 5deg)); }
+}
+
+.k-nh__meta {
+  position: absolute;
+  inset: 38.9cqw 0 auto;
+  z-index: 4;
+  text-align: center;
+  font-size: clamp(17px, 2.08cqw, 30px);
+  font-weight: var(--k-regular);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  opacity: calc(1 - var(--p) * 2.5);
+}
+
+.k-nh__meta p {
+  margin: 0;
+}
+
+.k-nh__tag {
+  position: absolute;
+  left: 2.5cqw;
+  bottom: -2.5cqw;
+  z-index: 5;
+  margin: 0;
+  font-size: 10.42cqw;
+  font-weight: var(--k-regular);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
 }
 
 /* "you" asks, I answer */
@@ -68,7 +122,7 @@
 }
 
 .k-np-after {
-  background: var(--k-box);
+  border-top: 1px solid var(--k-line, rgba(30, 19, 32, 0.12));
 }
 
 .k-np-you {
@@ -83,10 +137,6 @@
 .k-np-you .k-lab {
   flex: none;
   color: var(--k-wine);
-}
-
-.k-dark .k-np-you .k-lab {
-  color: var(--k-ember);
 }
 
 .k-np-giant {
@@ -143,7 +193,7 @@
 }
 
 .k-np-card:nth-child(3) {
-  background: var(--k-ink);
+  background: var(--k-leaf);
   color: var(--k-bg);
   transform: rotate(-1.5deg);
 }
@@ -172,79 +222,66 @@
 /* proof: Naturgut, or the "neighbour" story */
 .k-np-proof {
   padding-block: var(--k-section);
-  text-align: center;
+  background: var(--k-box);
+}
+
+.k-np-proof__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: clamp(40px, 5vw, 72px);
+  align-items: center;
+}
+
+.k-np-proof__grid--solo {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 900px;
 }
 
 .k-np-proof .k-lead {
-  margin: 0 0 24px;
+  margin: 0 0 20px;
 }
 
 .k-np-proof__name {
   margin: 0;
-  font-size: clamp(96px, 21vw, 320px);
+  font-size: clamp(72px, 9.7vw, 140px);
   font-weight: var(--k-light);
-  line-height: 0.8;
-  letter-spacing: -0.08em;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+}
+
+.k-np-proof__text {
+  max-width: 40ch;
+  margin: 28px 0 18px !important;
+}
+
+.k-np-proof .k-lab {
+  margin: 0;
 }
 
 .k-np-proof__img {
   display: block;
-  width: min(820px, 100%);
+  width: 100%;
   height: auto;
-  margin: -32px auto 0;
-  border-radius: 28px;
-  transform: rotate(-2deg);
-  position: relative;
-}
-
-.k-np-proof__text {
-  max-width: 36ch;
-  margin: clamp(40px, 5vw, 56px) auto 24px !important;
+  border-radius: 14px;
+  transform: rotate(1.5deg);
 }
 
 .k-np-proof__link {
   display: inline-block;
-  margin-top: 24px;
+  margin-top: 28px;
 }
 
-/* after launch: the four-step flow */
+/* after launch: one lean line */
 .k-np-flow {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 16px;
-  margin: clamp(48px, 6vw, 72px) 0 0;
-  padding: 0;
-  list-style: none;
+  max-width: 60ch;
+  margin: clamp(28px, 3vw, 40px) 0 0;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.5;
+  color: var(--k-mute);
 }
 
-.k-np-flow li {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-  padding: 28px;
-  border-radius: 24px;
-  background: var(--k-bg);
-}
-
-.k-np-flow li.is-hot {
-  background: var(--k-ember);
-}
-
-.k-np-flow__label {
-  font-family: var(--k-mono);
-  font-size: 13px;
+.k-np-flow__slash {
   color: var(--k-wine);
-}
-
-.k-np-flow li.is-hot .k-np-flow__label {
-  color: var(--k-ink);
-}
-
-.k-np-flow__text {
-  font-size: clamp(24px, 2.2vw, 30px);
-  font-weight: var(--k-light);
-  line-height: 1.05;
-  letter-spacing: -0.04em;
 }
 
 /* how we start: four giant words */
@@ -329,34 +366,47 @@
 }
 
 .k-np-faq__list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
   margin-top: clamp(32px, 4vw, 48px);
+  border-bottom: 1px solid rgba(30, 19, 32, 0.14);
 }
 
 .k-np-faq details {
-  padding: 22px 28px;
-  border-radius: 16px;
-  background: var(--k-box);
+  padding: 26px 0;
+  border-top: 1px solid rgba(30, 19, 32, 0.14);
 }
 
 .k-np-faq summary {
   cursor: pointer;
   min-height: 28px;
-  font-size: 20px;
-  font-weight: var(--k-regular);
+  font-size: clamp(20px, 2.1vw, 30px);
+  font-weight: var(--k-light);
+  letter-spacing: -0.02em;
+  list-style: none;
+}
+
+.k-np-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.k-np-faq summary::after {
+  content: " +";
+  color: var(--k-wine);
+}
+
+.k-np-faq details[open] summary::after {
+  content: " −";
 }
 
 .k-np-faq details p {
-  max-width: 64ch;
-  margin: 12px 0 0;
+  max-width: 62ch;
+  margin: 16px 0 0;
 }
 
 /* contact form + giant wordmark */
 .k-np-talk {
   padding-top: var(--k-section);
   overflow: hidden;
+  background: var(--k-box);
 }
 
 .k-np-form {
@@ -385,6 +435,38 @@
   margin-top: 40px;
 }
 
+/* the shared form is drawn for plum; on this light page it uses ink and wine */
+.k-np-talk .k-picks label:hover span,
+.k-np-talk .k-picks input:checked + span {
+  color: var(--k-ink);
+}
+
+.k-np-talk .k-picks input:checked + span {
+  border-color: var(--k-wine);
+}
+
+.k-np-talk .k-picks input:focus-visible + span,
+.k-np-talk .k-btn:focus-visible {
+  outline-color: var(--k-wine);
+}
+
+.k-np-talk .k-field input,
+.k-np-talk .k-field textarea {
+  border-bottom-color: var(--k-ink);
+}
+
+.k-np-talk .k-field input:focus,
+.k-np-talk .k-field textarea:focus {
+  border-bottom-color: var(--k-wine);
+  box-shadow: 0 1px 0 0 var(--k-wine);
+}
+
+.k-np-form .k-btn {
+  border-color: var(--k-wine);
+  background: var(--k-wine);
+  color: var(--k-bg);
+}
+
 .k-np-form__note {
   margin: 16px 0 0;
   font-size: 15px;
@@ -392,32 +474,56 @@
 
 .k-np-wordmark {
   margin: clamp(64px, 8vw, 120px) 0 0;
-  font-size: clamp(76px, 19vw, 300px);
-  font-weight: var(--k-heavy);
+  padding-left: 1vw;
+  font-size: 25vw;
+  font-weight: var(--k-regular);
   line-height: 0.78;
-  letter-spacing: -0.08em;
-  text-align: center;
+  letter-spacing: -0.07em;
   white-space: nowrap;
+  color: #5b5560;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-nh__bob {
+    animation: none;
+  }
+
+  .k-nh__piece {
+    transition: none;
+  }
 }
 
 @media (max-width: 760px) {
-  .k-np-hero__word {
-    flex-direction: column;
-    gap: 20px;
+  /* phones: poster on top, then the line, then the headline in two lines */
+  .k-nh {
+    height: auto;
+    padding-top: calc(100cqw * 800 / 1440);
   }
 
-  .k-np-hero__flank,
-  .k-np-hero__flank--right {
-    flex: none;
-    text-align: center;
+  .k-nh__stage {
+    bottom: auto;
+    height: calc(100cqw * 824 / 1440);
   }
 
-  .k-np-hero__flank {
-    order: 2;
+  .k-nh__piece--small {
+    display: none;
   }
 
-  .k-np-hero__giant {
-    font-size: calc(26vw * var(--np-scale, 1));
+  .k-nh__meta {
+    position: relative;
+    inset: auto;
+    padding: 0 20px 28px;
+  }
+
+  .k-nh__tag {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    padding: 0 16px;
+    margin-bottom: -0.14em;
+    font-size: 12.5cqw;
+    line-height: 0.95;
+    white-space: normal;
   }
 
   .k-np-card {
@@ -444,7 +550,7 @@
     max-width: 200px;
   }
 
-  .k-np-proof__img {
-    margin-top: 16px;
+  .k-np-proof__grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -1,5 +1,5 @@
 /*
- * Niche landing pages ("poster wall", option G on the canvas).
+ * Niche landing pages (light poster page, canvas "Service page · full page").
  * One entry per niche, each with en and de copy. The page template is
  * components/pages/NichePage.jsx; add a niche here and a route in App.jsx.
  *
@@ -27,6 +27,7 @@ export const LANDING_PAGES = {
       eyebrow: "Shopify for organic brands",
       flank: ["for organic and sustainable brands", "designed and built by one person"],
       word: "shop",
+      heroMeta: ["Shopify for organic brands · Germany, remote", "designed and built by one person"],
       headline: ["Your organic product is great.", "Your shop should be too."],
       cta: "Book a free intro call",
       problem: {
@@ -105,6 +106,7 @@ export const LANDING_PAGES = {
       eyebrow: "Shopify für Bio-Marken",
       flank: ["für Bio- und nachhaltige Marken", "gestaltet und gebaut von einer Person"],
       word: "shop",
+      heroMeta: ["Shopify für Bio-Marken · Deutschland, remote", "gestaltet und gebaut von einer Person"],
       headline: ["Dein Bio-Produkt ist gut.", "Dein Shop sollte es auch sein."],
       cta: "Kostenloses Erstgespräch buchen",
       problem: {
@@ -177,7 +179,7 @@ export const LANDING_PAGES = {
   },
 
   "whatsapp-pre-orders": {
-    wordScale: 0.64,
+    wordScale: 0.59,
     de: {
       youLabel: "Sie",
       seo: {
@@ -188,6 +190,7 @@ export const LANDING_PAGES = {
       eyebrow: "WhatsApp-Vorbestellung",
       flank: ["für Metzgereien, Hofläden und Bäckereien", "aus dem Südschwarzwald, für die Region"],
       word: "bestellt",
+      heroMeta: ["WhatsApp-Vorbestellung für Metzgereien und Hofläden", "aus dem Südschwarzwald, für die Region"],
       headline: ["Vorbestellungen per WhatsApp,", "ohne Zettelwirtschaft."],
       cta: "Unverbindlich anfragen",
       problem: {
@@ -269,6 +272,7 @@ export const LANDING_PAGES = {
       eyebrow: "WhatsApp pre-orders",
       flank: ["for butchers, farm shops and bakeries", "from the Black Forest, for the region"],
       word: "ordered",
+      heroMeta: ["WhatsApp pre-orders for butchers and farm shops", "from the Black Forest, for the region"],
       headline: ["WhatsApp pre-orders", "without the paper chaos."],
       cta: "Ask for a quick chat",
       problem: {
