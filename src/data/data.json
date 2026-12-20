@@ -317,8 +317,8 @@
             "shot": "/optimized/project/naturgut/naturgut-shot.webp",
             "card": "/optimized/project/naturgut/naturgut-cover.webp",
             "cardAlt": "NATURGUT Amazon A+ page on a phone",
-            "role": "UX/UI designer & Shopify developer",
-            "roleDe": "UX/UI-Designerin & Shopify-Entwicklerin",
+            "role": "UX/UI designer, Shopify developer & social media manager",
+            "roleDe": "UX/UI-Designerin, Shopify-Entwicklerin & Social-Media-Managerin",
             "context": "client"
         },
         {
@@ -347,7 +347,6 @@
             "dropdowns": [
                 {
                     "title": "Peel the layers: how people really listen",
-                    "image": "/optimized/project/wdr/wdr-research.webp",
                     "text": "<p>I started with the listeners. How do they move between WDR apps? Which ages use which station? When and where do they listen on their phones? The answers showed how different their needs were, and that the design had to work for all of them.</p>"
                 },
                 {
@@ -411,12 +410,10 @@
                 },
                 {
                     "title": "Find the heart: visual editing with Builder.io",
-                    "image": "/optimized/project/partner-tech/partner-tech-cms.webp",
                     "text": "<p>The heart of the solution was Builder.io as a headless CMS. It connects the design system with content creation, so the marketing team can build and publish landing pages visually, without asking a developer every time.</p>"
                 },
                 {
                     "title": "Build it: a library of React components",
-                    "image": "/optimized/project/partner-tech/partner-tech-components.webp",
                     "text": "<p>I built custom React components and registered them in Builder.io: product cards, feature grids and more. They're the building blocks marketing works with, flexible in layout but always on brand.</p>"
                 },
                 {
@@ -426,12 +423,10 @@
                 },
                 {
                     "title": "Fast for every buyer",
-                    "image": "/optimized/project/partner-tech/partner-tech-scene-2.json",
                     "text": "<p>Business buyers don't wait for slow pages. Optimised assets, server-side rendering and fewer re-renders keep pages quick to load and smooth to use on any modern device.</p>"
                 },
                 {
                     "title": "Serve it: a platform that grows with the catalogue",
-                    "image": "/optimized/project/partner-tech/partner-tech-scene.json",
                     "text": "<p>Partner Tech Europe now has a modern, consistent platform that shows its hardware clearly, and a marketing team that publishes much faster than before.</p>"
                 }
             ],
@@ -443,8 +438,8 @@
             "cardAlt": "Partner Tech self-checkout kiosk",
             "category": "Web Development",
             "id": 11,
-            "role": "Front-end developer (React) & UX/UI",
-            "roleDe": "Frontend-Entwicklerin (React) & UX/UI",
+            "role": "Fullstack developer",
+            "roleDe": "Fullstack-Entwicklerin",
             "context": "client"
         }
     ]
