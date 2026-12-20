@@ -8,6 +8,7 @@ import { getLocalizedPath } from "../../i18n/content";
 import { getCopy, fill } from "../../i18n/kitchen";
 import "./dish.css";
 import PageHero from "../layout/PageHero";
+import ChapterVideo from "../project/ChapterVideo";
 
 /* Case study chapters come from data.json: "dropdowns" for UX projects,
    or the branding fields (text, title2, design) for brand projects. */
@@ -99,7 +100,18 @@ const ProjectDetail = ({ project, locale = "en" }) => {
               <h2>{chapter.title}</h2>
               {/* chapter text is our own HTML from data.json */}
               <div className="k-dish-step__body k-mute" dangerouslySetInnerHTML={{ __html: chapter.text }} />
-              {chapter.image && (
+              {chapter.video && (
+                <figure className="k-dish-step__img k-dish-step__img--video">
+                  <ChapterVideo
+                    src={chapter.video.src}
+                    poster={chapter.video.poster}
+                    label={chapter.video.label || chapter.title}
+                    width={chapter.video.width}
+                    height={chapter.video.height}
+                  />
+                </figure>
+              )}
+              {!chapter.video && chapter.image && (
                 <figure className="k-dish-step__img">
                   <img
                     src={chapter.image}

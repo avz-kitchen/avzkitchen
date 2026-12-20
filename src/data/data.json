@@ -386,7 +386,7 @@
             "shortDesc": "How I built Partner Tech Europe's B2B product platform in React and Builder.io: fast pages for buyers, and visual editing for the marketing team.",
             "type": "Case Study",
             "img": "/optimized/project/partner-tech/partner-tech-catalog.png",
-            "main": "/optimized/project/partner-tech/partner-tech-img.webp",
+            "main": "/optimized/project/partner-tech/partner-tech-card.webp",
             "logo": "/optimized/project/partner-tech/icon.png",
             "cover": "/optimized/project/partner-tech/partner-tech-cover.webp",
             "desc": "Partner Tech Europe sells POS systems, self-checkout kiosks and peripherals across Europe. Their catalogue was big and complex, and every new landing page needed a developer. The goal: a fast, modular web platform that business buyers can scan easily and the marketing team can update on its own.",
@@ -423,19 +423,33 @@
                 },
                 {
                     "title": "Fast for every buyer",
-                    "text": "<p>Business buyers don't wait for slow pages. Optimised assets, server-side rendering and fewer re-renders keep pages quick to load and smooth to use on any modern device.</p>"
+                    "text": "<p>Business buyers don't wait for slow pages. Optimised assets, server-side rendering and fewer re-renders keep pages quick to load and smooth to use on any modern device.</p>",
+                    "video": {
+                        "src": "/optimized/project/partner-tech/partner-tech-reel-desktop.mp4",
+                        "poster": "/optimized/project/partner-tech/partner-tech-reel-desktop.webp",
+                        "width": 1280,
+                        "height": 720,
+                        "label": "Scrolling through the partner-tech.eu homepage on desktop"
+                    }
                 },
                 {
                     "title": "Serve it: a platform that grows with the catalogue",
-                    "text": "<p>Partner Tech Europe now has a modern, consistent platform that shows its hardware clearly, and a marketing team that publishes much faster than before.</p>"
+                    "text": "<p>Partner Tech Europe now has a modern, consistent platform that shows its hardware clearly, and a marketing team that publishes much faster than before.</p>",
+                    "video": {
+                        "src": "/optimized/project/partner-tech/partner-tech-reel-phone.mp4",
+                        "poster": "/optimized/project/partner-tech/partner-tech-reel-phone.webp",
+                        "width": 720,
+                        "height": 900,
+                        "label": "The partner-tech.eu site on a phone: homepage, products and a product page"
+                    }
                 }
             ],
             "text": "I combined React and Builder.io into a fast, flexible B2B platform that grows with Partner Tech's product range.",
             "flow": "/optimized/project/partner-tech/partner-tech-feature.webp",
             "conclusion": "This project taught me that the best developer tools are sometimes the ones that let others work without you. A headless CMS plus well-built React components gave marketing freedom and kept the code fast and clean, and both sides got what they needed.",
             "shot": "/optimized/project/partner-tech/partner-tech-catalog.png",
-            "card": "/optimized/project/partner-tech/partner-tech-cover.webp",
-            "cardAlt": "Partner Tech self-checkout kiosk",
+            "card": "/optimized/project/partner-tech/partner-tech-card.webp",
+            "cardAlt": "Partner Tech POS terminal showing the partner-tech.eu homepage",
             "category": "Web Development",
             "id": 11,
             "role": "Fullstack developer",
