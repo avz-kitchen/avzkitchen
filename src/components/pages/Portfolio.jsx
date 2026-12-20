@@ -24,7 +24,7 @@ const Portfolio = ({ locale = "en" }) => {
   })).filter((chapter) => chapter.copy && chapter.projects.length);
 
   const active = useActiveSection(["all", ...chapters.map((chapter) => chapter.id)], "-40% 0px -55% 0px") || "all";
-  const canonical = `https://avzkitchen.com${locale === "de" ? "/de" : ""}/portfolio`;
+  const canonical = `https://avzkitchen.com${locale === "de" ? "/de" : ""}/work`;
 
   return (
     <>

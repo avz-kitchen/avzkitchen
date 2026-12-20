@@ -17,7 +17,7 @@ export const CV_FILES = {
 export const CV_PERSON = {
   first: "angelica",
   last: "valenzuela",
-  role: "Freelance UX designer & React developer",
+  role: "Freelance Design Engineer · UX design & React",
   location: "Based in Germany · remote",
   contact: [
     { label: EMAIL, href: `mailto:${EMAIL}` },
@@ -134,7 +134,7 @@ const MOKEBO = {
 export const CV_VERSIONS = {
   freelance: {
     summary:
-      "I'm Angelica, a freelance UX designer and React developer. I combine user insights, design and code to build digital products and brands, and I run projects from the first concept to a polished launch.",
+      "I'm Angelica, a freelance Design Engineer. I combine user insights, design and React code to build digital products and brands, and I run projects from the first concept to a polished launch.",
     experienceTitle: "Freelance projects",
     experience: [
       {

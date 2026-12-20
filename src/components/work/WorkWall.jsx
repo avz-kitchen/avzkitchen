@@ -1,12 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
-import { WALL_FILTERS, getWall } from "../../data/projects";
+import { CHAPTERS, getChapterProjects, getTagline, getWall } from "../../data/projects";
 import { getLocalizedPath } from "../../i18n/content";
 import { getCopy } from "../../i18n/kitchen";
 import "./workWall.css";
 
 const WALL = getWall();
+/* the same filters as the work page: one chapter list for the whole site */
+const CHAPTER_SLUGS = Object.fromEntries(
+  CHAPTERS.map(({ id }) => [id, new Set(getChapterProjects(id).map((project) => project.slug))])
+);
+const FILTER_IDS = CHAPTERS.map(({ id }) => id).filter((id) => WALL.some((p) => CHAPTER_SLUGS[id].has(p.slug)));
 const smooth = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
 
 /*
@@ -16,11 +21,13 @@ const smooth = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matc
  */
 const WorkWall = ({ locale = "en" }) => {
   const t = getCopy(locale).dishes;
+  const chapters = getCopy(locale).dishesPage.chapters;
+  const filters = [["all", t.filters.all], ...FILTER_IDS.map((id) => [id, chapters[id].name])];
   const [filter, setFilter] = useState("all");
   const [cur, setCur] = useState(0);
   const trackRef = useRef(null);
   const cards = useRef([]);
-  const list = filter === "all" ? WALL : WALL.filter((p) => WALL_FILTERS[filter].includes(p.kind));
+  const list = filter === "all" ? WALL : WALL.filter((p) => CHAPTER_SLUGS[filter].has(p.slug));
 
   /* card position inside the scrolled row */
   const offset = (i) => {
@@ -67,7 +74,7 @@ const WorkWall = ({ locale = "en" }) => {
             {t.title}
           </h2>
           <div className="k-chips" role="group" aria-label={t.filterLabel}>
-            {Object.entries(t.filters).map(([key, label]) => (
+            {filters.map(([key, label]) => (
               <button key={key} type="button" className="k-chip" aria-pressed={filter === key} onClick={() => setFilter(key)}>
                 {label}
               </button>
@@ -103,9 +110,9 @@ const WorkWall = ({ locale = "en" }) => {
                 <span className="k-poster__kind">{t.kinds[project.kind]}</span>
               </span>
               <span className="k-poster__name">{project.name}</span>
+              {/* what was done (skills), not the client's slogan */}
               <span className="k-poster__meta">
-                <span>{project.subtitle}</span>
-                <span>{(project.skills || [])[0]}</span>
+                <span>{getTagline(project, 3)}</span>
               </span>
             </Link>
           ))}

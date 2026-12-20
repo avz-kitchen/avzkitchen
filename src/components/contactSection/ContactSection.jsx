@@ -26,7 +26,7 @@ const ContactSection = ({ locale = "en", asPage = false, overrides = null }) => 
           <title>Contact | AVZ kitchen | Websites, shops and web apps</title>
           <meta
             name="description"
-            content="Tell AVZ kitchen about your website, shop or web app. A free 30-minute call with Angelica Valenzuela, UX designer and React developer."
+            content="Tell AVZ kitchen about your website, shop or web app. A free 30-minute call with Angelica Valenzuela, Design Engineer."
           />
           <link rel="canonical" href={`https://avzkitchen.com${locale === "de" ? "/de" : ""}/contact`} />
         </Helmet>

@@ -159,8 +159,8 @@ export const AppRoutes = () => {
                   "name": "Angelica Valenzuela",
                   "alternateName": ["AVZ Kitchen", "AVZKITCHEN"],
                   "url": "https://avzkitchen.com",
-                  "jobTitle": "UX designer and React developer",
-                  "description": "Freelance UX designer and React developer based in Germany, working remotely. Angelica Valenzuela designs and builds websites, online shops and web apps for founders and businesses, from UX research and UI design to React development.",
+                  "jobTitle": "Design Engineer",
+                  "description": "Freelance Design Engineer (UX design and React development) based in Germany, working remotely. Angelica Valenzuela designs and builds websites, online shops and web apps for founders and businesses, from UX research and UI design to React development.",
                   "knowsAbout": [
                     "UX design",
                     "UX research",

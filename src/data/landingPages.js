@@ -22,12 +22,12 @@ export const LANDING_PAGES = {
       seo: {
         title: "Shopify for organic brands | Shop design and build | AVZ kitchen",
         description:
-          "Shopify shops for organic and sustainable food, cosmetics and home brands. Designed and built by one person, from first sketch to launch. Free intro call.",
+          "Shopify shops for organic and sustainable food, cosmetics and home brands. Designed and built with you, from first sketch to launch. Free intro call.",
       },
       eyebrow: "Shopify for organic brands",
-      flank: ["for organic and sustainable brands", "designed and built by one person"],
+      flank: ["for organic and sustainable brands", "designed and built with you"],
       word: "shop",
-      heroMeta: ["Shopify for organic brands · Germany, remote", "designed and built by one person"],
+      heroMeta: ["Shopify for organic brands · Germany, remote", "designed and built with you"],
       headline: ["Your organic product is great.", "Your shop should be too."],
       cta: "Book a free intro call",
       problem: {
@@ -101,12 +101,12 @@ export const LANDING_PAGES = {
       seo: {
         title: "Shopify für Bio-Marken | Shop-Design und Umsetzung | AVZ kitchen",
         description:
-          "Shopify-Shops für Bio- und nachhaltige Marken: Food, Kosmetik und Wohnen. Gestaltet und gebaut von einer Person, vom ersten Entwurf bis zum Launch. Kostenloses Erstgespräch.",
+          "Shopify-Shops für Bio- und nachhaltige Marken: Food, Kosmetik und Wohnen. Gestaltet und gebaut mit dir, vom ersten Entwurf bis zum Launch. Kostenloses Erstgespräch.",
       },
       eyebrow: "Shopify für Bio-Marken",
-      flank: ["für Bio- und nachhaltige Marken", "gestaltet und gebaut von einer Person"],
+      flank: ["für Bio- und nachhaltige Marken", "gestaltet und gebaut mit dir"],
       word: "shop",
-      heroMeta: ["Shopify für Bio-Marken · Deutschland, remote", "gestaltet und gebaut von einer Person"],
+      heroMeta: ["Shopify für Bio-Marken · Deutschland, remote", "gestaltet und gebaut mit dir"],
       headline: ["Dein Bio-Produkt ist gut.", "Dein Shop sollte es auch sein."],
       cta: "Kostenloses Erstgespräch buchen",
       problem: {
@@ -320,7 +320,7 @@ export const LANDING_PAGES = {
       about: {
         kicker: "who's behind it?",
         line: ["i'm angelica.", "i design and build websites and apps."],
-        text: "I've designed big apps like the WDR radio app and I build online shops for organic brands. For local shops I keep it simple on purpose: few tools, clear steps, one person to call.",
+        text: "I've designed big apps like the WDR radio app and I build online shops for organic brands. For local shops I keep it simple on purpose: few tools, clear steps, one contact to call.",
         portraitAlt: "Angelica Valenzuela",
       },
       faq: {

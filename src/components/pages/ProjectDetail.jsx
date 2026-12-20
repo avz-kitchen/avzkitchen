@@ -29,7 +29,7 @@ const ProjectDetail = ({ project, locale = "en" }) => {
   const next = getNextProject(project.slug);
   const chapters = getChapters(project);
   const hero = project.main || project.image;
-  const canonical = `https://avzkitchen.com/portfolio/${project.slug}`;
+  const canonical = `https://avzkitchen.com${locale === "de" ? "/de" : ""}/work/${project.slug}`;
 
   return (
     <>

@@ -25,7 +25,10 @@ const HomeHero = ({ locale = "en", markRef }) => {
         <div className="k-cover__side">
           <p className="k-cover__who">
             <span className="k-cover__name">{t.name}</span>
-            <span className="k-cover__role">{t.role}</span>
+            <span className="k-cover__role">
+              {t.role}
+              {t.roleSub && <span className="k-cover__sub"> · {t.roleSub}</span>}
+            </span>
           </p>
           <p className="k-cover__intro">
             {t.intro} <span className="k-mute">{t.introMute}</span>

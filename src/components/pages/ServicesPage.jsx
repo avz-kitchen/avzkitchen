@@ -11,6 +11,7 @@ import "../contactSection/contact.css";
 import "./services.css";
 import PageHero from "../layout/PageHero";
 import ServicePosters from "../serviceSection/ServicePosters";
+import WhatIDo from "../whatIDo/WhatIDo";
 
 /*
  * Services, led by the entry offer: the Kitchen Table UX Audit.
@@ -62,15 +63,23 @@ const ServicesPage = ({ locale = "en" }) => {
       <PageHero
         id="svc"
         back={{ to: getLocalizedPath("/", locale), label: t.back }}
-        eyebrow={t.tags.split(" · ")}
-        lead={t.title[0]}
-        subject={t.title[1]}
-        note={t.note}
-      />
+        eyebrow={t.pageTags.split(" · ")}
+        lead={t.pageTitle[0]}
+        subject={t.pageTitle[1]}
+        srTitle={t.pageSr}
+        note={t.pageNote}
+      >
+        <WhatIDo locale={locale} onPage className="k-svc-wid" />
+      </PageHero>
 
       <ServicePosters locale={locale} auditId="svc-audit" />
 
-      <section className="k-wrap" id="svc-audit" aria-label={t.title.join(" ")}>
+      <section className="k-wrap k-svc-audit" id="svc-audit" aria-labelledby="svc-audit-h">
+        <p className="k-svc-audit__tags">{t.tags}</p>
+        <h2 className="k-title" id="svc-audit-h">
+          {t.title.reduce((all, part) => (all.endsWith("-") ? all + part : `${all} ${part}`))}
+        </h2>
+        <p className="k-svc-audit__note k-accent">{t.note}</p>
         <p className="k-svc-intro">{t.intro}</p>
         <dl className="k-svc-facts">
           {t.facts.map(([term, value]) => (

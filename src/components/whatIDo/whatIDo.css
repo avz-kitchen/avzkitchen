@@ -1,0 +1,84 @@
+/* What I do: four quiet rows, name + line, the whole row is the link */
+.k-wid {
+  margin-top: clamp(14px, 2.6vh, 24px);
+}
+
+.k-wid__label {
+  margin: 0 0 6px;
+  color: var(--k-mute);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.k-wid ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--k-line, rgba(30, 19, 32, 0.12));
+}
+
+.k-wid li {
+  border-bottom: 1px solid var(--k-line, rgba(30, 19, 32, 0.12));
+}
+
+.k-wid a {
+  display: grid;
+  grid-template-columns: 6.5em minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: baseline;
+  min-height: 44px;
+  padding: 10px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.k-wid__name {
+  font-weight: 600;
+}
+
+.k-wid__line {
+  color: var(--k-mute);
+}
+
+.k-wid__go {
+  transition: transform 0.2s ease;
+}
+
+.k-wid a:hover .k-wid__go,
+.k-wid a:focus-visible .k-wid__go {
+  transform: translateX(4px);
+}
+
+.k-wid a:hover .k-wid__line {
+  color: var(--k-ink);
+}
+
+@media (max-width: 560px) {
+  .k-wid a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 12px;
+    padding: 8px 0;
+  }
+
+  .k-wid__name {
+    grid-column: 1;
+  }
+
+  .k-wid__line {
+    grid-column: 1;
+    font-size: 14px;
+  }
+
+  .k-wid__go {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-wid__go {
+    transition: none;
+  }
+}

@@ -265,3 +265,60 @@
     font-size: 56px;
   }
 }
+
+/* review fixes (Dec 19): the name leads the side column, the title gets its
+   plain subline, links are easier to tap, and the cover leaves room for
+   the top of Selected work to peek in above the fold */
+.k-cover {
+  min-height: calc(100svh - var(--k-header) - clamp(56px, 10vh, 110px));
+}
+
+.k-cover__name {
+  font-weight: 500;
+  font-size: clamp(26px, min(2.6vw, 4.4vh), 40px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.k-cover__role {
+  margin-top: 4px;
+  font-size: 16px;
+}
+
+.k-cover__sub {
+  color: var(--k-mute);
+}
+
+.k-cover__links a {
+  display: inline-block;
+  padding-block: 10px;
+}
+
+@media (max-width: 900px) {
+  .k-cover {
+    min-height: auto;
+  }
+
+  .k-cover__name {
+    font-size: clamp(26px, 7.4vw, 34px);
+  }
+}
+
+.k-cover__meta li {
+  white-space: nowrap;
+}
+
+/* a little smaller wordmark on wide screens so Selected work peeks in */
+@media (min-width: 901px) {
+  .k-cover__w1 {
+    font-size: clamp(64px, min(20vw, 20vh), 300px);
+  }
+
+  .k-cover__w2 {
+    font-size: clamp(56px, min(15vw, 15vh), 220px);
+  }
+
+  .k-cover__mark {
+    width: clamp(72px, min(14vw, 17vh), 200px);
+  }
+}
