@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet";
 import { Link } from "react-router-dom";
 import ContactStrip from "../contactSection/ContactStrip";
 import ProjectJSONLD from "../structuredData/ProjectJSONLD";
-import { getLiveUrl, getNextProject } from "../../data/projects";
+import { getLiveUrl, getNextProject, getRole } from "../../data/projects";
 import { getLocalizedPath } from "../../i18n/content";
 import { getCopy, fill } from "../../i18n/kitchen";
 import "./dish.css";
@@ -54,7 +54,8 @@ const ProjectDetail = ({ project, locale = "en" }) => {
         <div className="k-dish-facts">
           <div>
             <span className="k-lab k-accent">{t.role}</span>
-            <span>{project.type === "Branding" ? "Branding" : project.category}</span>
+            <span>{getRole(project, locale) || (project.type === "Branding" ? "Branding" : project.category)}</span>
+            {t.context[project.context] && <span className="k-mute">{t.context[project.context]}</span>}
           </div>
           <div>
             <span className="k-lab k-accent">{t.platforms}</span>
@@ -162,6 +163,9 @@ ProjectDetail.propTypes = {
     image: PropTypes.string,
     imageAlt: PropTypes.string,
     pdfUrl: PropTypes.string,
+    role: PropTypes.string,
+    roleDe: PropTypes.string,
+    context: PropTypes.oneOf(["client", "self"]),
     dropdowns: PropTypes.arrayOf(PropTypes.object),
   }).isRequired,
   locale: PropTypes.oneOf(["en", "de"]),

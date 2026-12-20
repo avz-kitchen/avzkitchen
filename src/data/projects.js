@@ -77,6 +77,13 @@ export const getChapterProjects = (chapterId) => {
 /* "UX/UI · Amazon · Shopify": the first three skills, for card captions */
 export const getTagline = (project, count = 3) => (project.skills || []).slice(0, count).join(" · ");
 
+/*
+ * My role on a project. Roles in data.json are best guesses from the
+ * case study text until AV confirms them (see the PR description).
+ */
+export const getRole = (project, locale = "en") =>
+  (locale === "de" && project.roleDe) || project.role || "";
+
 /* only real http(s) links count as a live site */
 export const getLiveUrl = (project) =>
   typeof project.demo === "string" && /^https?:\/\//.test(project.demo) ? project.demo : null;

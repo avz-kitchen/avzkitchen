@@ -50,7 +50,10 @@
             "conclusion": "This project was a personal learning journey, where I had the freedom to explore every layer—from user research to prototyping. The biggest takeaway was that effective design isn’t just about delivering a clean interface. It’s about empathy: understanding how users think, and crafting an experience that helps them make decisions with ease. Through this process, I was able to design a system that feels both intuitive and intelligent, responding to the traveler’s needs in real-time.",
             "shot": "/optimized/project/flightapp/flight-app-shot.webp",
             "card": "/optimized/project/flightapp/flight-app-cover.webp",
-            "cardAlt": "Flight booking app screens on a phone"
+            "cardAlt": "Flight booking app screens on a phone",
+            "role": "UX/UI designer",
+            "roleDe": "UX/UI-Designerin",
+            "context": "self"
         },
         {
             "category": "App",
@@ -102,7 +105,10 @@
             "conclusion": "This project was a celebration of my love for music and the communities that form around it. It taught me the importance of building not just for the individual user, but for those moments of social interaction that make discovering new tracks exciting. I also learned how personalization can be seamlessly woven into a social experience to enhance user engagement. Through this project, I realized that great design doesn’t just meet the needs of a user—it amplifies their passions and connects them with others who share the same love for discovery.",
             "shot": "/optimized/project/keywi/keywi-shot.webp",
             "card": "/optimized/project/keywi/keywi-img.webp",
-            "cardAlt": "Keywi music app on a phone"
+            "cardAlt": "Keywi music app on a phone",
+            "role": "UX/UI designer",
+            "roleDe": "UX/UI-Designerin",
+            "context": "self"
         },
         {
             "category": "Branding",
@@ -132,7 +138,10 @@
             "shot": "/optimized/project/madamdo/kmadam-do-shot.webp",
             "demo": "www.",
             "card": "/optimized/project/madamdo/madamdo-img.webp",
-            "cardAlt": "Madam Do bánh mì packaging and brand"
+            "cardAlt": "Madam Do bánh mì packaging and brand",
+            "role": "Brand designer & illustrator",
+            "roleDe": "Brand-Designerin & Illustratorin",
+            "context": "self"
         },
         {
             "category": "Branding",
@@ -164,7 +173,10 @@
             "shot": "/optimized/project/pke/pke-feature.webp",
             "demo": "https://philipkehela.de/",
             "card": "/optimized/project/pke/pke-img.webp",
-            "cardAlt": "Philip Kehela brand identity"
+            "cardAlt": "Philip Kehela brand identity",
+            "role": "Brand & web designer",
+            "roleDe": "Brand- & Webdesignerin",
+            "context": "client"
         },
         {
             "category": "Branding",
@@ -196,7 +208,10 @@
             "shot": "/optimized/project/hssho/hssho-label.webp",
             "demo": "https://www.behance.net/gallery/227050435/HaysoSpiceHotoil",
             "card": "/optimized/project/hssho/hssho-cover.webp",
-            "cardAlt": "HsSHo chili oil jar and label"
+            "cardAlt": "HsSHo chili oil jar and label",
+            "role": "Brand designer & illustrator",
+            "roleDe": "Brand-Designerin & Illustratorin",
+            "context": "self"
         },
         {
             "category": "Amazon",
@@ -225,7 +240,7 @@
             "dropdowns": [
                 {
                     "title": "Creating Premium A+ content",
-                    "image": "/optimized/project/flightapp/flight-app-main.webp",
+                    "image": "/optimized/project/onua/onua-cover-2.webp",
                     "text": "<p>For onua, I focused on creating A+ premium content that effectively communicated the brand's unique value proposition. Through creative imagery and well-structured product information, I crafted a visually appealing and user-friendly experience that aligned with onua’s sustainable and outdoor-focused branding, ultimately enhancing the product's visibility and engagement.</p>"
                 },
                 {
@@ -244,7 +259,10 @@
             "conclusion": "This client project demonstrated the power of thoughtful e-commerce design. By understanding the shopper, crafting clear, persuasive content, and presenting products with premium visuals, we elevated onua’s Amazon presence and improved user engagement and conversion.",
             "shot": "/optimized/project/flightapp/flight-app-shot.webp",
             "card": "/optimized/project/onua/onua-cover.webp",
-            "cardAlt": "onua jacket Amazon product page"
+            "cardAlt": "onua jacket Amazon product page",
+            "role": "E-commerce designer, Amazon A+",
+            "roleDe": "E-Commerce-Designerin, Amazon A+",
+            "context": "client"
         },
         {
             "category": "E-Commerce",
@@ -298,7 +316,10 @@
             "conclusion": "Good e-commerce copy isn't about saying more. It's about saying the right thing at the right moment. Once I knew what each product really stood for, the layouts almost designed themselves, and keeping Amazon and Shopify in one voice made the brand easier to trust.",
             "shot": "/optimized/project/naturgut/naturgut-shot.webp",
             "card": "/optimized/project/naturgut/naturgut-cover.webp",
-            "cardAlt": "NATURGUT Amazon A+ page on a phone"
+            "cardAlt": "NATURGUT Amazon A+ page on a phone",
+            "role": "UX/UI designer & Shopify developer",
+            "roleDe": "UX/UI-Designerin & Shopify-Entwicklerin",
+            "context": "client"
         },
         {
             "category": "App",
@@ -355,7 +376,10 @@
             "conclusion": "This project showed me how much calm a shared design system brings. When every station speaks the same design language, listeners stop thinking about the app and start enjoying the radio. And designing for accessibility from day one made the app better for everyone, not just for some.",
             "shot": "/optimized/project/wdr/wdr-shot.webp",
             "card": "/optimized/project/wdr/wdr-cover.webp",
-            "cardAlt": "WDR radio app on a phone"
+            "cardAlt": "WDR radio app on a phone",
+            "role": "UX/UI designer, accessibility",
+            "roleDe": "UX/UI-Designerin, Barrierefreiheit",
+            "context": "client"
         },
         {
             "title": "Partner Tech",
@@ -418,7 +442,10 @@
             "card": "/optimized/project/partner-tech/partner-tech-cover.webp",
             "cardAlt": "Partner Tech self-checkout kiosk",
             "category": "Web Development",
-            "id": 11
+            "id": 11,
+            "role": "Front-end developer (React) & UX/UI",
+            "roleDe": "Frontend-Entwicklerin (React) & UX/UI",
+            "context": "client"
         }
     ]
 }

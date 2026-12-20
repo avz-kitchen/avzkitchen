@@ -2,7 +2,7 @@ import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import { getLocalizedPath } from "../../i18n/content";
 import { getCopy } from "../../i18n/kitchen";
-import { getLiveUrl, getTagline } from "../../data/projects";
+import { getLiveUrl, getRole, getTagline } from "../../data/projects";
 
 /*
  * The one card: a 4:5 image, the dish name and one line.
@@ -36,6 +36,7 @@ const DishCard = ({ project, locale = "en", full = false, line, headingLevel = 3
       </Link>
       <div>
         <Heading>{project.title}</Heading>
+        {getRole(project, locale) && <p className="k-card__role">{getRole(project, locale)}</p>}
         <p>{caption}</p>
         <div className="k-card__acts">
           <Link className="k-link" to={href}>
