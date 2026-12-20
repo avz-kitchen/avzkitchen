@@ -322,3 +322,20 @@
     width: clamp(72px, min(14vw, 17vh), 200px);
   }
 }
+
+/* AV's wordmark letters (Dec 20): the words are SVGs sized in em, so
+   every font-size rule above still sets how big they are */
+.k-cover__w1 svg,
+.k-cover__w2 svg {
+  display: block;
+  width: auto;
+  overflow: visible;
+}
+
+.k-cover__w1 svg {
+  height: 0.72em;
+}
+
+.k-cover__w2 svg {
+  height: 0.8em;
+}

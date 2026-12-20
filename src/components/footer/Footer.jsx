@@ -6,7 +6,7 @@ import { getCopy, fill } from "../../i18n/kitchen";
 import { openCookieSettings } from "../cookie/cookieSettings";
 import { EMAIL, LINKEDIN_URL, GITHUB_URL, CV_PATH } from "../../data/site";
 import { CV_FILES } from "../../data/cv";
-import Bloom from "../brand/Bloom";
+import Wordmark from "../brand/Wordmark";
 import "./footer.css";
 
 const SOCIAL = [
@@ -16,8 +16,8 @@ const SOCIAL = [
 ];
 
 /* "After dark": plum footer with mono labels, contact details, sitemap
-   and social columns, and a giant light wordmark with the
-   artichoke standing between "avz" and "kitchen". */
+   and social columns, and the giant AVZ KITCHEN wordmark
+   (artichoke as the i). */
 const Footer = ({ locale = "en" }) => {
   const t = getCopy(locale).footer;
   const nav = getCopy(locale).nav;
@@ -108,11 +108,7 @@ const Footer = ({ locale = "en" }) => {
         </div>
       </div>
 
-      <p className="k-footer__wordmark" aria-hidden="true">
-        avz
-        <Bloom className="k-footer__chok" />
-        kitchen
-      </p>
+      <Wordmark className="k-footer__wordmark" />
 
       <div className="k-footer__legal">
         <span>{fill(t.rights, { year })}</span>
