@@ -20,11 +20,18 @@
   border-color: currentColor;
 }
 
+/*
+ * The hero frame has a fixed height (no layout shift) that never passes
+ * ~3/4 of the screen; the image fits inside it whole, so portrait phone
+ * mockups are no longer cropped to a landscape strip.
+ */
 .k-dish-hero {
   display: flex;
   justify-content: center;
-  height: clamp(420px, 57vw, 820px);
+  align-items: center;
+  height: min(clamp(360px, 52vw, 720px), 76svh);
   margin: clamp(40px, 5vw, 64px) 0 0;
+  padding: clamp(12px, 2vw, 32px);
   overflow: hidden;
   border-radius: var(--k-radius);
   background: var(--k-soft);
@@ -33,7 +40,7 @@
 .k-dish-hero img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .k-dish-big {
@@ -101,8 +108,15 @@
   color: var(--k-ink);
 }
 
+/*
+ * Chapter images: never taller than ~3/4 of the screen (max 720px), so a
+ * tall portrait shot is seen whole instead of filling three screens.
+ * Wide images still run the full column width.
+ */
 .k-dish-step__img {
   grid-column: 2 / -1;
+  display: flex;
+  justify-content: center;
   margin: 8px 0 0;
   overflow: hidden;
   border-radius: var(--k-radius);
@@ -110,8 +124,11 @@
 }
 
 .k-dish-step__img img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
+  max-height: min(72svh, 720px);
+  object-fit: contain;
 }
 
 .k-dish-result {

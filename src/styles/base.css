@@ -284,6 +284,15 @@ main:focus,
   font-size: 16px;
 }
 
+/* my role on the project, above the tagline (work page cards) */
+.k-card p.k-card__role {
+  color: var(--k-ink);
+}
+
+.k-card p.k-card__role + p {
+  margin-top: 0;
+}
+
 .k-card__acts {
   display: flex;
   flex-wrap: wrap;

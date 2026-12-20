@@ -266,7 +266,8 @@ const en = {
   dish: {
     back: "All work",
     caseStudy: "Case study",
-    role: "Category",
+    role: "My role",
+    context: { client: "Client project", self: "Self-initiated" },
     platforms: "Made with",
     year: "Year",
     live: "Live",
@@ -612,7 +613,8 @@ const de = {
   dish: {
     back: "Alle Arbeiten",
     caseStudy: "Fallstudie",
-    role: "Kategorie",
+    role: "Meine Rolle",
+    context: { client: "Kundenprojekt", self: "Eigenes Projekt" },
     platforms: "Gemacht mit",
     year: "Jahr",
     live: "Live",
