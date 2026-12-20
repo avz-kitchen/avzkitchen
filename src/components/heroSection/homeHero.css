@@ -304,44 +304,8 @@
   }
 }
 
-/* What I do fills the open top-left of the cover on wide screens,
-   and follows the intro on phones */
-.k-cover__grid {
-  grid-template-areas:
-    "wid  wid  side"
-    ".    .    ."
-    "w1   mark ."
-    "lede mark ."
-    "w2   w2   w2";
-}
-
-.k-cover__wid {
-  grid-area: wid;
-  align-self: end;
-  width: min(560px, 100%);
-  margin-top: 0;
-}
-
 .k-cover__meta li {
   white-space: nowrap;
-}
-
-@media (max-width: 900px) {
-  .k-cover__grid {
-    grid-template-rows: auto auto minmax(8px, 1fr) auto auto auto;
-    grid-template-areas:
-      "side side"
-      "wid  wid"
-      ".    ."
-      "w1   mark"
-      "w2   w2"
-      "lede lede";
-  }
-
-  .k-cover__wid {
-    width: 100%;
-    margin-top: clamp(14px, 2.6vh, 24px);
-  }
 }
 
 /* a little smaller wordmark on wide screens so Selected work peeks in */

@@ -95,7 +95,7 @@ const en = {
     seeWork: "See work",
   },
   /* What I do: the four service blocks from the brief, copy from the
-     Design Engineer copy pass. Used in the hero and on /services. */
+     Design Engineer copy pass. Used on /services (AV: not in the hero). */
   whatIDo: {
     label: "What I do",
     items: [

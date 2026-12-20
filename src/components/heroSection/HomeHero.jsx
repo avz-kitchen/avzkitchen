@@ -1,7 +1,6 @@
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import Artichoke from "../brand/Artichoke";
-import WhatIDo from "../whatIDo/WhatIDo";
 import { getLocalizedPath } from "../../i18n/content";
 import { getCopy } from "../../i18n/kitchen";
 import { CV_PATH, LINKEDIN_URL } from "../../data/site";
@@ -51,7 +50,6 @@ const HomeHero = ({ locale = "en", markRef }) => {
             </p>
           </div>
         </div>
-        <WhatIDo locale={locale} className="k-cover__wid" />
         <div className="k-cover__lede">
           <p className="k-mute">{t.lede}</p>
           <div className="k-cover__acts">
