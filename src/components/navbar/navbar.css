@@ -18,16 +18,14 @@
 .k-header__logo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 400;
-  font-size: 18px;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
+  min-height: 44px;
 }
 
+/* the AVZ KITCHEN wordmark, one line */
 .k-header__mark {
-  width: 24px;
-  height: 30px;
+  display: block;
+  width: auto;
+  height: 22px;
 }
 
 .k-header__nav {

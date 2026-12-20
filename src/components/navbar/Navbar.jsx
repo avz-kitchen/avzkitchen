@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { Link, useLocation } from "react-router-dom";
 import ArtichokeMark from "../brand/ArtichokeMark";
+import Wordmark from "../brand/Wordmark";
 import MenuIcon from "./MenuIcon";
 import { CV_PATH, EMAIL, LINKEDIN_URL } from "../../data/site";
 import { useActiveSection } from "../../hooks/useActiveSection";
@@ -85,12 +86,7 @@ const Navbar = ({ locale = "en" }) => {
     <header className={`k-header k-page${open ? " k-header--open k-dark" : ""}`}>
       <div className="k-wrap k-header__bar">
         <Link to={home} className="k-header__logo" aria-label={t.home}>
-          <ArtichokeMark className="k-header__mark" stem={false} />
-          <span>
-            avz
-            <br />
-            kitchen
-          </span>
+          <Wordmark className="k-header__mark" />
         </Link>
 
         <nav className="k-header__nav" aria-label={t.main}>
