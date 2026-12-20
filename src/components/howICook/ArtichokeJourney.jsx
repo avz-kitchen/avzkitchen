@@ -18,7 +18,7 @@ const box = (node) => {
  * where it gets peeled. One drawing, moved with transform only.
  * With reduced motion nothing flies; both artichokes stay in place.
  */
-const ArtichokeJourney = ({ heroRef, targetRef, onLand }) => {
+const ArtichokeJourney = ({ heroRef, targetRef, onLand, Flyer = Artichoke }) => {
   const flyerRef = useRef(null);
   const reduced = usePrefersReducedMotion();
 
@@ -74,12 +74,14 @@ const ArtichokeJourney = ({ heroRef, targetRef, onLand }) => {
     };
   }, [heroRef, targetRef, onLand, reduced]);
 
-  return reduced ? null : <Artichoke ref={flyerRef} className="k-flyer" style={{ width: SIZE, opacity: 0 }} />;
+  return reduced ? null : <Flyer ref={flyerRef} className="k-flyer" style={{ width: SIZE, opacity: 0 }} />;
 };
 
 const refShape = PropTypes.shape({ current: PropTypes.any });
 
 ArtichokeJourney.propTypes = {
+  /* what travels: the green artichoke, or the wordmark's head */
+  Flyer: PropTypes.elementType,
   heroRef: refShape.isRequired,
   targetRef: refShape.isRequired,
   /* told true when the artichoke has landed in "how I cook", false when it flies again */

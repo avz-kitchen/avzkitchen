@@ -1,6 +1,8 @@
 import { useRef, useState } from "react";
 import PropTypes from "prop-types";
 import { Helmet } from "react-helmet";
+import { useLocation } from "react-router-dom";
+import { WordmarkHead } from "../brand/HeroWords";
 import HomeHero from "../heroSection/HomeHero";
 import HowICook from "../howICook/HowICook";
 import ArtichokeJourney from "../howICook/ArtichokeJourney";
@@ -17,6 +19,8 @@ const Home = ({ locale = "en" }) => {
   const heroMarkRef = useRef(null);
   const howArtRef = useRef(null);
   const [arrived, setArrived] = useState(false);
+  /* PREVIEW: ?hero=b shows hero variant B (see HomeHero) */
+  const variant = new URLSearchParams(useLocation().search).get("hero") === "b" ? "b" : "a";
 
   return (
     <>
@@ -30,10 +34,16 @@ const Home = ({ locale = "en" }) => {
         <link rel="alternate" hrefLang="en" href="https://avzkitchen.com" />
         <link rel="alternate" hrefLang="de" href="https://avzkitchen.com/de" />
       </Helmet>
-      <HomeHero locale={locale} markRef={heroMarkRef} />
+      <HomeHero locale={locale} markRef={heroMarkRef} variant={variant} key={variant} />
       <WorkWall locale={locale} />
       <HowICook locale={locale} artRef={howArtRef} arrived={arrived} />
-      <ArtichokeJourney heroRef={heroMarkRef} targetRef={howArtRef} onLand={setArrived} />
+      <ArtichokeJourney
+        key={variant}
+        heroRef={heroMarkRef}
+        targetRef={howArtRef}
+        onLand={setArrived}
+        Flyer={variant === "b" ? WordmarkHead : undefined}
+      />
       <AboutTeaser locale={locale} />
       <TestKitchenTeaser locale={locale} />
       <ContactSection locale={locale} />

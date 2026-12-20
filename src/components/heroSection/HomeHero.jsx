@@ -1,14 +1,18 @@
 import PropTypes from "prop-types";
 import { Link } from "react-router-dom";
 import Artichoke from "../brand/Artichoke";
+import { WordAvz, WordKitchen } from "../brand/HeroWords";
 import { getLocalizedPath } from "../../i18n/content";
 import { getCopy } from "../../i18n/kitchen";
 import { CV_PATH, LINKEDIN_URL } from "../../data/site";
 import "./homeHero.css";
 
-/* Homepage hero: a magazine cover. Huge light "avz", the artichoke,
-   light "kitchen", one intro line and a table of contents. */
-const HomeHero = ({ locale = "en", markRef }) => {
+/* Homepage hero: a magazine cover. Big "AVZ" and "KITCHEN" in AV's
+   wordmark letters, one intro line and a table of contents.
+   PREVIEW (pick one before merge): variant "a" keeps the green artichoke
+   between the words; "b" drops it and the artichoke on KITCHEN's i is the
+   one that lifts off and travels. */
+const HomeHero = ({ locale = "en", markRef, variant = "a" }) => {
   const t = getCopy(locale).hero;
   const home = getLocalizedPath("/", locale);
 
@@ -19,9 +23,9 @@ const HomeHero = ({ locale = "en", markRef }) => {
       </h1>
       <div className="k-cover__grid">
         <p className="k-cover__w1 k-rise" aria-hidden="true">
-          avz
+          <WordAvz />
         </p>
-        <Artichoke ref={markRef} className="k-cover__mark k-rise" />
+        {variant === "a" && <Artichoke ref={markRef} className="k-cover__mark k-rise" />}
         <div className="k-cover__side">
           <p className="k-cover__who">
             <span className="k-cover__name">{t.name}</span>
@@ -62,7 +66,7 @@ const HomeHero = ({ locale = "en", markRef }) => {
           </div>
         </div>
         <p className="k-cover__w2 k-rise" aria-hidden="true">
-          kitchen
+          <WordKitchen split={variant === "b"} ref={variant === "b" ? markRef : undefined} />
         </p>
       </div>
     </section>
@@ -73,6 +77,7 @@ HomeHero.propTypes = {
   locale: PropTypes.oneOf(["en", "de"]),
   /* the homepage uses this to start the artichoke's trip */
   markRef: PropTypes.shape({ current: PropTypes.any }),
+  variant: PropTypes.oneOf(["a", "b"]),
 };
 
 export default HomeHero;
