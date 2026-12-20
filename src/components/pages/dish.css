@@ -156,7 +156,7 @@
 
 .k-dish-next {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(220px, 29vw, 420px);
+  grid-template-columns: minmax(0, 1fr) clamp(160px, 18vw, 260px);
   align-items: center;
   gap: clamp(28px, 4vw, 56px);
 }
@@ -185,6 +185,7 @@
 
 .k-dish-next img {
   width: 100%;
+  height: auto; /* the height="1000" attribute would otherwise win */
   aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: var(--k-radius);
@@ -215,6 +216,6 @@
   }
 
   .k-dish-next img {
-    max-width: 320px;
+    max-width: 200px;
   }
 }
