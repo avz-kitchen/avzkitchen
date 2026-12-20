@@ -327,7 +327,7 @@ const en = {
     pantryTitle: "the pantry",
     pantrySr: ": tech stack",
     pantryText: "The tools I work with every day.",
-    pantry: ["Figma", "UX research", "UI design", "React", "TypeScript", "JavaScript", "HTML & CSS", "Node.js", "Shopify", "Amazon A+ content", "WCAG accessibility", "Git"],
+    pantry: ["Figma", "Google Stitch", "Claude", "UX research", "UI design", "React", "TypeScript", "JavaScript", "HTML & CSS", "Node.js", "Shopify", "Amazon A+ content", "WCAG accessibility", "Git"],
     faqTitle: "questions",
     faq: [
       ["Is it only for food and drink businesses?", "No. Any website, shop or app where people need to find, choose and pay. Food and drink is a growing focus of mine."],
