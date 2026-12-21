@@ -9,6 +9,7 @@ import PropTypes from "prop-types";
 const ChapterGallery = ({ gallery, locale = "en" }) => {
   const rowRef = useRef(null);
   const label = (locale === "de" && gallery.labelDe) || gallery.label;
+  const note = (locale === "de" && gallery.noteDe) || gallery.note;
 
   useEffect(() => {
     const row = rowRef.current;
@@ -54,7 +55,12 @@ const ChapterGallery = ({ gallery, locale = "en" }) => {
           </li>
         ))}
       </ul>
-      {label && <figcaption className="k-lab k-mute">{label}</figcaption>}
+      {(label || note) && (
+        <figcaption>
+          {label && <span className="k-lab k-mute">{label}</span>}
+          {note && <span className="k-gallery__note k-mute">{note}</span>}
+        </figcaption>
+      )}
     </figure>
   );
 };
@@ -63,6 +69,8 @@ ChapterGallery.propTypes = {
   gallery: PropTypes.shape({
     label: PropTypes.string,
     labelDe: PropTypes.string,
+    note: PropTypes.string,
+    noteDe: PropTypes.string,
     items: PropTypes.arrayOf(
       PropTypes.shape({ src: PropTypes.string, video: PropTypes.string, alt: PropTypes.string })
     ).isRequired,

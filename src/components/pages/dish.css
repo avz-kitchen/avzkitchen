@@ -505,3 +505,14 @@
 .k-gallery figcaption {
   margin-top: var(--k-s3);
 }
+
+.k-gallery figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.k-gallery__note {
+  font-size: var(--k-small);
+  max-width: 60ch;
+}
