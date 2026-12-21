@@ -68,10 +68,12 @@ const ProjectDetail = ({ project, locale = "en" }) => {
             <span className="k-lab k-accent">{t.platforms}</span>
             <span>{(project.skills || []).slice(0, 3).join(" · ")}</span>
           </div>
-          <div>
-            <span className="k-lab k-accent">{t.year}</span>
-            <span>{project.year}</span>
-          </div>
+          {project.year && (
+            <div>
+              <span className="k-lab k-accent">{t.year}</span>
+              <span>{project.year}</span>
+            </div>
+          )}
           <div>
             <span className="k-lab k-accent">{t.live}</span>
             {live ? (
