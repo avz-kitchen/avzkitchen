@@ -386,7 +386,7 @@
             "shortDesc": "How I built Partner Tech Europe's B2B product platform in React and Builder.io: fast pages for buyers, and visual editing for the marketing team.",
             "type": "Case Study",
             "img": "/optimized/project/partner-tech/partner-tech-catalog.png",
-            "main": "/optimized/project/partner-tech/partner-tech-img.webp",
+            "main": "/optimized/project/partner-tech/partner-tech-card.webp",
             "logo": "/optimized/project/partner-tech/icon.png",
             "cover": "/optimized/project/partner-tech/partner-tech-cover.webp",
             "desc": "Partner Tech Europe sells POS systems, self-checkout kiosks and peripherals across Europe. Their catalogue was big and complex, and every new landing page needed a developer. The goal: a fast, modular web platform that business buyers can scan easily and the marketing team can update on its own.",
@@ -406,7 +406,14 @@
                 {
                     "title": "Peel the layers: who needs what",
                     "image": "/optimized/project/partner-tech/partner-tech-catalog.webp",
-                    "text": "<p>Two groups use this platform. Business buyers need clear specs and a quick way to compare POS solutions. The marketing team needs to publish pages without waiting for a developer. I organised the catalogue, from self-checkout kiosks to mobile terminals, into clean layouts buyers can scan in seconds.</p>"
+                    "text": "<p>Two groups use this platform. Business buyers need clear specs and a quick way to compare POS solutions. The marketing team needs to publish pages without waiting for a developer. I organised the catalogue, from self-checkout kiosks to mobile terminals, into clean layouts buyers can scan in seconds.</p>",
+                    "video": {
+                        "src": "/optimized/project/partner-tech/partner-tech-reel-catalogue.mp4",
+                        "poster": "/optimized/project/partner-tech/partner-tech-reel-catalogue.webp",
+                        "width": 1280,
+                        "height": 720,
+                        "label": "Filtering the Partner Tech product catalogue by product type and searching for a product"
+                    }
                 },
                 {
                     "title": "Find the heart: visual editing with Builder.io",
@@ -434,8 +441,8 @@
             "flow": "/optimized/project/partner-tech/partner-tech-feature.webp",
             "conclusion": "This project taught me that the best developer tools are sometimes the ones that let others work without you. A headless CMS plus well-built React components gave marketing freedom and kept the code fast and clean, and both sides got what they needed.",
             "shot": "/optimized/project/partner-tech/partner-tech-catalog.png",
-            "card": "/optimized/project/partner-tech/partner-tech-cover.webp",
-            "cardAlt": "Partner Tech self-checkout kiosk",
+            "card": "/optimized/project/partner-tech/partner-tech-card.webp",
+            "cardAlt": "Partner Tech product catalogue in a browser, filtered to self-checkout",
             "category": "Web Development",
             "id": 11,
             "role": "Fullstack developer",

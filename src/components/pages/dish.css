@@ -123,6 +123,14 @@
   background: var(--k-soft);
 }
 
+.k-dish-step__img video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(72svh, 720px);
+}
+
 .k-dish-step__img img {
   width: auto;
   max-width: 100%;
