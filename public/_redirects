@@ -1,5 +1,7 @@
 # old addresses → new ones (nav: Work, About)
 /portfolio            /work            301
+/work/leo-vocab-trainer     /work/leo-org     301
+/de/work/leo-vocab-trainer  /de/work/leo-org  301
 /portfolio/*          /work/:splat     301
 /de/portfolio         /de/work         301
 /de/portfolio/*       /de/work/:splat  301

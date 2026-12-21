@@ -8,7 +8,7 @@ export const toSlug = (title = "") => title.trim().replace(/\s+/g, "-").toLowerC
 
 const all = data.portfolio.map((project) => ({
   ...project,
-  slug: toSlug(project.title),
+  slug: project.slug || toSlug(project.title),
   image: project.card || project.main || project.img,
   imageAlt: project.cardAlt || project.title,
 }));
@@ -31,10 +31,10 @@ export const getSignatureDishes = () =>
  * one-colour plum version (no logo file yet: the name stands in).
  */
 const WALL = [
-  ["naturgut", "NATURGUT", "shop"],
+  ["naturgut", "NATURGUT", "shop", "m-naturgut"],
   ["partner-tech", "Partner Tech", "webapp", "m-partner-tech"],
   ["wdr-radio-app", "WDR Radio App", "app", "m-wdr"],
-  ["leo-vocab-trainer", "LEO", "app"],
+  ["leo-org", "LEO.org", "app", "m-leo"],
   ["onua", "onua", "shop", "m-onua"],
   ["booking-app", "Booking App", "app"],
   ["keywi-music-app", "Keywi", "app", "m-keywi"],

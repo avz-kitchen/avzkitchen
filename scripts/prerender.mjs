@@ -50,7 +50,7 @@ const staticRoutes = [
 /* one prerendered page per case study, so each has its own title and description */
 const projectMeta = Object.fromEntries(
   projects.map((project) => [
-    `/work/${toSlug(project.title)}`,
+    `/work/${project.slug || toSlug(project.title)}`,
     {
       title: fill(getCopy('en').seo.dish, { title: project.title, subtitle: project.subtitle }),
       description: (project.shortDesc || project.desc || '').slice(0, 160),
