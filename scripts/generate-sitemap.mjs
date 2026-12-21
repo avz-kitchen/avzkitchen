@@ -43,7 +43,7 @@ const routes = [
 /* one entry per case study */
 const dataPath = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../src/data/data.json');
 const projects = JSON.parse(fs.readFileSync(dataPath, 'utf8')).portfolio;
-routes.push(...projects.map((project) => `/work/${project.title.trim().replace(/\s+/g, '-').toLowerCase()}`));
+routes.push(...projects.map((project) => `/work/${project.slug || project.title.trim().replace(/\s+/g, '-').toLowerCase()}`));
 
 const today = new Date().toISOString().slice(0, 10);
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

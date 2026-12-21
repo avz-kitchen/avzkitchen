@@ -579,8 +579,8 @@
         {
             "category": "App",
             "id": 12,
-            "title": "LEO Vocab Trainer",
-            "subtitle": "Vocab trainer",
+            "title": "LEO.org",
+            "subtitle": "Learn words your way",
             "shortDesc": "How we redesigned the LEO app's vocabulary trainer: a new flow for learning, organising and repeating vocabulary. A UX/UI and user research case study.",
             "type": "Case Study",
             "img": "/optimized/project/leo/leo-collections.webp",
@@ -638,7 +638,8 @@
                         "date": "25.08.2024"
                     }
                 ]
-            }
+            },
+            "slug": "leo-org"
         },
         {
             "title": "Partner Tech",
