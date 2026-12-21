@@ -10,6 +10,7 @@ import "./dish.css";
 import PageHero from "../layout/PageHero";
 import ChapterVideo from "../project/ChapterVideo";
 import ChapterStats from "../project/ChapterStats";
+import DishOutcome from "../project/DishOutcome";
 
 /* Case study chapters come from data.json: "dropdowns" for UX projects,
    or the branding fields (text, title2, design) for brand projects. */
@@ -58,6 +59,9 @@ const ProjectDetail = ({ project, locale = "en" }) => {
             <span className="k-lab k-accent">{t.role}</span>
             <span>{getRole(project, locale) || (project.type === "Branding" ? "Branding" : project.category)}</span>
             {t.context[project.context] && <span className="k-mute">{t.context[project.context]}</span>}
+            {(project.team || project.teamDe) && (
+              <span className="k-mute">{(locale === "de" && project.teamDe) || project.team}</span>
+            )}
           </div>
           <div>
             <span className="k-lab k-accent">{t.platforms}</span>
@@ -132,6 +136,8 @@ const ProjectDetail = ({ project, locale = "en" }) => {
         </section>
       )}
 
+      {project.outcome && <DishOutcome outcome={project.outcome} locale={locale} labels={t} />}
+
       {project.conclusion && (
         <section className="k-wrap k-dish-result" aria-labelledby="dish-result-h">
           <h2 className="k-lab k-accent" id="dish-result-h">
@@ -181,6 +187,9 @@ ProjectDetail.propTypes = {
     roleDe: PropTypes.string,
     context: PropTypes.oneOf(["client", "self"]),
     dropdowns: PropTypes.arrayOf(PropTypes.object),
+    outcome: PropTypes.object,
+    team: PropTypes.string,
+    teamDe: PropTypes.string,
   }).isRequired,
   locale: PropTypes.oneOf(["en", "de"]),
 };

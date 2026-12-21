@@ -423,7 +423,40 @@
             "cardAlt": "The 1LIVE app home screen with the livestream bubbles, on a phone",
             "role": "UX/UI designer, accessibility",
             "roleDe": "UX/UI-Designerin, Barrierefreiheit",
-            "context": "client"
+            "context": "client",
+            "outcome": {
+                "kpis": [
+                    {
+                        "value": "4.7 / 5",
+                        "valueDe": "4,7 / 5",
+                        "label": "App Store rating for the 1LIVE app, from 3,586 ratings",
+                        "labelDe": "App-Store-Bewertung der 1LIVE App, aus 3.586 Bewertungen"
+                    },
+                    {
+                        "value": "Tested",
+                        "valueDe": "Getestet",
+                        "label": "Accessibility tested with real users. The app supports VoiceOver, larger text, dark mode, reduced motion and captions.",
+                        "labelDe": "Barrierefreiheit mit echten Nutzer:innen getestet. Die App unterstützt VoiceOver, größeren Text, Dark Mode, reduzierte Bewegung und Untertitel."
+                    },
+                    {
+                        "value": "1 system",
+                        "valueDe": "1 System",
+                        "label": "One design system for every station app: a smoother handover to development and faster new features.",
+                        "labelDe": "Ein Designsystem für alle Sender-Apps: reibungslosere Übergabe an die Entwicklung und schnellere neue Features."
+                    }
+                ],
+                "reviews": [
+                    {
+                        "text": "Es gibt so viel in dieser App zu entdecken. Man kann es speichern und merken, was mir besonders gefällt. Und auch die Abwechslung an Inhalten ist besonders grandios!",
+                        "textEn": "There is so much to discover in this app. I can save and bookmark what I like most. And the variety of content is just brilliant!",
+                        "author": "der_Eduard",
+                        "source": "App Store",
+                        "date": "26.05.2024"
+                    }
+                ]
+            },
+            "team": "With the agency Appmatics and WDR's in-house team, in agile sprints",
+            "teamDe": "Mit der Agentur Appmatics und dem internen WDR-Team, in agilen Sprints"
         },
         {
             "title": "Partner Tech",
