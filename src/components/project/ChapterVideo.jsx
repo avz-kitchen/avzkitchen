@@ -14,11 +14,19 @@ const ChapterVideo = ({ src, poster, label, width, height }) => {
   useEffect(() => {
     const video = ref.current;
     if (!video || reduced || !("IntersectionObserver" in window)) return undefined;
+    /* React does not write the muted attribute into prerendered HTML, and
+       iPhones refuse to autoplay a video that is not muted, so set it here */
+    video.muted = true;
+    video.defaultMuted = true;
+    video.setAttribute("muted", "");
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           if (video.preload === "none") video.preload = "auto";
-          video.play().catch(() => {});
+          video.play().catch(() => {
+            /* autoplay blocked (e.g. Low Power Mode): let people start it */
+            video.controls = true;
+          });
         } else {
           video.pause();
         }
