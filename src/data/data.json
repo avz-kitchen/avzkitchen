@@ -384,8 +384,8 @@
                     {
                         "value": "+65%",
                         "valueDe": "+65 %",
-                        "label": "Sales, from €4,000 to €6,600",
-                        "labelDe": "Umsatz, von 4.000 € auf 6.600 €"
+                        "label": "Sales",
+                        "labelDe": "Umsatz"
                     },
                     {
                         "value": "+80%",
