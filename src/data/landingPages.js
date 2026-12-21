@@ -63,7 +63,7 @@ export const LANDING_PAGES = {
       steps: {
         you: "how do we start?",
         items: [
-          ["talk", "A free 30-minute call: your products, your customers, what isn't working yet."],
+          ["talk", "A free 15-minute call: your products, your customers, what isn't working yet."],
           ["sketch", "I design the shop and product pages. You click through and comment before anything is built."],
           ["build", "I build it in Shopify, so it works the way it was designed, on the phone too."],
           ["launch", "We go live together, and I show you how to change things yourself."],
@@ -142,7 +142,7 @@ export const LANDING_PAGES = {
       steps: {
         you: "wie fangen wir an?",
         items: [
-          ["reden", "Ein kostenloses Gespräch, 30 Minuten: deine Produkte, deine Kund:innen, was noch nicht läuft."],
+          ["reden", "Ein kostenloses Gespräch, 15 Minuten: deine Produkte, deine Kund:innen, was noch nicht läuft."],
           ["entwerfen", "Ich gestalte Shop und Produktseiten. Du klickst dich durch und gibst Feedback, bevor gebaut wird."],
           ["bauen", "Ich baue alles in Shopify, so wie entworfen, auch auf dem Handy."],
           ["launchen", "Wir gehen zusammen live, und ich zeige dir, wie du selbst Dinge änderst."],
@@ -261,10 +261,10 @@ export const LANDING_PAGES = {
           error: "Da ist etwas schiefgelaufen. Schreiben Sie mir bitte an hello@avzkitchen.com.",
           mail: "Oder schreiben Sie an",
           intro:
-            "Erzählen Sie mir, was auf Ihrem Tisch liegt: eine neue Idee, eine Website, die nicht verkauft, ein Shop, der Pflege braucht, oder ein Team, das ein extra Paar Hände braucht. Das erste Gespräch ist kostenlos und dauert 30 Minuten.",
+            "Erzählen Sie mir, was auf Ihrem Tisch liegt: eine neue Idee, eine Website, die nicht verkauft, ein Shop, der Pflege braucht, oder ein Team, das ein extra Paar Hände braucht. Das erste Gespräch ist kostenlos und dauert 15 Minuten.",
           offer:
             "Unsicher, wo Sie anfangen sollen? Das Kitchen Table UX Audit ist ein Festpreis-Review Ihrer Website, Ihres Shops oder Ihrer App, mit einer Liste, was Sie zuerst angehen sollten.",
-          book: "Oder buchen Sie ein 30-Minuten-Gespräch",
+          book: "Oder buchen Sie ein 15-Minuten-Gespräch",
           success: "Danke. Ich antworte innerhalb von zwei Werktagen.",
         },
       },
