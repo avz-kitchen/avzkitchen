@@ -302,13 +302,72 @@
                 },
                 {
                     "title": "Build it: campaign pages in Shopify",
-                    "image": "/optimized/project/naturgut/naturgut-website.webp",
-                    "text": "<p>For seasonal campaigns, like the holidays, I built landing pages directly in Shopify. I coded custom sections in Liquid, HTML, CSS and JavaScript, made them fast on phones, and kept them reusable, so the next campaign starts from a solid base instead of a blank page.</p>"
+                    "text": "<p>For seasonal campaigns, like the holidays, I built landing pages directly in Shopify. I coded custom sections in Liquid, HTML, CSS and JavaScript, made them fast on phones, and kept them reusable, so the next campaign starts from a solid base instead of a blank page.</p>",
+                    "video": {
+                        "src": "/optimized/project/naturgut/naturgut-reel-shop.mp4",
+                        "poster": "/optimized/project/naturgut/naturgut-reel-shop.webp",
+                        "width": 1280,
+                        "height": 720,
+                        "label": "naturgut.de on desktop and phone: homepage, Wäsche category and the Wäsche Fresh Provence product images"
+                    }
                 },
                 {
                     "title": "Serve it: one brand, wherever people shop",
                     "image": "/optimized/project/naturgut/naturgut-img.webp",
-                    "text": "<p>Natural sourcing, what each product does for you, recyclable packaging and \"Made in Germany\" now show up the same way on Amazon and in the shop. Short, clear copy and simple graphics do the explaining, so customers recognise NATURGUT and understand it, wherever they find it.</p>"
+                    "text": "<p>Natural sourcing, what each product does for you, recyclable packaging and \"Made in Germany\" now show up the same way on Amazon and in the shop. Short, clear copy and simple graphics do the explaining, so customers recognise NATURGUT and understand it, wherever they find it.</p>",
+                    "gallery": {
+                        "label": "Instagram · @naturgut_gmbh",
+                        "items": [
+                            {
+                                "src": "/optimized/project/naturgut/social/ig-01-cool-pic.webp",
+                                "alt": "Cool Pic roll-on in hand"
+                            },
+                            {
+                                "src": "/optimized/project/naturgut/social/ig-02-lake.webp",
+                                "alt": "Friends jumping into a lake from a jetty"
+                            },
+                            {
+                                "src": "/optimized/project/naturgut/social/ig-03-spuer-die-natur.webp",
+                                "alt": "Spür die Natur wieder"
+                            },
+                            {
+                                "src": "/optimized/project/naturgut/social/ig-04-wandern-starter-pack.webp",
+                                "alt": "Wandern Starter Pack flat lay"
+                            },
+                            {
+                                "src": "/optimized/project/naturgut/social/ig-05-natur-sommer-urlaub.webp",
+                                "alt": "Natur. Sommer. Urlaub."
+                            },
+                            {
+                                "src": "/optimized/project/naturgut/social/ig-06-wasp.webp",
+                                "alt": "Wasp on a blade of grass"
+                            },
+                            {
+                                "src": "/optimized/project/naturgut/social/ig-07-im-rhythmus.webp",
+                                "alt": "Beetroot harvest, Im Rhythmus"
+                            },
+                            {
+                                "src": "/optimized/project/naturgut/social/ig-08-waesche-fresh.webp",
+                                "alt": "Endlich Duft für deine Wäsche, 10% Rabatt"
+                            },
+                            {
+                                "src": "/optimized/project/naturgut/social/ig-09-spargel.webp",
+                                "alt": "Natürliche Küche: Spargel mit geschmorten Butterbohnen"
+                            },
+                            {
+                                "src": "/optimized/project/naturgut/social/ig-10-salat-vital.webp",
+                                "alt": "Salat Vital ingredients"
+                            },
+                            {
+                                "src": "/optimized/project/naturgut/social/ig-11-local-farmer.webp",
+                                "alt": "Support your local farmer"
+                            },
+                            {
+                                "src": "/optimized/project/naturgut/social/ig-12-saisonal-regional.webp",
+                                "alt": "Saisonal. Regional. NaturGut."
+                            }
+                        ]
+                    }
                 }
             ],
             "text": "I redesigned NATURGUT's Amazon and Shopify product pages around each product's story, so customers meet one clear, recognisable brand wherever they shop.",
@@ -319,7 +378,47 @@
             "cardAlt": "NATURGUT Amazon A+ page on a phone",
             "role": "UX/UI designer, Shopify developer & social media manager",
             "roleDe": "UX/UI-Designerin, Shopify-Entwicklerin & Social-Media-Managerin",
-            "context": "client"
+            "context": "client",
+            "outcome": {
+                "kpis": [
+                    {
+                        "value": "+65%",
+                        "valueDe": "+65 %",
+                        "label": "Sales, from €4,000 to €6,600",
+                        "labelDe": "Umsatz, von 4.000 € auf 6.600 €"
+                    },
+                    {
+                        "value": "+80%",
+                        "valueDe": "+80 %",
+                        "label": "Visits to the English pages after adding the translation",
+                        "labelDe": "Besuche auf den englischen Seiten nach der Übersetzung"
+                    },
+                    {
+                        "value": "+60%",
+                        "valueDe": "+60 %",
+                        "label": "Newsletter signups with the new signup flow",
+                        "labelDe": "Newsletter-Anmeldungen mit dem neuen Anmelde-Flow"
+                    },
+                    {
+                        "value": "+256%",
+                        "valueDe": "+256 %",
+                        "label": "Instagram views in one month, all organic",
+                        "labelDe": "Instagram-Aufrufe in einem Monat, komplett organisch"
+                    },
+                    {
+                        "value": "Qty",
+                        "valueDe": "Menge",
+                        "label": "Customers usually buy more than one product, so they now choose how many right on the product card.",
+                        "labelDe": "Kund:innen kaufen meist mehr als ein Produkt, deshalb wählen sie die Menge jetzt direkt auf der Produktkarte."
+                    },
+                    {
+                        "value": "Seasonal",
+                        "valueDe": "Saisonal",
+                        "label": "Hero and featured collection change with the season, with an organic social media campaign around each one.",
+                        "labelDe": "Hero und Featured Collection wechseln mit der Saison, begleitet von einer organischen Social-Media-Kampagne."
+                    }
+                ]
+            }
         },
         {
             "category": "App",

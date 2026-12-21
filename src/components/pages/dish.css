@@ -462,3 +462,45 @@
     transition: none !important;
   }
 }
+
+/* chapter gallery: small swipeable row (social posts) */
+.k-gallery {
+  grid-column: 1 / -1;
+  margin: var(--k-s4) 0 0;
+  min-width: 0;
+}
+
+.k-gallery__row {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0 0 var(--k-s3);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+.k-gallery__row li {
+  flex: 0 0 clamp(150px, 20vw, 220px);
+  scroll-snap-align: start;
+}
+
+.k-gallery__row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.k-gallery__row:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.k-gallery figcaption {
+  margin-top: var(--k-s3);
+}

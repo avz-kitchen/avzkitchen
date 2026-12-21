@@ -9,6 +9,7 @@ import { getCopy, fill } from "../../i18n/kitchen";
 import "./dish.css";
 import PageHero from "../layout/PageHero";
 import ChapterVideo from "../project/ChapterVideo";
+import ChapterGallery from "../project/ChapterGallery";
 import ChapterStats from "../project/ChapterStats";
 import DishOutcome from "../project/DishOutcome";
 
@@ -131,6 +132,7 @@ const ProjectDetail = ({ project, locale = "en" }) => {
                   />
                 </figure>
               )}
+              {chapter.gallery && <ChapterGallery gallery={chapter.gallery} locale={locale} />}
             </article>
           ))}
         </section>
