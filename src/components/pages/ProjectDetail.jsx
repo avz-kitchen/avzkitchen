@@ -132,7 +132,10 @@ const ProjectDetail = ({ project, locale = "en" }) => {
                   />
                 </figure>
               )}
-              {chapter.gallery && <ChapterGallery gallery={chapter.gallery} locale={locale} />}
+              {chapter.gallery &&
+                [].concat(chapter.gallery).map((gallery) => (
+                  <ChapterGallery key={gallery.label} gallery={gallery} locale={locale} />
+                ))}
             </article>
           ))}
         </section>

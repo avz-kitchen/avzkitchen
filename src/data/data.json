@@ -314,59 +314,96 @@
                 {
                     "title": "Serve it: one brand, wherever people shop",
                     "image": "/optimized/project/naturgut/naturgut-img.webp",
-                    "text": "<p>Natural sourcing, what each product does for you, recyclable packaging and \"Made in Germany\" now show up the same way on Amazon and in the shop. Short, clear copy and simple graphics do the explaining, so customers recognise NATURGUT and understand it, wherever they find it.</p>",
-                    "gallery": {
-                        "label": "Instagram · @naturgut_gmbh",
-                        "items": [
-                            {
-                                "video": "/optimized/project/naturgut/social/ig-reel-roll-on.mp4",
-                                "src": "/optimized/project/naturgut/social/ig-reel-roll-on.webp",
-                                "alt": "Reel: NATURGUT roll-on in hand"
-                            },
-                            {
-                                "src": "/optimized/project/naturgut/social/ig-cool-pic.webp",
-                                "alt": "Cool Pic roll-on for insect bites"
-                            },
-                            {
-                                "video": "/optimized/project/naturgut/social/ig-reel-spargel.mp4",
-                                "src": "/optimized/project/naturgut/social/ig-reel-spargel.webp",
-                                "alt": "Reel: Natürliche Küche, Spargel mit geschmorten Butterbohnen"
-                            },
-                            {
-                                "src": "/optimized/project/naturgut/social/ig-waldbaden.webp",
-                                "alt": "Aroma Duft Rollon Waldbaden on forest moss"
-                            },
-                            {
-                                "video": "/optimized/project/naturgut/social/ig-reel-waschnuss.mp4",
-                                "src": "/optimized/project/naturgut/social/ig-reel-waschnuss.webp",
-                                "alt": "Reel: how to use Waschnuss Liquid"
-                            },
-                            {
-                                "src": "/optimized/project/naturgut/social/ig-im-rhythmus.webp",
-                                "alt": "Beetroot harvest, Im Rhythmus"
-                            },
-                            {
-                                "video": "/optimized/project/naturgut/social/ig-reel-manufaktur.mp4",
-                                "src": "/optimized/project/naturgut/social/ig-reel-manufaktur.webp",
-                                "alt": "Reel: filled by hand in the Manufaktur"
-                            },
-                            {
-                                "src": "/optimized/project/naturgut/social/ig-local-farmer.webp",
-                                "alt": "Support your local farmer, weil Regionalität zählt"
-                            },
-                            {
-                                "video": "/optimized/project/naturgut/social/ig-reel-pickliste.mp4",
-                                "src": "/optimized/project/naturgut/social/ig-reel-pickliste.webp",
-                                "alt": "Reel: packing an order from the pick list"
-                            },
-                            {
-                                "src": "/optimized/project/naturgut/social/ig-sanft-zur-haut.webp",
-                                "alt": "Sanft zur Haut, stark zum Schmutz: laundry for sensitive skin"
-                            }
-                        ],
-                        "note": "Videos shot by me, with stock footage for B-roll. Some product images and graphics made with AI (Nano Banana).",
-                        "noteDe": "Videos selbst gedreht, B-Roll aus Stock-Footage. Einige Produktbilder und Grafiken mit KI erstellt (Nano Banana)."
-                    }
+                    "text": "<p>Natural sourcing, what each product does for you, recyclable packaging and \"Made in Germany\" now show up the same way on Amazon and in the shop. Short, clear copy and simple graphics do the explaining, so customers recognise NATURGUT and understand it, wherever they find it.</p><p>I also took over NATURGUT's Instagram and newsletters. On Instagram, the seasonal campaigns follow the shop's hero and featured collection, all organic, with reels I shot myself. In Klaviyo, I built the newsletter campaigns around the same products, so the shop, the feed and the inbox tell one story.</p>",
+                    "gallery": [
+                        {
+                            "label": "Instagram · @naturgut_gmbh",
+                            "items": [
+                                {
+                                    "video": "/optimized/project/naturgut/social/ig-reel-roll-on.mp4",
+                                    "src": "/optimized/project/naturgut/social/ig-reel-roll-on.webp",
+                                    "alt": "Reel: NATURGUT roll-on in hand"
+                                },
+                                {
+                                    "src": "/optimized/project/naturgut/social/ig-cool-pic.webp",
+                                    "alt": "Cool Pic roll-on for insect bites"
+                                },
+                                {
+                                    "video": "/optimized/project/naturgut/social/ig-reel-spargel.mp4",
+                                    "src": "/optimized/project/naturgut/social/ig-reel-spargel.webp",
+                                    "alt": "Reel: Natürliche Küche, Spargel mit geschmorten Butterbohnen"
+                                },
+                                {
+                                    "src": "/optimized/project/naturgut/social/ig-waldbaden.webp",
+                                    "alt": "Aroma Duft Rollon Waldbaden on forest moss"
+                                },
+                                {
+                                    "video": "/optimized/project/naturgut/social/ig-reel-waschnuss.mp4",
+                                    "src": "/optimized/project/naturgut/social/ig-reel-waschnuss.webp",
+                                    "alt": "Reel: how to use Waschnuss Liquid"
+                                },
+                                {
+                                    "src": "/optimized/project/naturgut/social/ig-im-rhythmus.webp",
+                                    "alt": "Beetroot harvest, Im Rhythmus"
+                                },
+                                {
+                                    "video": "/optimized/project/naturgut/social/ig-reel-manufaktur.mp4",
+                                    "src": "/optimized/project/naturgut/social/ig-reel-manufaktur.webp",
+                                    "alt": "Reel: filled by hand in the Manufaktur"
+                                },
+                                {
+                                    "src": "/optimized/project/naturgut/social/ig-local-farmer.webp",
+                                    "alt": "Support your local farmer, weil Regionalität zählt"
+                                },
+                                {
+                                    "video": "/optimized/project/naturgut/social/ig-reel-pickliste.mp4",
+                                    "src": "/optimized/project/naturgut/social/ig-reel-pickliste.webp",
+                                    "alt": "Reel: packing an order from the pick list"
+                                },
+                                {
+                                    "src": "/optimized/project/naturgut/social/ig-sanft-zur-haut.webp",
+                                    "alt": "Sanft zur Haut, stark zum Schmutz: laundry for sensitive skin"
+                                }
+                            ],
+                            "note": "Videos shot by me, with stock footage for B-roll. Some product images and graphics made with AI (Nano Banana).",
+                            "noteDe": "Videos selbst gedreht, B-Roll aus Stock-Footage. Einige Produktbilder und Grafiken mit KI erstellt (Nano Banana)."
+                        },
+                        {
+                            "label": "Newsletter campaigns · Klaviyo",
+                            "labelDe": "Newsletter-Kampagnen · Klaviyo",
+                            "aspect": "540 / 950",
+                            "items": [
+                                {
+                                    "src": "/optimized/project/naturgut/newsletter/nl-1-fruehlingsputz-1.webp",
+                                    "alt": "Newsletter Frühlingsputz: intro and the 4 essentials"
+                                },
+                                {
+                                    "src": "/optimized/project/naturgut/newsletter/nl-2-fruehlingsputz-2.webp",
+                                    "alt": "Newsletter Frühlingsputz: essentials and call to action"
+                                },
+                                {
+                                    "src": "/optimized/project/naturgut/newsletter/nl-3-wasche-fresh-1.webp",
+                                    "alt": "Newsletter Wäsche Fresh: 10% discount, Citrus"
+                                },
+                                {
+                                    "src": "/optimized/project/naturgut/newsletter/nl-4-wasche-fresh-2.webp",
+                                    "alt": "Newsletter Wäsche Fresh: code FRESH10"
+                                },
+                                {
+                                    "src": "/optimized/project/naturgut/newsletter/nl-5-waschnuss-1.webp",
+                                    "alt": "Newsletter: Waschnuss Liquid"
+                                },
+                                {
+                                    "src": "/optimized/project/naturgut/newsletter/nl-6-waschnuss-2.webp",
+                                    "alt": "Newsletter: Unsere Waschnüsse"
+                                },
+                                {
+                                    "src": "/optimized/project/naturgut/newsletter/nl-7-waschnuss-3.webp",
+                                    "alt": "Newsletter: Die Kraft der Sapindus Mukorossi, footer"
+                                }
+                            ]
+                        }
+                    ]
                 }
             ],
             "text": "I redesigned NATURGUT's Amazon and Shopify product pages around each product's story, so customers meet one clear, recognisable brand wherever they shop.",

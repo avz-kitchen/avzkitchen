@@ -492,8 +492,9 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: var(--k-gallery-ratio, 4 / 5);
   object-fit: cover;
+  object-position: top;
   border-radius: 2px;
 }
 
