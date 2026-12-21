@@ -329,7 +329,7 @@
             "shortDesc": "How I helped turn WDR's separate radio apps into one accessible, mobile-first app that everyone can use. A UX/UI and accessibility case study.",
             "type": "Case Study",
             "img": "/optimized/project/wdr/wdr-feature.webp",
-            "main": "/optimized/project/wdr/wdr-img.webp",
+            "main": "/optimized/project/wdr/wdr-card.webp",
             "logo": "/optimized/project/wdr/wdr-logo.webp",
             "cover": "/optimized/project/wdr/wdr-cover.webp",
             "desc": "WDR runs several radio stations, and each had grown its own app. For listeners, that meant different menus, different patterns and a lot to relearn. Over a year, the apps were modernised into one platform: easy to explore, built for phones, and accessible to everyone.",
@@ -347,7 +347,47 @@
             "dropdowns": [
                 {
                     "title": "Peel the layers: how people really listen",
-                    "text": "<p>I started with the listeners. How do they move between WDR apps? Which ages use which station? When and where do they listen on their phones? The answers showed how different their needs were, and that the design had to work for all of them.</p>"
+                    "text": "<p>I started with the listeners. How do they move between WDR apps? Which ages use which station? When and where do they listen on their phones? The answers showed how different their needs were, and that the design had to work for all of them.</p>",
+                    "stats": {
+                        "label": "What the research showed",
+                        "labelDe": "Was die Forschung zeigte",
+                        "items": [
+                            {
+                                "visual": "dots",
+                                "filled": 8,
+                                "total": 10,
+                                "value": "8",
+                                "unit": "/ 10",
+                                "text": "use more than one WDR app for different content.",
+                                "textDe": "nutzen mehr als eine WDR-App für unterschiedliche Inhalte."
+                            },
+                            {
+                                "visual": "glasses",
+                                "value": "60",
+                                "unit": "+",
+                                "text": "Many listeners are over 60 years old.",
+                                "textDe": "Viele Hörer:innen sind über 60 Jahre alt."
+                            },
+                            {
+                                "visual": "bar",
+                                "value": "2",
+                                "unit": "h",
+                                "value2": "35",
+                                "unit2": "m",
+                                "text": "Most listeners regularly stream live content on their phones.",
+                                "textDe": "Die meisten Hörer:innen streamen regelmäßig live auf dem Handy."
+                            },
+                            {
+                                "visual": "tag",
+                                "tag": "Accessibility law",
+                                "tagDe": "Barrierefreiheits­gesetz",
+                                "value": "28.06",
+                                "unit": ".2025",
+                                "text": "Public services must make their digital offerings accessible to everyone.",
+                                "textDe": "Öffentliche Angebote müssen digital für alle zugänglich sein."
+                            }
+                        ]
+                    }
                 },
                 {
                     "title": "Find the heart: one app instead of many",
@@ -356,13 +396,18 @@
                 },
                 {
                     "title": "Designed for everyone",
-                    "image": "/optimized/project/wdr/wdr-accesibility.webp",
                     "text": "<p>Accessibility wasn't a check at the end. It shaped every decision, from contrast and text size to how screen readers move through the app. The result follows accessibility standards, so listeners of all abilities can find and enjoy their content.</p>"
                 },
                 {
                     "title": "Built for the phone in your pocket",
-                    "image": "/optimized/project/wdr/wdr-mobile.webp",
-                    "text": "<p>Most listening happens on the go, so I designed for phones first: easy touch targets, navigation that invites exploring, and layouts that adapt to any screen. Stations, live radio and recommendations are always a tap or two away.</p>"
+                    "text": "<p>Most listening happens on the go, so I designed for phones first: easy touch targets, navigation that invites exploring, and layouts that adapt to any screen. Stations, live radio and recommendations are always a tap or two away.</p>",
+                    "video": {
+                        "src": "/optimized/project/wdr/wdr-reel-app.mp4",
+                        "poster": "/optimized/project/wdr/wdr-reel-app.webp",
+                        "width": 1280,
+                        "height": 720,
+                        "label": "Swiping through the livestream bubbles in the 1LIVE app, then browsing KRONE, a DJ session and search"
+                    }
                 },
                 {
                     "title": "Serve it: an app that brings listeners together",
@@ -374,8 +419,8 @@
             "flow": "/optimized/project/wdr/wdr-feature.webp",
             "conclusion": "This project showed me how much calm a shared design system brings. When every station speaks the same design language, listeners stop thinking about the app and start enjoying the radio. And designing for accessibility from day one made the app better for everyone, not just for some.",
             "shot": "/optimized/project/wdr/wdr-shot.webp",
-            "card": "/optimized/project/wdr/wdr-cover.webp",
-            "cardAlt": "WDR radio app on a phone",
+            "card": "/optimized/project/wdr/wdr-card.webp",
+            "cardAlt": "The 1LIVE app home screen with the livestream bubbles, on a phone",
             "role": "UX/UI designer, accessibility",
             "roleDe": "UX/UI-Designerin, Barrierefreiheit",
             "context": "client"
