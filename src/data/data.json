@@ -406,7 +406,14 @@
                 {
                     "title": "Peel the layers: who needs what",
                     "image": "/optimized/project/partner-tech/partner-tech-catalog.webp",
-                    "text": "<p>Two groups use this platform. Business buyers need clear specs and a quick way to compare POS solutions. The marketing team needs to publish pages without waiting for a developer. I organised the catalogue, from self-checkout kiosks to mobile terminals, into clean layouts buyers can scan in seconds.</p>"
+                    "text": "<p>Two groups use this platform. Business buyers need clear specs and a quick way to compare POS solutions. The marketing team needs to publish pages without waiting for a developer. I organised the catalogue, from self-checkout kiosks to mobile terminals, into clean layouts buyers can scan in seconds.</p>",
+                    "video": {
+                        "src": "/optimized/project/partner-tech/partner-tech-reel-catalogue.mp4",
+                        "poster": "/optimized/project/partner-tech/partner-tech-reel-catalogue.webp",
+                        "width": 1280,
+                        "height": 720,
+                        "label": "Filtering the Partner Tech product catalogue by product type and searching for a product"
+                    }
                 },
                 {
                     "title": "Find the heart: visual editing with Builder.io",
@@ -423,25 +430,11 @@
                 },
                 {
                     "title": "Fast for every buyer",
-                    "text": "<p>Business buyers don't wait for slow pages. Optimised assets, server-side rendering and fewer re-renders keep pages quick to load and smooth to use on any modern device.</p>",
-                    "video": {
-                        "src": "/optimized/project/partner-tech/partner-tech-reel-desktop.mp4",
-                        "poster": "/optimized/project/partner-tech/partner-tech-reel-desktop.webp",
-                        "width": 1280,
-                        "height": 720,
-                        "label": "Scrolling through the partner-tech.eu homepage on desktop"
-                    }
+                    "text": "<p>Business buyers don't wait for slow pages. Optimised assets, server-side rendering and fewer re-renders keep pages quick to load and smooth to use on any modern device.</p>"
                 },
                 {
                     "title": "Serve it: a platform that grows with the catalogue",
-                    "text": "<p>Partner Tech Europe now has a modern, consistent platform that shows its hardware clearly, and a marketing team that publishes much faster than before.</p>",
-                    "video": {
-                        "src": "/optimized/project/partner-tech/partner-tech-reel-phone.mp4",
-                        "poster": "/optimized/project/partner-tech/partner-tech-reel-phone.webp",
-                        "width": 720,
-                        "height": 900,
-                        "label": "The partner-tech.eu site on a phone: homepage, products and a product page"
-                    }
+                    "text": "<p>Partner Tech Europe now has a modern, consistent platform that shows its hardware clearly, and a marketing team that publishes much faster than before.</p>"
                 }
             ],
             "text": "I combined React and Builder.io into a fast, flexible B2B platform that grows with Partner Tech's product range.",
@@ -449,7 +442,7 @@
             "conclusion": "This project taught me that the best developer tools are sometimes the ones that let others work without you. A headless CMS plus well-built React components gave marketing freedom and kept the code fast and clean, and both sides got what they needed.",
             "shot": "/optimized/project/partner-tech/partner-tech-catalog.png",
             "card": "/optimized/project/partner-tech/partner-tech-card.webp",
-            "cardAlt": "Partner Tech POS terminal showing the partner-tech.eu homepage",
+            "cardAlt": "Partner Tech product catalogue in a browser, filtered to self-checkout",
             "category": "Web Development",
             "id": 11,
             "role": "Fullstack developer",
