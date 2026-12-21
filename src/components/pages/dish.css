@@ -487,7 +487,8 @@
   scroll-snap-align: start;
 }
 
-.k-gallery__row img {
+.k-gallery__row img,
+.k-gallery__row video {
   display: block;
   width: 100%;
   height: auto;

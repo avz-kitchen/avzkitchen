@@ -319,52 +319,49 @@
                         "label": "Instagram · @naturgut_gmbh",
                         "items": [
                             {
-                                "src": "/optimized/project/naturgut/social/ig-01-cool-pic.webp",
-                                "alt": "Cool Pic roll-on in hand"
+                                "video": "/optimized/project/naturgut/social/ig-reel-roll-on.mp4",
+                                "src": "/optimized/project/naturgut/social/ig-reel-roll-on.webp",
+                                "alt": "Reel: NATURGUT roll-on in hand"
                             },
                             {
-                                "src": "/optimized/project/naturgut/social/ig-02-lake.webp",
-                                "alt": "Friends jumping into a lake from a jetty"
+                                "src": "/optimized/project/naturgut/social/ig-cool-pic.webp",
+                                "alt": "Cool Pic roll-on for insect bites"
                             },
                             {
-                                "src": "/optimized/project/naturgut/social/ig-03-spuer-die-natur.webp",
-                                "alt": "Spür die Natur wieder"
+                                "video": "/optimized/project/naturgut/social/ig-reel-spargel.mp4",
+                                "src": "/optimized/project/naturgut/social/ig-reel-spargel.webp",
+                                "alt": "Reel: Natürliche Küche, Spargel mit geschmorten Butterbohnen"
                             },
                             {
-                                "src": "/optimized/project/naturgut/social/ig-04-wandern-starter-pack.webp",
-                                "alt": "Wandern Starter Pack flat lay"
+                                "src": "/optimized/project/naturgut/social/ig-waldbaden.webp",
+                                "alt": "Aroma Duft Rollon Waldbaden on forest moss"
                             },
                             {
-                                "src": "/optimized/project/naturgut/social/ig-05-natur-sommer-urlaub.webp",
-                                "alt": "Natur. Sommer. Urlaub."
+                                "video": "/optimized/project/naturgut/social/ig-reel-waschnuss.mp4",
+                                "src": "/optimized/project/naturgut/social/ig-reel-waschnuss.webp",
+                                "alt": "Reel: how to use Waschnuss Liquid"
                             },
                             {
-                                "src": "/optimized/project/naturgut/social/ig-06-wasp.webp",
-                                "alt": "Wasp on a blade of grass"
-                            },
-                            {
-                                "src": "/optimized/project/naturgut/social/ig-07-im-rhythmus.webp",
+                                "src": "/optimized/project/naturgut/social/ig-im-rhythmus.webp",
                                 "alt": "Beetroot harvest, Im Rhythmus"
                             },
                             {
-                                "src": "/optimized/project/naturgut/social/ig-08-waesche-fresh.webp",
-                                "alt": "Endlich Duft für deine Wäsche, 10% Rabatt"
+                                "video": "/optimized/project/naturgut/social/ig-reel-manufaktur.mp4",
+                                "src": "/optimized/project/naturgut/social/ig-reel-manufaktur.webp",
+                                "alt": "Reel: filled by hand in the Manufaktur"
                             },
                             {
-                                "src": "/optimized/project/naturgut/social/ig-09-spargel.webp",
-                                "alt": "Natürliche Küche: Spargel mit geschmorten Butterbohnen"
+                                "src": "/optimized/project/naturgut/social/ig-local-farmer.webp",
+                                "alt": "Support your local farmer, weil Regionalität zählt"
                             },
                             {
-                                "src": "/optimized/project/naturgut/social/ig-10-salat-vital.webp",
-                                "alt": "Salat Vital ingredients"
+                                "video": "/optimized/project/naturgut/social/ig-reel-pickliste.mp4",
+                                "src": "/optimized/project/naturgut/social/ig-reel-pickliste.webp",
+                                "alt": "Reel: packing an order from the pick list"
                             },
                             {
-                                "src": "/optimized/project/naturgut/social/ig-11-local-farmer.webp",
-                                "alt": "Support your local farmer"
-                            },
-                            {
-                                "src": "/optimized/project/naturgut/social/ig-12-saisonal-regional.webp",
-                                "alt": "Saisonal. Regional. NaturGut."
+                                "src": "/optimized/project/naturgut/social/ig-sanft-zur-haut.webp",
+                                "alt": "Sanft zur Haut, stark zum Schmutz: laundry for sensitive skin"
                             }
                         ]
                     }
