@@ -517,3 +517,7 @@
   font-size: var(--k-small);
   max-width: 60ch;
 }
+
+.k-gallery--wide .k-gallery__row li {
+  flex-basis: 100%;
+}

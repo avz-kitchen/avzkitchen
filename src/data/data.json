@@ -371,40 +371,13 @@
                         {
                             "label": "Newsletter campaigns · Klaviyo",
                             "labelDe": "Newsletter-Kampagnen · Klaviyo",
-                            "aspect": "540 / 950",
+                            "aspect": "16 / 9",
+                            "wide": true,
                             "items": [
                                 {
-                                    "src": "/optimized/project/naturgut/newsletter/nl-1-fruehlingsputz-1.webp",
-                                    "alt": "Newsletter Frühlingsputz: intro and the 4 essentials"
-                                },
-                                {
-                                    "src": "/optimized/project/naturgut/newsletter/nl-2-fruehlingsputz-2.webp",
-                                    "alt": "Newsletter Frühlingsputz: essentials and call to action"
-                                },
-                                {
-                                    "video": "/optimized/project/naturgut/newsletter/nl-gif-scents.mp4",
-                                    "src": "/optimized/project/naturgut/newsletter/nl-gif-scents.webp",
-                                    "alt": "Animated newsletter GIF: the bottle cut-out cycles through the scents Apfel, Citrus, Gute Laune and Provence"
-                                },
-                                {
-                                    "src": "/optimized/project/naturgut/newsletter/nl-3-wasche-fresh-1.webp",
-                                    "alt": "Newsletter Wäsche Fresh: 10% discount, Citrus"
-                                },
-                                {
-                                    "src": "/optimized/project/naturgut/newsletter/nl-4-wasche-fresh-2.webp",
-                                    "alt": "Newsletter Wäsche Fresh: code FRESH10"
-                                },
-                                {
-                                    "src": "/optimized/project/naturgut/newsletter/nl-5-waschnuss-1.webp",
-                                    "alt": "Newsletter: Waschnuss Liquid"
-                                },
-                                {
-                                    "src": "/optimized/project/naturgut/newsletter/nl-6-waschnuss-2.webp",
-                                    "alt": "Newsletter: Unsere Waschnüsse"
-                                },
-                                {
-                                    "src": "/optimized/project/naturgut/newsletter/nl-7-waschnuss-3.webp",
-                                    "alt": "Newsletter: Die Kraft der Sapindus Mukorossi, footer"
+                                    "video": "/optimized/project/naturgut/newsletter/naturgut-newsletters.mp4",
+                                    "src": "/optimized/project/naturgut/newsletter/naturgut-newsletters.webp",
+                                    "alt": "Two NATURGUT newsletters scrolling on phones: Frühlingsputz, and Wäsche Fresh with Waschnuss, including the animated scent GIF"
                                 }
                             ]
                         }

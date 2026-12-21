@@ -33,7 +33,7 @@ const ChapterGallery = ({ gallery, locale = "en" }) => {
   }, []);
 
   return (
-    <figure className="k-gallery" style={gallery.aspect ? { "--k-gallery-ratio": gallery.aspect } : undefined}>
+    <figure className={`k-gallery${gallery.wide ? " k-gallery--wide" : ""}`} style={gallery.aspect ? { "--k-gallery-ratio": gallery.aspect } : undefined}>
       <ul className="k-gallery__row" ref={rowRef} tabIndex={0} aria-label={label}>
         {gallery.items.map((item) => (
           <li key={item.video || item.src}>
@@ -71,6 +71,7 @@ ChapterGallery.propTypes = {
     labelDe: PropTypes.string,
     note: PropTypes.string,
     aspect: PropTypes.string,
+    wide: PropTypes.bool,
     noteDe: PropTypes.string,
     items: PropTypes.arrayOf(
       PropTypes.shape({ src: PropTypes.string, video: PropTypes.string, alt: PropTypes.string })
