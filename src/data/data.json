@@ -391,8 +391,14 @@
                 },
                 {
                     "title": "Find the heart: one app instead of many",
-                    "image": "/optimized/project/wdr/wdr-design.webp",
-                    "text": "<p>The heart of the project was simple: listeners shouldn't have to relearn the app every time they switch stations. I aligned the screens, patterns and navigation, so moving from one station to the next feels familiar, while the app still looks fresh and modern.</p>"
+                    "text": "<p>The heart of the project was simple: listeners shouldn't have to relearn the app every time they switch stations. I aligned the screens, patterns and navigation, so moving from one station to the next feels familiar, while the app still looks fresh and modern.</p>",
+                    "video": {
+                        "src": "/optimized/project/wdr/wdr-reel-streams.mp4",
+                        "poster": "/optimized/project/wdr/wdr-reel-streams.webp",
+                        "width": 900,
+                        "height": 760,
+                        "label": "Swiping through the livestream bubbles in the 1LIVE app"
+                    }
                 },
                 {
                     "title": "Designed for everyone",
