@@ -34,6 +34,7 @@ const WALL = [
   ["naturgut", "NATURGUT", "shop"],
   ["partner-tech", "Partner Tech", "webapp", "m-partner-tech"],
   ["wdr-radio-app", "WDR Radio App", "app", "m-wdr"],
+  ["leo-vocab-trainer", "LEO", "app"],
   ["onua", "onua", "shop", "m-onua"],
   ["booking-app", "Booking App", "app"],
   ["keywi-music-app", "Keywi", "app", "m-keywi"],

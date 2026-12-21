@@ -8,8 +8,8 @@ const pick = (item, key, locale) => (locale === "de" && item[`${key}De`]) || ite
 
 const DishOutcome = ({ outcome, locale = "en", labels }) => (
   <section className="k-wrap k-outcome" aria-labelledby="dish-outcome-h">
-    <h2 className="k-lab k-accent" id="dish-outcome-h">
-      {labels.outcome}
+    <h2 className={outcome.kpis?.length ? "k-lab k-accent" : "k-sr"} id="dish-outcome-h">
+      {outcome.kpis?.length ? labels.outcome : labels.reviews}
     </h2>
     {outcome.kpis?.length > 0 && (
       <ul className="k-outcome__kpis">

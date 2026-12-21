@@ -577,6 +577,70 @@
             "teamDe": "Mit der Agentur Appmatics und dem internen WDR-Team, in agilen Sprints"
         },
         {
+            "category": "App",
+            "id": 12,
+            "title": "LEO Vocab Trainer",
+            "subtitle": "Vocab trainer",
+            "shortDesc": "How we redesigned the LEO app's vocabulary trainer: a new flow for learning, organising and repeating vocabulary. A UX/UI and user research case study.",
+            "type": "Case Study",
+            "img": "/optimized/project/leo/leo-collections.webp",
+            "main": "/optimized/project/leo/leo-card.webp",
+            "cover": "/optimized/project/leo/leo-card.webp",
+            "desc": "LEO is one of the best-known online dictionaries in the German-speaking world, with almost 3 million entries in 12 language pairs. Its app also has a vocabulary trainer. We rolled out a completely new design and flow for it, so people can learn in the way that suits them. I was the lead UX designer and ran much of the user research.",
+            "skills": [
+                "UX/UI",
+                "User research",
+                "Mobile app"
+            ],
+            "isFeatured": false,
+            "isLatest": false,
+            "tag": "app",
+            "demo": "https://www.leo.org/",
+            "card": "/optimized/project/leo/leo-card.webp",
+            "cardAlt": "The LEO app trainer home screen, Train now?, on a phone",
+            "role": "Lead UX designer & user research",
+            "roleDe": "Lead UX-Designerin & Nutzerforschung",
+            "context": "client",
+            "dropdowns": [
+                {
+                    "title": "Peel the layers: how people really learn vocabulary",
+                    "text": "<p>We started with the learners. People learn very differently. Some follow a school wordlist, some collect words for work or a trip, some want a quick daily routine. One design had to work for all of them.</p>"
+                },
+                {
+                    "title": "Find the heart: your own collections, your own order",
+                    "text": "<p>What mattered most to learners was organising their vocabulary their own way. In the new trainer, people build their own collections, sort them into folders and levels, and manage them as their lists grow. LEO's curated wordlists (for example for Realschule and Gymnasium) sit next to the learner's own.</p>",
+                    "image": "/optimized/project/leo/leo-collections.webp"
+                },
+                {
+                    "title": "Build it: different ways to learn, one simple flow",
+                    "text": "<p>The new flow starts from one question: “Train now?”. From there, learners pick a collection and practise in different ways: test yourself, type the answer, listening, or find the matches. They always see how far they are.</p>",
+                    "video": {
+                        "src": "/optimized/project/leo/leo-reel-trainer.mp4",
+                        "poster": "/optimized/project/leo/leo-reel-trainer.webp",
+                        "width": 1280,
+                        "height": 720,
+                        "label": "The LEO trainer flow: from Train now? through a lesson, the learning activities, drag and drop, results and statistics"
+                    }
+                },
+                {
+                    "title": "Repeat it: a box system that does the planning",
+                    "text": "<p>The words move through six learning boxes. A word you know moves on, and a word you miss comes back sooner. The statistics screen shows at a glance how many words sit in each box, so repetition feels like progress, not homework.</p>",
+                    "image": "/optimized/project/leo/leo-statistics.webp"
+                }
+            ],
+            "outcome": {
+                "reviews": [
+                    {
+                        "text": "Neu habe ich jetzt den Trainer für mich entdeckt, dessen Integration in die App ich echt sinnvoll und nützlich finde! Vor allem die Sammlung der Vokabeln als Wortschätze ist fürs Lernen sehr hilfreich!",
+                        "textEn": "I've just discovered the trainer, and I find its integration into the app really sensible and useful! Collecting vocabulary as word lists is especially helpful for learning.",
+                        "author": "OYU1995",
+                        "source": "App Store",
+                        "date": "25.08.2024"
+                    }
+                ]
+            }
+        },
+        {
             "title": "Partner Tech",
             "subtitle": "POS & Self-Checkout Modernization",
             "shortDesc": "How I built Partner Tech Europe's B2B product platform in React and Builder.io: fast pages for buyers, and visual editing for the marketing team.",
